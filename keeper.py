@@ -813,9 +813,9 @@ def write_html(path: str, status: dict, grouped: dict, cfg: dict) -> None:
   <div class="cards">__CARDS__</div>
   <div class="panel">
     <h2>导入地址（固定不变，每周自动刷新）</h2>
-    <p><b>方式一 · 点播+直播总配置</b>（配置管理 → 点播配置/接口地址）：<br><code>https://raw.githubusercontent.com/__REPO__/main/CatTV.json</code></p>
-    <p><b>方式二 · 仅直播订阅</b>（配置管理 → 直播配置/直播接口）：<br><code>https://cdn.jsdelivr.net/gh/__REPO__@main/live.json</code><br>
-    <span class="meta">兼容 M3U 的播放器可用 <code>https://raw.githubusercontent.com/__REPO__/main/CatTV.m3u</code></span></p>
+    <p><b>方式一 · 只看直播（推荐）</b>（配置管理 → 直播 → 添加直播源，名称任意）：<br><code>https://cdn.jsdelivr.net/gh/__REPO__@main/live.json</code><br>
+    <span class="meta">备用线路：<code>https://gh-proxy.org/https://raw.githubusercontent.com/__REPO__/main/live.json</code> · M3U：<code>https://cdn.jsdelivr.net/gh/__REPO__@main/CatTV.m3u</code>；此处不要填 CatTV.json，否则频道列表为空</span></p>
+    <p><b>方式二 · 点播+直播总配置</b>（配置管理 → 点播 → 添加订阅，并开启「跟随点播源」）：<br><code>https://raw.githubusercontent.com/__REPO__/main/CatTV.json</code></p>
     <p class="meta">分类顺序固定为：中央 / 地方 / 港澳台 / 轮播；每个频道内置 1 条优选线路与多条备用线路，播放失败可在「线路」中切换。建议直播超时设为 10~15 秒。</p>
   </div>
   <div class="panel">
