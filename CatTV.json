@@ -2,7 +2,7 @@
   "sites": [
     {
       "key": "cattv_public_vod",
-      "name": "CatTV 公开点播",
+      "name": "官方免费视频（兜底）",
       "type": 1,
       "api": "https://gh-proxy.com/https://raw.githubusercontent.com/wuhui8201/cattv-autosource/main/vod.json",
       "searchable": 0,

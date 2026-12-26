@@ -37,17 +37,18 @@
 <div class="wrap">
   <h1>CatTV 定制直播源 · 每周优选状态报告</h1>
   <div class="sub">最近更新：2026-12-26T14:15:25+08:00 · 每周一自动复检并优选（支持手动触发） · 仅收录公开可访问流地址，不托管任何内容</div>
-  <div class="cards"><div class="card"><div class="k">有效频道</div><div class="v">190 <small>个（4 类分组）</small></div></div><div class="card"><div class="k">中央 / 地方</div><div class="v">11 / 171 <small></small></div></div><div class="card"><div class="k">港澳台 / 轮播</div><div class="v">6 / 2 <small></small></div></div><div class="card"><div class="k">公开点播</div><div class="v">80 <small>条 / 11 分类</small></div></div><div class="card"><div class="k">中位预估延时</div><div class="v">7240 <small>ms</small></div></div><div class="card"><div class="k">可用线路 / 实测</div><div class="v">303 / 1340 <small></small></div></div><div class="card"><div class="k">生成版本</div><div class="v">2026.12.26.1415 <small></small></div></div></div>
+  <div class="cards"><div class="card"><div class="k">有效频道</div><div class="v">190 <small>个（4 类分组）</small></div></div><div class="card"><div class="k">中央 / 地方</div><div class="v">11 / 171 <small></small></div></div><div class="card"><div class="k">港澳台 / 轮播</div><div class="v">6 / 2 <small></small></div></div><div class="card"><div class="k">公开点播</div><div class="v">151 <small>条 / 12 分类</small></div></div><div class="card"><div class="k">中位预估延时</div><div class="v">7240 <small>ms</small></div></div><div class="card"><div class="k">可用线路 / 实测</div><div class="v">303 / 1340 <small></small></div></div><div class="card"><div class="k">生成版本</div><div class="v">2026.12.26.1415 <small></small></div></div></div>
   <div class="panel">
     <h2>导入地址（固定不变，每周自动刷新）</h2>
     <p><b>唯一订阅链接（点播 + 直播已合并）</b>：配置管理 → <b>点播</b> → 添加订阅，名称任意，填入：<br><code>https://gh-proxy.com/https://raw.githubusercontent.com/wuhui8201/cattv-autosource/main/CatTV.json</code><br>
     <span class="meta">保持「跟随点播源」开启（默认开启）即可同时获得点播与「中央 / 地方 / 港澳台 / 轮播」四类直播，无需再单独添加直播源。若此前导入过旧版配置或单独设置过直播源，请先删除旧订阅 / 切回「跟随点播源」再重新添加，以刷新客户端缓存。</span></p>
     <p class="meta">备用直链：<code>https://github.com/wuhui8201/cattv-autosource/raw/main/CatTV.json</code>；通用 M3U（仅直播）：<code>https://cdn.jsdelivr.net/gh/wuhui8201/cattv-autosource@main/CatTV.m3u</code>。每个频道内置 1 条优选线路与多条备用线路，播放失败可在「线路」中切换。建议直播超时设为 10~15 秒。</p>
+    <p><b>自定义点播站点</b>：内置兜底站点只含央视网官方公开免费视频，不含最新院线电影正片。想接入自有/已授权的点播接口，编辑仓库 <code>config.json</code> 的 <code>custom_sites</code>（填写 <code>key / name / type / api</code>），每周更新会自动合并进 <code>sites</code>，在点播页切换站点即可使用；<b>不要直接改 CatTV.json</b>，会被下次更新覆盖。详见 README「自定义点播源」章节。项目不内置、不推荐任何第三方影视采集站。</p>
   </div>
   <div class="panel">
     <h2>优选规则</h2>
     <ul>
-      <li>从 11 个公开清单采集直播候选，按频道名归一去重，自动过滤广告、赞助、点播文件与失效流；点播仅索引央视网官网公开免费视频，逐条实测官方 HLS 直链。</li>
+      <li>从 11 个公开清单采集直播候选，按频道名归一去重，自动过滤广告、赞助、点播文件与失效流；点播兜底站点按央视网官方栏目名归类，逐条实测官方 HLS 主/备线路并补齐时长、海报、播出时间等元数据。</li>
       <li>逐条实测 HLS 清单与首个媒体切片，校验 HTTP 状态、切片可读性与节目时间新鲜度。</li>
       <li>预估端到端延时 = 清单与切片首包耗时 + 一个切片时长；综合 HTTPS、官方域名、来源优先级评分，同频道保留不同主机的备用线路。</li>
       <li>每周一 12:00（北京时间）由 GitHub Actions 重新探测并提交；延时或可用性变化时自动更新，导入地址不变。</li>
@@ -64,7 +65,7 @@
   <div class="panel">
     <h2>合规说明</h2>
     <ul>
-      <li>本项目仅做公开流地址的可用性探测、健康评分与分组整理，不制作、上传、存储、转存或分发任何音视频内容；点播仅索引央视网官网公开免费视频直链。</li>
+      <li>本项目仅做公开流地址的可用性探测、健康评分与分组整理，不制作、上传、存储、转存或分发任何音视频内容；内置点播仅索引央视网官网公开免费视频直链，不内置任何第三方影视采集站。</li>
       <li>所有播放请求由用户设备直接向第三方源站发起；源的合法性、稳定性与授权情况由提供方及用户自行判断。</li>
       <li>仅供个人技术学习与测试使用；请遵守所在地区法律法规，支持正版与官方平台。</li>
     </ul>

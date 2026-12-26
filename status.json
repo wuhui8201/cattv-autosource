@@ -17,8 +17,8 @@
   "median_latency_ms": 7239.6,
   "p90_latency_ms": 11106.5,
   "active_upstreams": 9,
-  "vod_items": 80,
-  "vod_categories": 11,
+  "vod_items": 151,
+  "vod_categories": 12,
   "catalogs": [
     {
       "name": "Collect-IPTV 低延迟优选",

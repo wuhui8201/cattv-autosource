@@ -63,6 +63,8 @@
     }
   ],
   "extra_sources": [],
+  "custom_sites": [],
+  "custom_sites_hint": "自定义点播站点：在此填入你自己拥有使用权的 MacCMS 接口，每周更新会自动带入 CatTV.json 的 sites，不会被覆盖。格式示例：{\"key\":\"my_vod\",\"name\":\"我的点播\",\"type\":1,\"api\":\"https://example.com/api.php/provide/vod/?ac=detail\",\"searchable\":1,\"quickSearch\":1,\"changeable\":1,\"filterable\":1}。type=1 为 JSON 接口(ac=detail)，type=0 为 XML 接口(ac=videolist)。",
   "epg": [
     "http://epg.51zmt.top:8000/e.xml",
     "https://epg.112114.xyz/pp.xml"

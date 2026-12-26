@@ -19,18 +19,42 @@ def main() -> int:
     sites = main_cfg.get("sites")
     if not isinstance(sites, list) or not sites:
         errors.append("CatTV.json 缺少非空 sites 数组")
+        sites = []
     else:
+        keys = []
         for s in sites:
             if not all(k in s for k in ("key", "type", "api")):
                 errors.append("CatTV.json sites 项缺少 key/type/api: %s" % s)
-            elif not str(s["api"]).startswith("https://"):
-                errors.append("CatTV.json sites.api 必须为 https 地址: %s" % s["api"])
-            elif not (s["api"].endswith("/main/vod.json")
-                      or s["api"].endswith("@main/vod.json")) or "/main/main/" in s["api"]:
-                errors.append("CatTV.json sites.api 路径异常: %s" % s["api"])
-            elif int(s["type"]) != 1:
-                # CatTV SortLoader/ListLoader: type 0 -> sortXml/xml (ac=videolist), type 1 -> sortJson/json (ac=detail)
-                errors.append("CatTV.json 点播 sites.type 必须为 1（JSON 型接口），当前为 %s" % s["type"])
+                continue
+            keys.append(s["key"])
+            api = str(s["api"])
+            if not api.startswith("https://"):
+                errors.append("CatTV.json sites.api 必须为 https 地址: %s" % api)
+            elif "/main/main/" in api or "@main@main" in api:
+                errors.append("CatTV.json sites.api 路径重复: %s" % api)
+            if int(s["type"]) not in (0, 1, 3, 4):
+                errors.append("CatTV.json sites.type 取值非法: %s" % s["type"])
+            # 官方兜底站点固定为本仓库的静态 JSON 接口，必须是 JSON 型（ac=detail）
+            if s["key"] == "cattv_public_vod":
+                if int(s["type"]) != 1:
+                    errors.append("官方兜底站点 type 必须为 1（JSON 接口），当前为 %s" % s["type"])
+                if not (api.endswith("/main/vod.json") or api.endswith("@main/vod.json")):
+                    errors.append("官方兜底站点 api 必须指向本仓库 vod.json: %s" % api)
+        if len(keys) != len(set(keys)):
+            errors.append("CatTV.json sites.key 存在重复: %s" % keys)
+        if "cattv_public_vod" not in keys:
+            errors.append("CatTV.json 缺少官方兜底站点 cattv_public_vod")
+    with open(os.path.join(BASE, "config.json"), "r", encoding="utf-8") as f:
+        cfg = json.load(f)
+    custom = cfg.get("custom_sites", [])
+    if not isinstance(custom, list):
+        errors.append("config.json custom_sites 必须为数组")
+    else:
+        cfg_keys = [str(s.get("key")) for s in custom if isinstance(s, dict)]
+        online_keys = [s.get("key") for s in sites]
+        for k in cfg_keys:
+            if k not in online_keys:
+                errors.append("config.json 自定义站点未出现在 CatTV.json: %s" % k)
     lives = main_cfg.get("lives")
     if not isinstance(lives, list) or not lives:
         errors.append("CatTV.json 缺少 lives 数组")
