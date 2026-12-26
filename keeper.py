@@ -31,6 +31,22 @@ UA = "Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 CatTV-AutoSource/1.0"
 
 GROUPS = ["中央", "地方", "港澳台", "轮播"]
 
+# 点播仅索引中央广播电视总台官网（tv.cctv.com）公开免费视频，不含任何第三方聚合或盗版资源
+VOD_PAGES = [
+    ("推荐", "https://tv.cctv.com/"),
+    ("新闻", "https://tv.cctv.com/cctv13/"),
+    ("综合", "https://tv.cctv.com/cctv1/"),
+    ("财经", "https://tv.cctv.com/cctv2/"),
+    ("文艺", "https://tv.cctv.com/cctv3/"),
+    ("体育", "https://tv.cctv.com/cctv5/"),
+    ("电影", "https://tv.cctv.com/cctv6/"),
+    ("纪录", "https://tv.cctv.com/cctv9/"),
+    ("科教", "https://tv.cctv.com/cctv10/"),
+    ("戏曲", "https://tv.cctv.com/cctv11/"),
+    ("社会与法", "https://tv.cctv.com/cctv12/"),
+    ("少儿", "https://tv.cctv.com/cctv14/"),
+]
+
 # iptv-org 等英文台名归一到中文常用名，避免同一频道重复出现
 ALIASES = {
     "cctv1": "CCTV1", "cctv2": "CCTV2", "cctv3": "CCTV3", "cctv4": "CCTV4",
@@ -489,10 +505,134 @@ def score_url(res: dict, entry: dict, probe_cfg: dict) -> float:
     return round(max(0.0, min(100.0, s)), 1)
 
 
+def _vod_page_info(url: str, category: str) -> dict | None:
+    text = fetch_text(url, timeout=8.0)
+    if not text:
+        return None
+    m = re.search(r'var\s+guid\s*=\s*["\']([0-9a-fA-F]{32})["\']', text)
+    if not m:
+        return None
+    title = re.search(r"<title>(.*?)</title>", text, re.S | re.I)
+    name = html.unescape(title.group(1)) if title else ""
+    name = re.split(r"[_|]", name)[0].strip()
+    name = re.sub(r"\s+", " ", name)
+    if not name:
+        return None
+    date = re.search(r"/(\d{4})/(\d{2})/(\d{2})/VIDE", url)
+    pubdate = "%s-%s-%s" % date.groups() if date else ""
+    return {"guid": m.group(1).lower(), "name": name, "category": category,
+            "page": url, "pubdate": pubdate}
+
+
+def _vod_stream_info(item: dict) -> dict | None:
+    api_url = "https://vdn.apps.cntv.cn/api/getHttpVideoInfo.do?pid=" + item["guid"]
+    text = fetch_text(api_url, timeout=8.0)
+    if not text:
+        return None
+    try:
+        d = json.loads(text)
+    except Exception:
+        return None
+    if d.get("ack") != "yes" or str(d.get("status")) != "001":
+        return None
+    hls = (d.get("hls_url") or "").strip()
+    if not hls:
+        manifest = d.get("manifest") if isinstance(d.get("manifest"), dict) else {}
+        hls = (manifest.get("hls_h5e_url") or "").strip()
+    if not hls.startswith("https://"):
+        return None
+    info, body = http_get(hls, timeout=5.0, max_bytes=1024)
+    if info.get("status") != 200 or b"#EXTM3U" not in body[:128]:
+        return None
+    chapters = (d.get("video") or {}).get("chapters") or []
+    first = chapters[0] if chapters and isinstance(chapters[0], dict) else {}
+    pic = first.get("image") or d.get("image") or ""
+    out = dict(item)
+    out["hls"] = hls
+    out["pic"] = pic if isinstance(pic, str) and pic.startswith("http") else ""
+    out["duration"] = first.get("duration", "")
+    return out
+
+
+def build_vod(max_items: int = 180) -> dict:
+    """采集央视网公开免费视频，生成 MacCMS JSON 点播接口（合规直链索引）。"""
+    links: dict[str, str] = {}
+    for category, page_url in VOD_PAGES:
+        text = fetch_text(page_url, timeout=10.0)
+        if not text:
+            print("  [vod] 跳过不可达栏目 %s" % page_url)
+            continue
+        for u in re.findall(r"https?://tv\.cctv\.com/\d{4}/\d{2}/\d{2}/VIDE[A-Za-z0-9]+\.shtml", text):
+            links.setdefault(u.replace("http://", "https://"), category)
+    print("  [vod] 发现公开视频页 %d 个" % len(links))
+    items = list(links.items())[:max_items]
+    pages: list[dict] = []
+    with concurrent.futures.ThreadPoolExecutor(max_workers=24) as pool:
+        futs = [pool.submit(_vod_page_info, u, c) for u, c in items]
+        for fut in concurrent.futures.as_completed(futs):
+            try:
+                res = fut.result()
+            except Exception:
+                res = None
+            if res:
+                pages.append(res)
+    pages.sort(key=lambda x: (x["pubdate"], x["name"]), reverse=True)
+    by_cat: dict[str, int] = defaultdict(int)
+    picked: list[dict] = []
+    for p in pages:
+        if by_cat[p["category"]] >= 40:
+            continue
+        by_cat[p["category"]] += 1
+        picked.append(p)
+    picked = picked[:max_items]
+    print("  [vod] 解析到有效页面 %d 个，开始获取官方 HLS 直链" % len(picked))
+    streams: list[dict] = []
+    with concurrent.futures.ThreadPoolExecutor(max_workers=24) as pool:
+        futs = [pool.submit(_vod_stream_info, p) for p in picked]
+        for fut in concurrent.futures.as_completed(futs):
+            try:
+                res = fut.result()
+            except Exception:
+                res = None
+            if res:
+                streams.append(res)
+    streams.sort(key=lambda x: (x["pubdate"], x["name"]), reverse=True)
+    cats = [c for c, _ in VOD_PAGES]
+    class_list = [{"type_id": i + 1, "type_name": c, "type_flag": "cctv"}
+                  for i, c in enumerate(cats)
+                  if any(s["category"] == c for s in streams)]
+    cat_id = {c["type_name"]: c["type_id"] for c in class_list}
+    vods = []
+    for i, s in enumerate(streams, 1):
+        vods.append({
+            "vod_id": 100000 + i,
+            "type_id": cat_id.get(s["category"], 1),
+            "type_name": s["category"],
+            "vod_name": s["name"],
+            "vod_pic": s["pic"],
+            "vod_play_from": "央视网官方",
+            "vod_play_url": "正片$%s" % s["hls"],
+            "vod_remarks": "公开免费 · %s" % (s["pubdate"] or "央视网"),
+            "vod_pubdate": s["pubdate"],
+            "vod_content": "来源：中央广播电视总台央视网公开免费视频（%s）" % s["page"],
+        })
+    print("  [vod] 有效公开点播条目 %d 个，分类 %d 个" % (len(vods), len(class_list)))
+    return {
+        "code": 1,
+        "page": 1,
+        "pagecount": 1,
+        "limit": str(max(len(vods), 100)),
+        "total": len(vods),
+        "class": class_list,
+        "list": vods,
+    }
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="CatTV 直播源每周自愈优选引擎")
     ap.add_argument("--ci", action="store_true", help="CI 模式（提交前校验）")
     ap.add_argument("--limit", type=int, default=0, help="仅探测前 N 个候选 URL（调试用）")
+    ap.add_argument("--vod-only", action="store_true", help="仅重建公开点播接口（调试用）")
     ap.add_argument("--out", default=BASE_DIR, help="产物输出目录")
     args = ap.parse_args()
 
@@ -501,6 +641,13 @@ def main() -> int:
     out_dir = args.out
     os.makedirs(out_dir, exist_ok=True)
     print("== CatTV 直播源自愈检测 %s ==" % now_iso())
+
+    if args.vod_only:
+        vod_bundle = build_vod()
+        write_json(os.path.join(out_dir, "vod.json"), vod_bundle)
+        print("完成：点播 %d 条 / %d 分类，耗时 %.1fs" % (
+            vod_bundle["total"], len(vod_bundle["class"]), time.monotonic() - t0))
+        return 0
 
     entries, catalog_report = collect(cfg)
     print("原始条目：%d" % len(entries))
@@ -667,9 +814,24 @@ def main() -> int:
     with open(os.path.join(out_dir, "CatTV.m3u"), "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
 
-    # 3) CatTV.json —— 点播+直播总入口（sites 留空，遵守 CatTV 不内置内容原则）
+    # 3) vod.json —— MacCMS 格式点播接口（仅索引央视网公开免费视频直链）
+    vod_bundle = build_vod()
+    write_json(os.path.join(out_dir, "vod.json"), vod_bundle)
+
+    # 4) CatTV.json —— 点播+直播总入口（sites 指向本仓库公开点播接口）
     cattv_cfg = {
-        "sites": [],
+        "sites": [{
+            "key": "cattv_public_vod",
+            "name": "CatTV 公开点播",
+            "type": 0,
+            "api": "https://cdn.jsdelivr.net/gh/%s@%s/vod.json" % (
+                cfg["repository"], cfg["branch"]),
+            "searchable": 0,
+            "quickSearch": 0,
+            "changeable": 0,
+            "filterable": 0,
+            "timeout": 12,
+        }],
         "lives": [{
             "name": "CatTV 优选直播",
             "type": 0,
@@ -682,7 +844,7 @@ def main() -> int:
     }
     write_json(os.path.join(out_dir, "CatTV.json"), cattv_cfg)
 
-    # 4) sources.json —— 上游清单与各组频道摘要
+    # 5) sources.json —— 上游清单与各组频道摘要
     sources = {
         "updated": ts,
         "version": version,
@@ -716,6 +878,8 @@ def main() -> int:
         "median_latency_ms": med_latency,
         "p90_latency_ms": p90_latency,
         "active_upstreams": sum(1 for c in catalog_report if c["ok"]),
+        "vod_items": vod_bundle["total"],
+        "vod_categories": len(vod_bundle["class"]),
         "catalogs": catalog_report,
         "top_failed_hosts": sorted(failed_hosts.items(), key=lambda x: -x[1])[:10],
         "changes": [],
@@ -724,11 +888,12 @@ def main() -> int:
     write_html(os.path.join(out_dir, "status.html"), status, grouped, cfg)
 
     print("完成：%d 个频道，中央 %d / 地方 %d / 港澳台 %d / 轮播 %d，"
-          "可用链接 %d/%d，中位延时 %.0f ms，耗时 %.1fs" % (
+          "可用链接 %d/%d，中位延时 %.0f ms；公开点播 %d 条 / %d 分类，耗时 %.1fs" % (
               total_channels, len(grouped["中央"]), len(grouped["地方"]),
               len(grouped["港澳台"]), len(grouped["轮播"]),
-              ok_urls, len(results), med_latency, status["elapsed_sec"]))
-    if args.ci and total_channels < 20:
+              ok_urls, len(results), med_latency,
+              vod_bundle["total"], len(vod_bundle["class"]), status["elapsed_sec"]))
+    if args.ci and (total_channels < 20 or vod_bundle["total"] < 20):
         print("[error] 有效频道过少，拒绝提交空配置", file=sys.stderr)
         return 1
     return 0
@@ -747,6 +912,7 @@ def write_html(path: str, status: dict, grouped: dict, cfg: dict) -> None:
         ("有效频道", str(status["total_channels"]), "个（4 类分组）"),
         ("中央 / 地方", "%d / %d" % (status["groups"]["中央"], status["groups"]["地方"]), ""),
         ("港澳台 / 轮播", "%d / %d" % (status["groups"]["港澳台"], status["groups"]["轮播"]), ""),
+        ("公开点播", str(status["vod_items"]), "条 / %d 分类" % status["vod_categories"]),
         ("中位预估延时", "%.0f" % status["median_latency_ms"], "ms"),
         ("可用线路 / 实测", "%d / %d" % (status["working_urls"], status["probed_urls"]), ""),
         ("生成版本", status["version"], ""),
@@ -815,13 +981,14 @@ def write_html(path: str, status: dict, grouped: dict, cfg: dict) -> None:
     <h2>导入地址（固定不变，每周自动刷新）</h2>
     <p><b>方式一 · 只看直播（推荐）</b>（配置管理 → 直播 → 添加直播源，名称任意）：<br><code>https://cdn.jsdelivr.net/gh/__REPO__@main/live.json</code><br>
     <span class="meta">备用线路：<code>https://gh-proxy.org/https://raw.githubusercontent.com/__REPO__/main/live.json</code> · M3U：<code>https://cdn.jsdelivr.net/gh/__REPO__@main/CatTV.m3u</code>；此处不要填 CatTV.json，否则频道列表为空</span></p>
-    <p><b>方式二 · 点播+直播总配置</b>（配置管理 → 点播 → 添加订阅，并开启「跟随点播源」）：<br><code>https://raw.githubusercontent.com/__REPO__/main/CatTV.json</code></p>
-    <p class="meta">分类顺序固定为：中央 / 地方 / 港澳台 / 轮播；每个频道内置 1 条优选线路与多条备用线路，播放失败可在「线路」中切换。建议直播超时设为 10~15 秒。</p>
+    <p><b>方式二 · 点播+直播总配置（推荐完整体验）</b>（配置管理 → 点播 → 添加订阅，并开启「跟随点播源」）：<br><code>https://raw.githubusercontent.com/__REPO__/main/CatTV.json</code><br>
+    <span class="meta">内含「CatTV 公开点播」站点（仅索引央视网公开免费视频直链）：<code>https://cdn.jsdelivr.net/gh/__REPO__@main/vod.json</code></span></p>
+    <p class="meta">直播分类顺序固定为：中央 / 地方 / 港澳台 / 轮播；每个频道内置 1 条优选线路与多条备用线路，播放失败可在「线路」中切换。建议直播超时设为 10~15 秒。</p>
   </div>
   <div class="panel">
     <h2>优选规则</h2>
     <ul>
-      <li>从 8 个公开清单采集候选，按频道名归一去重，自动过滤广告、赞助、点播文件与失效流。</li>
+      <li>从 11 个公开清单采集直播候选，按频道名归一去重，自动过滤广告、赞助、点播文件与失效流；点播仅索引央视网官网公开免费视频，逐条实测官方 HLS 直链。</li>
       <li>逐条实测 HLS 清单与首个媒体切片，校验 HTTP 状态、切片可读性与节目时间新鲜度。</li>
       <li>预估端到端延时 = 清单与切片首包耗时 + 一个切片时长；综合 HTTPS、官方域名、来源优先级评分，同频道保留不同主机的备用线路。</li>
       <li>每周一 12:00（北京时间）由 GitHub Actions 重新探测并提交；延时或可用性变化时自动更新，导入地址不变。</li>
@@ -838,7 +1005,7 @@ def write_html(path: str, status: dict, grouped: dict, cfg: dict) -> None:
   <div class="panel">
     <h2>合规说明</h2>
     <ul>
-      <li>本项目仅做公开流地址的可用性探测、健康评分与分组整理，不制作、上传、存储、转存或分发任何音视频内容。</li>
+      <li>本项目仅做公开流地址的可用性探测、健康评分与分组整理，不制作、上传、存储、转存或分发任何音视频内容；点播仅索引央视网官网公开免费视频直链。</li>
       <li>所有播放请求由用户设备直接向第三方源站发起；源的合法性、稳定性与授权情况由提供方及用户自行判断。</li>
       <li>仅供个人技术学习与测试使用；请遵守所在地区法律法规，支持正版与官方平台。</li>
     </ul>

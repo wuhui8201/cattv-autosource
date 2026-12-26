@@ -16,8 +16,18 @@ def main() -> int:
     # 1. CatTV.json 总配置
     with open(os.path.join(BASE, "CatTV.json"), "r", encoding="utf-8") as f:
         main_cfg = json.load(f)
-    if not isinstance(main_cfg.get("sites"), list):
-        errors.append("CatTV.json 缺少 sites 数组")
+    sites = main_cfg.get("sites")
+    if not isinstance(sites, list) or not sites:
+        errors.append("CatTV.json 缺少非空 sites 数组")
+    else:
+        for s in sites:
+            if not all(k in s for k in ("key", "type", "api")):
+                errors.append("CatTV.json sites 项缺少 key/type/api: %s" % s)
+            elif not str(s["api"]).startswith("https://"):
+                errors.append("CatTV.json sites.api 必须为 https 地址: %s" % s["api"])
+            elif not (s["api"].endswith("/main/vod.json")
+                      or s["api"].endswith("@main/vod.json")) or "/main/main/" in s["api"]:
+                errors.append("CatTV.json sites.api 路径异常: %s" % s["api"])
     lives = main_cfg.get("lives")
     if not isinstance(lives, list) or not lives:
         errors.append("CatTV.json 缺少 lives 数组")
@@ -68,7 +78,24 @@ def main() -> int:
         if ('group-title="%s"' % g) not in m3u:
             errors.append("CatTV.m3u 缺少分组 %s" % g)
 
-    # 4. status.json / sources.json
+    # 4. vod.json —— MacCMS JSON 点播接口（仅索引央视网公开免费视频直链）
+    with open(os.path.join(BASE, "vod.json"), "r", encoding="utf-8") as f:
+        vod = json.load(f)
+    if not isinstance(vod.get("class"), list) or not vod["class"]:
+        errors.append("vod.json 缺少 class 分类数组")
+    vods = vod.get("list")
+    if not isinstance(vods, list) or len(vods) < 20:
+        errors.append("vod.json 点播条目过少：%d" % (len(vods) if isinstance(vods, list) else 0))
+    else:
+        for v in vods:
+            if not v.get("vod_name") or not v.get("vod_play_url", "").startswith("正片$https://"):
+                errors.append("点播条目字段异常: %s" % v.get("vod_name"))
+                break
+            if not all(k in v for k in ("vod_id", "type_id", "vod_play_from")):
+                errors.append("点播条目缺少必要字段: %s" % v.get("vod_name"))
+                break
+
+    # 5. status.json / sources.json
     for name in ("status.json", "sources.json"):
         with open(os.path.join(BASE, name), "r", encoding="utf-8") as f:
             obj = json.load(f)
@@ -80,7 +107,7 @@ def main() -> int:
         for e in errors[:20]:
             print("  - " + e)
         return 1
-    print("校验通过：4 个固定分组，共 %d 个频道，CatTV.json / live.json / CatTV.m3u / status.json / sources.json 均符合 AVBox 约定" % total)
+    print("校验通过：4 个固定分组 %d 个频道 + %d 条合规公开点播，CatTV.json / live.json / vod.json / CatTV.m3u / status.json / sources.json 均符合 AVBox 约定" % (total, len(vods)))
     return 0
 
 

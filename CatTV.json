@@ -1,5 +1,17 @@
 {
-  "sites": [],
+  "sites": [
+    {
+      "key": "cattv_public_vod",
+      "name": "CatTV 公开点播",
+      "type": 0,
+      "api": "https://cdn.jsdelivr.net/gh/wuhui8201/cattv-autosource@main/vod.json",
+      "searchable": 0,
+      "quickSearch": 0,
+      "changeable": 0,
+      "filterable": 0,
+      "timeout": 12
+    }
+  ],
   "lives": [
     {
       "name": "CatTV 优选直播",

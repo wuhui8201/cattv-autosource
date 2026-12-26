@@ -1,22 +1,24 @@
 {
-  "updated": "2026-12-26T13:02:46+08:00",
-  "version": "2026.12.26.1302",
-  "elapsed_sec": 114.7,
-  "total_channels": 191,
+  "updated": "2026-12-26T14:15:25+08:00",
+  "version": "2026.12.26.1415",
+  "elapsed_sec": 175.5,
+  "total_channels": 194,
   "groups": {
-    "中央": 8,
-    "地方": 173,
-    "港澳台": 3,
-    "轮播": 7
+    "中央": 11,
+    "地方": 171,
+    "港澳台": 6,
+    "轮播": 6
   },
-  "candidates": 777,
-  "probed_urls": 1342,
-  "working_urls": 302,
-  "selected_urls": 199,
-  "avg_latency_ms": 6805.2,
-  "median_latency_ms": 6877.4,
-  "p90_latency_ms": 10942.6,
-  "active_upstreams": 10,
+  "candidates": 776,
+  "probed_urls": 1340,
+  "working_urls": 303,
+  "selected_urls": 200,
+  "avg_latency_ms": 6883.2,
+  "median_latency_ms": 7239.6,
+  "p90_latency_ms": 11106.5,
+  "active_upstreams": 9,
+  "vod_items": 80,
+  "vod_categories": 11,
   "catalogs": [
     {
       "name": "Collect-IPTV 低延迟优选",
@@ -51,8 +53,8 @@
     {
       "name": "ssili126/tv 酒店组播转单播",
       "url": "https://raw.githubusercontent.com/ssili126/tv/main/itvlist.txt",
-      "ok": true,
-      "entries": 6
+      "ok": false,
+      "entries": 0
     },
     {
       "name": "iptv-org 中国大陆",
@@ -100,11 +102,11 @@
     ],
     [
       "zby.130519.xyz",
-      40
+      41
     ],
     [
       "38.75.136.137",
-      35
+      36
     ],
     [
       "php.jdshipin.com",
@@ -115,12 +117,12 @@
       30
     ],
     [
-      "120.76.248.139",
+      "2409:8087:8:21::18",
       21
     ],
     [
-      "2409:8087:8:21::18",
-      20
+      "120.76.248.139",
+      21
     ],
     [
       "r.jdshipin.com",

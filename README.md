@@ -1,12 +1,13 @@
-# CatTV 定制直播源 · 每周自愈优选
+# CatTV 定制播放源 · 每周自愈优选
 
-> 固定导入地址 + 中央/地方/港澳台/轮播四类分组 + 实测稳定性与低延迟优选 + 每周自动更新
+> 固定导入地址 + 中央/地方/港澳台/轮播四类直播分组 + 合规公开点播 + 实测稳定性与低延迟优选 + 每周自动更新
 
-本项目为 [CatTV](https://github.com/wsh-feiyu/CatTV)（基于 [AVBox](https://github.com/XiaochangXu/AVBox) 二次开发的空壳播放器）定制一份**可持续维护的直播源配置**。不押注单个易失效地址，而是每周从多个公开清单采集候选、实测每条 HLS 流的可用性与延时，按评分优选主备线路并自动生成四类分组配置。
+本项目为 [CatTV](https://github.com/wsh-feiyu/CatTV)（基于 [AVBox](https://github.com/XiaochangXu/AVBox) 二次开发的空壳播放器）定制一份**可持续维护的播放源配置**。不押注单个易失效地址，而是每周从多个公开清单采集直播候选、实测每条 HLS 流的可用性与延时，按评分优选主备线路并自动生成四类分组配置；点播部分仅索引中央广播电视总台央视网官网公开免费视频直链。
 
 ## 用途说明与免责声明
 
 - **仅用于个人技术学习研究**：项目只做公开流地址的可用性探测、健康评分、线路容错与分组整理等工程实践，**不制作、上传、存储、转存或分发任何音视频内容**。
+- **公开点播范围**：点播接口 `vod.json` 仅索引中央广播电视总台央视网（tv.cctv.com）官网公开免费视频的官方 HLS 播放直链，不含任何第三方影视采集站或版权不明资源；版权归央视网及内容权利方所有，请通过官方平台支持正版。
 - **尊重上游与版权**：候选地址全部来自社区已公开的清单仓库，版权与维护权归各自作者及内容权利方所有；本项目不改写、不代理、不转码任何媒体流，所有播放请求均由用户设备直接向第三方源站发起。
 - **授权与合规**：直播源的合法性、稳定性与授权情况由提供方及用户自行判断并承担；请遵守所在地区法律法规，支持正版及官方平台（央视影音/央视频、各卫视官方客户端等）。若某位作者不希望其地址被纳入检测清单，请提 Issue，会第一时间移除。
 - **不推广、不引流、不收费**：不面向他人组织分发，没有任何变现行为。
@@ -27,9 +28,13 @@ CatTV → **配置管理** 有两个独立入口，**不要填反**（只需添�
 
 保存并启用后即可看到「中央 / 地方 / 港澳台 / 轮播」四类分组。**此处不要填 `CatTV.json`**：它是点播+直播总配置，填进「直播」页会保存成功但频道列表为空。
 
-### 方式二：点播+直播总配置
+### 方式二：点播+直播总配置（推荐完整体验）
 
-进入 **「点播」标签 → 添加点播订阅**，地址填 `https://raw.githubusercontent.com/wuhui8201/cattv-autosource/main/CatTV.json`（国内加速：`https://gh-proxy.org/https://raw.githubusercontent.com/wuhui8201/cattv-autosource/main/CatTV.json`），并打开 **「跟随点播源」**。`CatTV.json` 中 `sites: []`（遵守 CatTV 不预置内容的原则），`lives[0].url` 指向 CDN 上的 `live.json`。
+进入 **「点播」标签 → 添加点播订阅**，地址填 `https://raw.githubusercontent.com/wuhui8201/cattv-autosource/main/CatTV.json`（国内加速：`https://gh-proxy.org/https://raw.githubusercontent.com/wuhui8201/cattv-autosource/main/CatTV.json`），并打开 **「跟随点播源」**。
+
+- `sites[0]` 指向 `https://cdn.jsdelivr.net/gh/wuhui8201/cattv-autosource@main/vod.json`（MacCMS JSON 格式，含「推荐 / 新闻 / 综合 / 财经 / 文艺 / 体育 / 电影 / 纪录 / 科教 / 戏曲 / 社会与法 / 少儿」等分类，内容为央视网官网公开免费视频，直链均经实测），点播页可直接浏览播放。
+- `lives[0].url` 指向 CDN 上的 `live.json`，配合「跟随点播源」自动加载四类直播分组。
+- 若只想单独添加点播源，也可在点播标签直接填 `vod.json` 地址。
 
 > 其他地址：状态报告 `https://raw.githubusercontent.com/wuhui8201/cattv-autosource/main/status.html`；全量频道明细 `https://raw.githubusercontent.com/wuhui8201/cattv-autosource/main/sources.json`。
 > 注：jsDelivr 对 `CatTV.json` 的缓存可能滞后，总配置以 raw / gh-proxy 为准；`live.json` 走 jsDelivr CDN 不受影响。
@@ -65,7 +70,8 @@ CatTV → **配置管理** 有两个独立入口，**不要填反**（只需添�
 低延迟 & 稳定性评分（首包耗时、切片时长、HTTPS、官方域名、来源优先级）
         │
         ▼
-同频道优选不同主机的主备线路 -> live.json / CatTV.m3u / CatTV.json / status.html
+同频道优选不同主机的主备线路 -> live.json / CatTV.m3u / CatTV.json
+央视网公开视频栏目 -> 官方 HLS 直链实测 -> vod.json（MacCMS 点播接口）
         │
         ▼
 GitHub Actions 每周一 12:00（北京时间）自动复检并提交
@@ -80,7 +86,7 @@ GitHub Actions 每周一 12:00（北京时间）自动复检并提交
 
 ### 云端（本仓库默认启用）
 
-`.github/workflows/auto-update.yml` 每周一 `0 4 * * 1`（UTC，即北京时间 12:00）运行 `python keeper.py --ci`，完成探测、评分、生成与结构校验；内容有变化时自动提交。也可在仓库 **Actions → CatTV 直播源 · 每周优选更新 → Run workflow** 手动立即刷新。
+`.github/workflows/auto-update.yml` 每周一 `0 4 * * 1`（UTC，即北京时间 12:00）运行 `python keeper.py --ci`，完成直播探测评分、公开点播直链复核、产物生成与结构校验；内容有变化时自动提交并刷新 jsDelivr 缓存。也可在仓库 **Actions → CatTV 播放源 · 每周优选更新 → Run workflow** 手动立即刷新。
 
 因为导入地址固定，客户端检测到配置变化后重新加载/重启即可生效；`status.html` 会显示最近一次检测时间。
 
@@ -88,7 +94,7 @@ GitHub Actions 每周一 12:00（北京时间）自动复检并提交
 
 ```bash
 python keeper.py            # 采集、探测并重新生成全部产物
-python verify_bundle.py     # 校验 4 个分组与 AVBox 配置结构
+python verify_bundle.py     # 校验直播 4 分组与点播、AVBox 配置结构
 ```
 
 需要 Python 3.9+，仅使用标准库，无需安装第三方依赖。
@@ -97,8 +103,9 @@ python verify_bundle.py     # 校验 4 个分组与 AVBox 配置结构
 
 | 文件 | 作用 |
 |---|---|
-| `CatTV.json` | 总配置入口，`sites: []` + `lives` 指向 `live.json`，附 EPG 地址 |
+| `CatTV.json` | 总配置入口，`sites[0]` 指向 `vod.json` + `lives[0]` 指向 `live.json`，附 EPG 地址 |
 | `live.json` | AVBox/TVBox 原生四类分组数组，内含每条频道的优选与备用线路 |
+| `vod.json` | MacCMS JSON 点播接口，仅索引央视网官网公开免费视频直链（每周复核） |
 | `CatTV.m3u` | 等价 M3U 播放列表，供通用播放器或备用订阅使用 |
 | `sources.json` | 上游清单状态与全量频道明细（评分、延时、线路数、地址） |
 | `status.html` / `status.json` | 可视化健康报告与机器可读检测指标 |
@@ -118,4 +125,4 @@ python verify_bundle.py     # 校验 4 个分组与 AVBox 配置结构
 
 ## 致谢
 
-感谢 [CatTV](https://github.com/wsh-feiyu/CatTV)、[AVBox](https://github.com/XiaochangXu/AVBox) 以及所有公开维护 IPTV 清单的社区项目：[Collect-IPTV](https://github.com/zilong7728/Collect-IPTV)、[vbskycn/iptv](https://github.com/vbskycn/iptv)、[小旭/iptv](https://gitee.com/yuer0304/iptv)、[iptv-org/iptv](https://github.com/iptv-org/iptv)、[Guovin/iptv-api](https://github.com/Guovin/iptv-api)、[ssili126/tv](https://github.com/ssili126/tv) 等。本仓库仅做公开地址的健康检测与分组封装，不托管任何媒体资源。
+感谢 [央视网](https://tv.cctv.com/) 提供的公开免费视频、[CatTV](https://github.com/wsh-feiyu/CatTV)、[AVBox](https://github.com/XiaochangXu/AVBox) 以及所有公开维护 IPTV 清单的社区项目：[Collect-IPTV](https://github.com/zilong7728/Collect-IPTV)、[vbskycn/iptv](https://github.com/vbskycn/iptv)、[小旭/iptv](https://gitee.com/yuer0304/iptv)、[iptv-org/iptv](https://github.com/iptv-org/iptv)、[Guovin/iptv-api](https://github.com/Guovin/iptv-api)、[ssili126/tv](https://github.com/ssili126/tv) 等。本仓库仅做公开地址的健康检测与分组封装，不托管任何媒体资源。
