@@ -73,7 +73,7 @@ python test_single_link.py    # 仅从上述单个订阅链接出发，按 CatTV
 操作顺序：
 
 1. 编辑本仓库 `config.json` 的 `custom_sites`（**不要直接改 `CatTV.json`**，每周任务会重新生成并覆盖它）。
-2. 本地跑 `python keeper.py --ci` 或等每周一自动更新，也可以直接在仓库 Actions 手动触发；生成后 `CatTV.json` 的 `sites` 会包含你的站点。
+2. 在仓库 **Actions → CatTV 播放源 · 每周优选更新 → Run workflow** 手动触发一次（推荐，云端生成并推送）；或等每周一自动更新；或本地跑 `python keeper.py --ci` 后自行推送。生成后 `CatTV.json` 的 `sites` 会包含你的站点，且后续每周更新都会自动保留。
 3. 在 CatTV 里删除旧订阅、重新添加同一个订阅链接（或重启应用）刷新缓存，点播页切换站点即可使用。
 4. 用 `python test_single_link.py` 自测：除基线链路外，会对每个自定义站点发 `ac=detail` / `ac=videolist` 请求做连通性检查（告警不阻塞基线结果）；`python verify_bundle.py` 会校验站点结构与 key 唯一性。
 
