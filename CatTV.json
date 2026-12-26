@@ -17,7 +17,7 @@
       "name": "CatTV 优选直播",
       "type": 0,
       "url": "https://gh-proxy.org/https://raw.githubusercontent.com/wuhui8201/cattv-autosource/main/live.json",
-      "epg": "https://epg.112114.xyz/pp.xml",
+      "epg": "http://epg.51zmt.top:8000/e.xml",
       "timeout": 10,
       "ua": "Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 CatTV-AutoSource/1.0"
     }

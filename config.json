@@ -64,8 +64,8 @@
   ],
   "extra_sources": [],
   "epg": [
-    "https://epg.112114.xyz/pp.xml",
-    "http://epg.51zmt.top:8000/e.xml"
+    "http://epg.51zmt.top:8000/e.xml",
+    "https://epg.112114.xyz/pp.xml"
   ],
   "probe": {
     "timeout": 4.0,

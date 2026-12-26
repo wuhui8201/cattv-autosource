@@ -24,7 +24,7 @@ https://gh-proxy.org/https://raw.githubusercontent.com/wuhui8201/cattv-autosourc
 
 - `CatTV.json` 是点播与直播合并后的总配置：`sites[0]` 提供点播，`lives[0]` 提供直播加载地址。开启「跟随点播源」后，CatTV 在 `parseJson` 中同时应用 `sites` 与 `lives`，自动加载「中央 / 地方 / 港澳台 / 轮播」四类分组。
 - 点播站点 `sites[0].type = 1`（JSON 接口 `ac=detail`），指向 `vod.json`；MacCMS JSON 格式，含「推荐 / 新闻 / 综合 / 财经 / 文艺 / 体育 / 电影 / 纪录 / 科教 / 戏曲 / 社会与法」11 个分类、80 条央视网官网公开免费视频，直链均经实测。
-- 直播线路 `lives[0].url` 指向 `live.json`，附 EPG `https://epg.112114.xyz/pp.xml`，超时 10 秒，190 个频道 / 195 条线路。
+- 直播线路 `lives[0].url` 指向 `live.json`，附 EPG `http://epg.51zmt.top:8000/e.xml`（实测可达，备用 `https://epg.112114.xyz/pp.xml`），超时 10 秒，190 个频道 / 195 条线路。
 - **若此前导入过旧配置**：CatTV 会缓存订阅内容，请先删除「点播」里的旧订阅；若曾在「直播」页单独设置过源，也请删除或切回「跟随点播源」，再重新添加上面这一个链接并重启应用，以刷新缓存。
 
 > 备用单链接（GitHub 直链）：`https://raw.githubusercontent.com/wuhui8201/cattv-autosource/main/CatTV.json`
