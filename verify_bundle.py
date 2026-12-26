@@ -25,7 +25,8 @@ def main() -> int:
         for item in lives:
             if item.get("type", 0) not in (0, "0") or not item.get("url", "").startswith("https://"):
                 errors.append("CatTV.json lives 项不符合 type=0 + https url 约定: %s" % item)
-            elif not item["url"].endswith("/main/live.json") or "/main/main/" in item["url"]:
+            elif not (item["url"].endswith("/main/live.json")
+                      or item["url"].endswith("@main/live.json")) or "/main/main/" in item["url"]:
                 errors.append("CatTV.json lives 导入地址路径异常: %s" % item["url"])
 
     # 2. live.json 必须为顶层分组数组（AVBox: TxtSubscribe.parseToJsonArray -> LiveChannelParser.parse）

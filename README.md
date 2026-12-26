@@ -28,7 +28,7 @@ CatTV → **配置管理** → 导入订阅（只需导入一次，固定地址�
 - `https://gh-proxy.org/https://raw.githubusercontent.com/wuhui8201/cattv-autosource/main/CatTV.json`
 - `https://cdn.jsdelivr.net/gh/wuhui8201/cattv-autosource@main/CatTV.json`
 
-> 说明：`CatTV.json` 中 `sites` 为空数组，遵守 CatTV「不预置任何影视内容」的原则，仅提供直播分组入口；直播配置建议将「超时」设为 **10~15 秒**。每个频道内置 1 条优选线路与至多 3 条备用线路，播放异常时可在播放器「线路」中手动切换。
+> 说明：`CatTV.json` 中 `sites` 为空数组，遵守 CatTV「不预置任何影视内容」的原则，仅提供直播分组入口，其中 `lives[0].url` 默认指向 jsDelivr CDN 上的 `live.json`（每周任务自动刷新缓存；如需 raw 直链可自行替换该字段）；直播配置建议将「超时」设为 **10~15 秒**。每个频道内置 1 条优选线路与至多 3 条备用线路，播放异常时可在播放器「线路」中手动切换。
 
 ## 频道分类
 

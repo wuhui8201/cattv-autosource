@@ -673,7 +673,8 @@ def main() -> int:
         "lives": [{
             "name": "CatTV 优选直播",
             "type": 0,
-            "url": "%s/live.json" % repo_raw,
+            "url": "https://cdn.jsdelivr.net/gh/%s@%s/live.json" % (
+                cfg["repository"], cfg["branch"]),
             "epg": epg_url,
             "timeout": 10,
             "ua": UA,
