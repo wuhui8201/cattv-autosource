@@ -40,10 +40,10 @@
   <div class="cards"><div class="card"><div class="k">有效频道</div><div class="v">194 <small>个（4 类分组）</small></div></div><div class="card"><div class="k">中央 / 地方</div><div class="v">11 / 171 <small></small></div></div><div class="card"><div class="k">港澳台 / 轮播</div><div class="v">6 / 6 <small></small></div></div><div class="card"><div class="k">公开点播</div><div class="v">80 <small>条 / 11 分类</small></div></div><div class="card"><div class="k">中位预估延时</div><div class="v">7240 <small>ms</small></div></div><div class="card"><div class="k">可用线路 / 实测</div><div class="v">303 / 1340 <small></small></div></div><div class="card"><div class="k">生成版本</div><div class="v">2026.12.26.1415 <small></small></div></div></div>
   <div class="panel">
     <h2>导入地址（固定不变，每周自动刷新）</h2>
-    <p><b>方式一 · 只看直播（推荐）</b>（配置管理 → 直播 → 添加直播源，名称任意）：<br><code>https://cdn.jsdelivr.net/gh/wuhui8201/cattv-autosource@main/live.json</code><br>
-    <span class="meta">备用线路：<code>https://gh-proxy.org/https://raw.githubusercontent.com/wuhui8201/cattv-autosource/main/live.json</code> · M3U：<code>https://cdn.jsdelivr.net/gh/wuhui8201/cattv-autosource@main/CatTV.m3u</code>；此处不要填 CatTV.json，否则频道列表为空</span></p>
-    <p><b>方式二 · 点播+直播总配置（推荐完整体验）</b>（配置管理 → 点播 → 添加订阅，并开启「跟随点播源」）：<br><code>https://raw.githubusercontent.com/wuhui8201/cattv-autosource/main/CatTV.json</code><br>
-    <span class="meta">内含「CatTV 公开点播」站点（type=1 JSON 接口，仅索引央视网公开免费视频直链）：<code>https://cdn.jsdelivr.net/gh/wuhui8201/cattv-autosource@main/vod.json</code>；若此前导入过旧版配置，请先删除旧订阅再重新添加以刷新缓存。</span></p>
+    <p><b>方式一 · 只看直播（推荐）</b>（配置管理 → 直播 → 添加直播源，名称任意）：<br><code>https://gh-proxy.org/https://raw.githubusercontent.com/wuhui8201/cattv-autosource/main/live.json</code><br>
+    <span class="meta">M3U 备用：<code>https://cdn.jsdelivr.net/gh/wuhui8201/cattv-autosource@main/CatTV.m3u</code>；此处不要填 CatTV.json，否则频道列表为空</span></p>
+    <p><b>方式二 · 点播+直播总配置（推荐完整体验）</b>（配置管理 → 点播 → 添加订阅，并开启「跟随点播源」）：<br><code>https://gh-proxy.org/https://raw.githubusercontent.com/wuhui8201/cattv-autosource/main/CatTV.json</code><br>
+    <span class="meta">内含「CatTV 公开点播」站点（type=1 JSON 接口，仅索引央视网公开免费视频直链）：<code>https://gh-proxy.org/https://raw.githubusercontent.com/wuhui8201/cattv-autosource/main/vod.json</code>；若此前导入过旧版配置，请先删除旧订阅再重新添加以刷新缓存。</span></p>
     <p class="meta">直播分类顺序固定为：中央 / 地方 / 港澳台 / 轮播；每个频道内置 1 条优选线路与多条备用线路，播放失败可在「线路」中切换。建议直播超时设为 10~15 秒。</p>
   </div>
   <div class="panel">

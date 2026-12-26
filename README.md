@@ -22,23 +22,23 @@ CatTV → **配置管理** 有两个独立入口，**不要填反**（只需添�
 
 | 线路 | 地址 |
 |---|---|
-| jsDelivr CDN（推荐） | `https://cdn.jsdelivr.net/gh/wuhui8201/cattv-autosource@main/live.json` |
-| gh-proxy 加速备用 | `https://gh-proxy.org/https://raw.githubusercontent.com/wuhui8201/cattv-autosource/main/live.json` |
+| gh-proxy 实时加速（推荐） | `https://gh-proxy.org/https://raw.githubusercontent.com/wuhui8201/cattv-autosource/main/live.json` |
+| GitHub 直链备用 | `https://raw.githubusercontent.com/wuhui8201/cattv-autosource/main/live.json` |
 | M3U 格式备用 | `https://cdn.jsdelivr.net/gh/wuhui8201/cattv-autosource@main/CatTV.m3u` |
 
 保存并启用后即可看到「中央 / 地方 / 港澳台 / 轮播」四类分组。**此处不要填 `CatTV.json`**：它是点播+直播总配置，填进「直播」页会保存成功但频道列表为空。
 
 ### 方式二：点播+直播总配置（推荐完整体验）
 
-进入 **「点播」标签 → 添加点播订阅**，地址填 `https://raw.githubusercontent.com/wuhui8201/cattv-autosource/main/CatTV.json`（国内加速：`https://gh-proxy.org/https://raw.githubusercontent.com/wuhui8201/cattv-autosource/main/CatTV.json`），并打开 **「跟随点播源」**。
+进入 **「点播」标签 → 添加点播订阅**，地址填 `https://gh-proxy.org/https://raw.githubusercontent.com/wuhui8201/cattv-autosource/main/CatTV.json`（GitHub 直链备用：`https://raw.githubusercontent.com/wuhui8201/cattv-autosource/main/CatTV.json`），并打开 **「跟随点播源」**。
 
-- `sites[0]` 指向 `https://cdn.jsdelivr.net/gh/wuhui8201/cattv-autosource@main/vod.json`，**`type: 1`**（CatTV/AVBox 中 `0` 为 XML 接口 `ac=videolist`，`1` 为 JSON 接口 `ac=detail`；填错会导致点播页空白）。MacCMS JSON 格式，含「推荐 / 新闻 / 综合 / 财经 / 文艺 / 体育 / 电影 / 纪录 / 科教 / 戏曲 / 社会与法」11 个分类，内容为央视网官网公开免费视频，直链均经实测，点播页可直接浏览播放。
+- `sites[0]` 指向 `https://gh-proxy.org/https://raw.githubusercontent.com/wuhui8201/cattv-autosource/main/vod.json`，**`type: 1`**（CatTV/AVBox 中 `0` 为 XML 接口 `ac=videolist`，`1` 为 JSON 接口 `ac=detail`；填错会导致点播页空白）。MacCMS JSON 格式，含「推荐 / 新闻 / 综合 / 财经 / 文艺 / 体育 / 电影 / 纪录 / 科教 / 戏曲 / 社会与法」11 个分类，内容为央视网官网公开免费视频，直链均经实测，点播页可直接浏览播放。
 - `lives[0].url` 指向 CDN 上的 `live.json`，配合「跟随点播源」自动加载四类直播分组。
 - **此处必须填 `CatTV.json`（含 `sites` 的总配置）**：`vod.json` 只是站点接口，直接填进点播订阅会因缺少 `sites` 而加载失败。
 - **若此前已导入过旧版配置**：CatTV 会缓存订阅内容，请在「点播」里删除旧订阅后重新添加上述地址，再回到首页刷新，才能加载新的 `type: 1` 配置。
 
 > 其他地址：状态报告 `https://raw.githubusercontent.com/wuhui8201/cattv-autosource/main/status.html`；全量频道明细 `https://raw.githubusercontent.com/wuhui8201/cattv-autosource/main/sources.json`。
-> 注：jsDelivr 对 `CatTV.json` 的缓存可能滞后，总配置以 raw / gh-proxy 为准；`live.json` 走 jsDelivr CDN 不受影响。
+> 注：jsDelivr 对 `live.json` / `vod.json` 的缓存更新存在明显滞后，因此全链路统一采用 `gh-proxy.org` 实时直连 raw，保证每周更新后客户端能立即拿到新内容。
 
 > 说明：直播超时建议设为 **10~15 秒**。每个频道内置 1 条优选线路与至多 3 条备用线路，播放异常时可在播放器「线路」中手动切换。
 

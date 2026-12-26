@@ -801,6 +801,8 @@ def main() -> int:
     # 2) CatTV.m3u —— 兼容 M3U 播放器；同名多行在 AVBox 中会自动合并为多条线路
     repo_raw = "https://raw.githubusercontent.com/%s/%s" % (
         cfg["repository"], cfg["branch"])
+    # jsDelivr 对 live.json/vod.json 缓存滞后明显（purge 后仍返回旧版），统一走 gh-proxy 实时读取
+    repo_cdn = "https://gh-proxy.org/" + repo_raw
     lines = ['#EXTM3U x-tvg-url="%s"' % epg_url,
              "# Generated: %s | CatTV AutoSource" % ts]
     for g in GROUPS:
@@ -825,8 +827,7 @@ def main() -> int:
             "name": "CatTV 公开点播",
             # CatTV/AVBox: 0=XML(ac=videolist, sortXml/xml), 1=JSON(ac=detail, sortJson/json)
             "type": 1,
-            "api": "https://cdn.jsdelivr.net/gh/%s@%s/vod.json" % (
-                cfg["repository"], cfg["branch"]),
+            "api": "%s/vod.json" % repo_cdn,
             "searchable": 0,
             "quickSearch": 0,
             "changeable": 0,
@@ -836,8 +837,7 @@ def main() -> int:
         "lives": [{
             "name": "CatTV 优选直播",
             "type": 0,
-            "url": "https://cdn.jsdelivr.net/gh/%s@%s/live.json" % (
-                cfg["repository"], cfg["branch"]),
+            "url": "%s/live.json" % repo_cdn,
             "epg": epg_url,
             "timeout": 10,
             "ua": UA,
@@ -980,10 +980,10 @@ def write_html(path: str, status: dict, grouped: dict, cfg: dict) -> None:
   <div class="cards">__CARDS__</div>
   <div class="panel">
     <h2>导入地址（固定不变，每周自动刷新）</h2>
-    <p><b>方式一 · 只看直播（推荐）</b>（配置管理 → 直播 → 添加直播源，名称任意）：<br><code>https://cdn.jsdelivr.net/gh/__REPO__@main/live.json</code><br>
-    <span class="meta">备用线路：<code>https://gh-proxy.org/https://raw.githubusercontent.com/__REPO__/main/live.json</code> · M3U：<code>https://cdn.jsdelivr.net/gh/__REPO__@main/CatTV.m3u</code>；此处不要填 CatTV.json，否则频道列表为空</span></p>
-    <p><b>方式二 · 点播+直播总配置（推荐完整体验）</b>（配置管理 → 点播 → 添加订阅，并开启「跟随点播源」）：<br><code>https://raw.githubusercontent.com/__REPO__/main/CatTV.json</code><br>
-    <span class="meta">内含「CatTV 公开点播」站点（type=1 JSON 接口，仅索引央视网公开免费视频直链）：<code>https://cdn.jsdelivr.net/gh/__REPO__@main/vod.json</code>；若此前导入过旧版配置，请先删除旧订阅再重新添加以刷新缓存。</span></p>
+    <p><b>方式一 · 只看直播（推荐）</b>（配置管理 → 直播 → 添加直播源，名称任意）：<br><code>https://gh-proxy.org/https://raw.githubusercontent.com/__REPO__/main/live.json</code><br>
+    <span class="meta">M3U 备用：<code>https://cdn.jsdelivr.net/gh/__REPO__@main/CatTV.m3u</code>；此处不要填 CatTV.json，否则频道列表为空</span></p>
+    <p><b>方式二 · 点播+直播总配置（推荐完整体验）</b>（配置管理 → 点播 → 添加订阅，并开启「跟随点播源」）：<br><code>https://gh-proxy.org/https://raw.githubusercontent.com/__REPO__/main/CatTV.json</code><br>
+    <span class="meta">内含「CatTV 公开点播」站点（type=1 JSON 接口，仅索引央视网公开免费视频直链）：<code>https://gh-proxy.org/https://raw.githubusercontent.com/__REPO__/main/vod.json</code>；若此前导入过旧版配置，请先删除旧订阅再重新添加以刷新缓存。</span></p>
     <p class="meta">直播分类顺序固定为：中央 / 地方 / 港澳台 / 轮播；每个频道内置 1 条优选线路与多条备用线路，播放失败可在「线路」中切换。建议直播超时设为 10~15 秒。</p>
   </div>
   <div class="panel">
