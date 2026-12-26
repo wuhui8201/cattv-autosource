@@ -18,7 +18,7 @@ CatTV → **配置管理** → 导入订阅（只需导入一次，固定地址�
 | 用途 | 固定地址 |
 |---|---|
 | 点播+直播总配置（推荐） | `https://raw.githubusercontent.com/wuhui8201/cattv-autosource/main/CatTV.json` |
-| 仅直播订阅 | `https://raw.githubusercontent.com/wuhui8201/cattv-autosource/main/live.json` |
+| 仅直播订阅（CDN） | `https://cdn.jsdelivr.net/gh/wuhui8201/cattv-autosource@main/live.json` |
 | 兼容 M3U 的播放器 | `https://raw.githubusercontent.com/wuhui8201/cattv-autosource/main/CatTV.m3u` |
 | 状态报告 | `https://raw.githubusercontent.com/wuhui8201/cattv-autosource/main/status.html` |
 | 全量频道明细 | `https://raw.githubusercontent.com/wuhui8201/cattv-autosource/main/sources.json` |
@@ -26,7 +26,9 @@ CatTV → **配置管理** → 导入订阅（只需导入一次，固定地址�
 国内访问 `raw.githubusercontent.com` 较慢时，可替换为下列加速前缀：
 
 - `https://gh-proxy.org/https://raw.githubusercontent.com/wuhui8201/cattv-autosource/main/CatTV.json`
-- `https://cdn.jsdelivr.net/gh/wuhui8201/cattv-autosource@main/CatTV.json`
+- `https://gh-proxy.org/https://raw.githubusercontent.com/wuhui8201/cattv-autosource/main/live.json`（仅直播订阅备用）
+
+> 注：jsDelivr 对 `CatTV.json` 的缓存可能滞后，总配置请以 `raw.githubusercontent.com` 或 `gh-proxy.org` 为准；`live.json` 走 jsDelivr CDN 不受影响。
 
 > 说明：`CatTV.json` 中 `sites` 为空数组，遵守 CatTV「不预置任何影视内容」的原则，仅提供直播分组入口，其中 `lives[0].url` 默认指向 jsDelivr CDN 上的 `live.json`（每周任务自动刷新缓存；如需 raw 直链可自行替换该字段）；直播配置建议将「超时」设为 **10~15 秒**。每个频道内置 1 条优选线路与至多 3 条备用线路，播放异常时可在播放器「线路」中手动切换。
 
