@@ -1,0 +1,131 @@
+{
+  "updated": "2026-12-26T13:02:46+08:00",
+  "version": "2026.12.26.1302",
+  "elapsed_sec": 114.7,
+  "total_channels": 191,
+  "groups": {
+    "中央": 8,
+    "地方": 173,
+    "港澳台": 3,
+    "轮播": 7
+  },
+  "candidates": 777,
+  "probed_urls": 1342,
+  "working_urls": 302,
+  "selected_urls": 199,
+  "avg_latency_ms": 6805.2,
+  "median_latency_ms": 6877.4,
+  "p90_latency_ms": 10942.6,
+  "active_upstreams": 10,
+  "catalogs": [
+    {
+      "name": "Collect-IPTV 低延迟优选",
+      "url": "https://raw.githubusercontent.com/zilong7728/Collect-IPTV/main/best_sorted.m3u",
+      "ok": true,
+      "entries": 538
+    },
+    {
+      "name": "IPTV-CCTV 央视专集",
+      "url": "https://huggingface.co/datasets/junwen-yang/iptv-cctv/resolve/main/cctv.m3u",
+      "ok": false,
+      "entries": 0
+    },
+    {
+      "name": "mrx1123 央视多线路(实测重建)",
+      "url": "https://gist.githubusercontent.com/mrx1123/b97f6274b12e935064b96bb493b78b2d/raw/cctv.m3u",
+      "ok": true,
+      "entries": 103
+    },
+    {
+      "name": "vbskycn/iptv IPv4",
+      "url": "https://raw.githubusercontent.com/vbskycn/iptv/master/tv/iptv4.m3u",
+      "ok": true,
+      "entries": 303
+    },
+    {
+      "name": "小旭/iptv 运营商 IPv6",
+      "url": "https://gitee.com/yuer0304/iptv/raw/master/IPv6.m3u",
+      "ok": true,
+      "entries": 168
+    },
+    {
+      "name": "ssili126/tv 酒店组播转单播",
+      "url": "https://raw.githubusercontent.com/ssili126/tv/main/itvlist.txt",
+      "ok": true,
+      "entries": 6
+    },
+    {
+      "name": "iptv-org 中国大陆",
+      "url": "https://iptv-org.github.io/iptv/countries/cn.m3u",
+      "ok": true,
+      "entries": 158
+    },
+    {
+      "name": "iptv-org 中国香港",
+      "url": "https://iptv-org.github.io/iptv/countries/hk.m3u",
+      "ok": true,
+      "entries": 25
+    },
+    {
+      "name": "iptv-org 中国澳门",
+      "url": "https://iptv-org.github.io/iptv/countries/mo.m3u",
+      "ok": true,
+      "entries": 6
+    },
+    {
+      "name": "iptv-org 中国台湾",
+      "url": "https://iptv-org.github.io/iptv/countries/tw.m3u",
+      "ok": true,
+      "entries": 38
+    },
+    {
+      "name": "Guovin/iptv-api 测速结果",
+      "url": "https://guovin.github.io/iptv-api/result.m3u",
+      "ok": true,
+      "entries": 837
+    }
+  ],
+  "top_failed_hosts": [
+    [
+      "sxydajtvlive.sx.chinamobile.com",
+      162
+    ],
+    [
+      "live.metshop.top",
+      129
+    ],
+    [
+      "63.141.230.178",
+      48
+    ],
+    [
+      "zby.130519.xyz",
+      40
+    ],
+    [
+      "38.75.136.137",
+      35
+    ],
+    [
+      "php.jdshipin.com",
+      32
+    ],
+    [
+      "live.264788.xyz",
+      30
+    ],
+    [
+      "120.76.248.139",
+      21
+    ],
+    [
+      "2409:8087:8:21::18",
+      20
+    ],
+    [
+      "r.jdshipin.com",
+      18
+    ]
+  ],
+  "changes": []
+}

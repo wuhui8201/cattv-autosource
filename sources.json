@@ -1,0 +1,1999 @@
+{
+  "updated": "2026-12-26T13:02:46+08:00",
+  "version": "2026.12.26.1302",
+  "repository": "wuhui8201/cattv-autosource",
+  "catalogs": [
+    {
+      "name": "Collect-IPTV 低延迟优选",
+      "url": "https://raw.githubusercontent.com/zilong7728/Collect-IPTV/main/best_sorted.m3u",
+      "ok": true,
+      "entries": 538
+    },
+    {
+      "name": "IPTV-CCTV 央视专集",
+      "url": "https://huggingface.co/datasets/junwen-yang/iptv-cctv/resolve/main/cctv.m3u",
+      "ok": false,
+      "entries": 0
+    },
+    {
+      "name": "mrx1123 央视多线路(实测重建)",
+      "url": "https://gist.githubusercontent.com/mrx1123/b97f6274b12e935064b96bb493b78b2d/raw/cctv.m3u",
+      "ok": true,
+      "entries": 103
+    },
+    {
+      "name": "vbskycn/iptv IPv4",
+      "url": "https://raw.githubusercontent.com/vbskycn/iptv/master/tv/iptv4.m3u",
+      "ok": true,
+      "entries": 303
+    },
+    {
+      "name": "小旭/iptv 运营商 IPv6",
+      "url": "https://gitee.com/yuer0304/iptv/raw/master/IPv6.m3u",
+      "ok": true,
+      "entries": 168
+    },
+    {
+      "name": "ssili126/tv 酒店组播转单播",
+      "url": "https://raw.githubusercontent.com/ssili126/tv/main/itvlist.txt",
+      "ok": true,
+      "entries": 6
+    },
+    {
+      "name": "iptv-org 中国大陆",
+      "url": "https://iptv-org.github.io/iptv/countries/cn.m3u",
+      "ok": true,
+      "entries": 158
+    },
+    {
+      "name": "iptv-org 中国香港",
+      "url": "https://iptv-org.github.io/iptv/countries/hk.m3u",
+      "ok": true,
+      "entries": 25
+    },
+    {
+      "name": "iptv-org 中国澳门",
+      "url": "https://iptv-org.github.io/iptv/countries/mo.m3u",
+      "ok": true,
+      "entries": 6
+    },
+    {
+      "name": "iptv-org 中国台湾",
+      "url": "https://iptv-org.github.io/iptv/countries/tw.m3u",
+      "ok": true,
+      "entries": 38
+    },
+    {
+      "name": "Guovin/iptv-api 测速结果",
+      "url": "https://guovin.github.io/iptv-api/result.m3u",
+      "ok": true,
+      "entries": 837
+    }
+  ],
+  "groups": {
+    "中央": 8,
+    "地方": 173,
+    "港澳台": 3,
+    "轮播": 7
+  },
+  "channels": [
+    {
+      "name": "熊猫直播",
+      "group": "中央",
+      "score": 95.6,
+      "latency_ms": 422.2,
+      "lines": 1,
+      "urls": [
+        "https://gcwbndali.v.myalicdn.com/gcwbnd/ipanda1000_2/index.m3u8$优选"
+      ]
+    },
+    {
+      "name": "CGTN 新闻频道",
+      "group": "中央",
+      "score": 92.6,
+      "latency_ms": 4473.5,
+      "lines": 1,
+      "urls": [
+        "https://english-livebkali.cgtn.com/live/encgtn_0.m3u8$优选"
+      ]
+    },
+    {
+      "name": "CGTN法语",
+      "group": "中央",
+      "score": 83.4,
+      "latency_ms": 6387.9,
+      "lines": 1,
+      "urls": [
+        "http://espanol-liveali.cgtn.com/hls/LSveOGBaBw41Ea7ukkVAUdKQ220802LSTexu6xAuFH8VZNBLE1ZNEa220802cd.m3u8$优选"
+      ]
+    },
+    {
+      "name": "CGTN记录",
+      "group": "中央",
+      "score": 78.0,
+      "latency_ms": 10942.6,
+      "lines": 1,
+      "urls": [
+        "https://english-livetx.cgtn.com/hls/yypdjlctzb_hd.m3u8$优选"
+      ]
+    },
+    {
+      "name": "CCTV8",
+      "group": "中央",
+      "score": 71.5,
+      "latency_ms": 6494.7,
+      "lines": 2,
+      "urls": [
+        "http://124.165.251.82:85/tsfile/live/0008_1.m3u8?key=txiptv&playlive=1&authid=0$优选",
+        "http://gmxw.7766.org:808/hls/96/index.m3u8$备用1"
+      ]
+    },
+    {
+      "name": "中学生",
+      "group": "中央",
+      "score": 59.7,
+      "latency_ms": 10702.0,
+      "lines": 1,
+      "urls": [
+        "http://live-play.zxstv.com.cn/zhongxuesheng/zhongxuesheng.m3u8$优选"
+      ]
+    },
+    {
+      "name": "CCTV16",
+      "group": "中央",
+      "score": 55.2,
+      "latency_ms": 6189.4,
+      "lines": 1,
+      "urls": [
+        "http://gmxw.7766.org:808/hls/169/index.m3u8$优选"
+      ]
+    },
+    {
+      "name": "CCTV15",
+      "group": "中央",
+      "score": 43.4,
+      "latency_ms": 6750.3,
+      "lines": 1,
+      "urls": [
+        "http://gmxw.7766.org:808/hls/102/index.m3u8$优选"
+      ]
+    },
+    {
+      "name": "广西卫视",
+      "group": "地方",
+      "score": 100.0,
+      "latency_ms": 170.6,
+      "lines": 1,
+      "urls": [
+        "https://hlscdn.liangtv.cn/live/de0f97348eb84f62aa6b7d8cf0430770/dd505d87880c478f901f38560ca4d4e6.m3u8$优选"
+      ]
+    },
+    {
+      "name": "荆门新闻综合",
+      "group": "地方",
+      "score": 97.8,
+      "latency_ms": 298.6,
+      "lines": 1,
+      "urls": [
+        "https://stream.jmtv.com.cn/xwzh/playlist.m3u8?_upt=3e28e7271664278691$优选"
+      ]
+    },
+    {
+      "name": "古县综合",
+      "group": "地方",
+      "score": 97.8,
+      "latency_ms": 322.6,
+      "lines": 1,
+      "urls": [
+        "https://l2fpdktp.live.sxmty.com/live/hls/e4c3b363cc4549788e2d983f403e07db/d99ce1eb686e41b9afc888110bd95aa7.m3u8?zshanxd$优选"
+      ]
+    },
+    {
+      "name": "万州三峡移民",
+      "group": "地方",
+      "score": 96.0,
+      "latency_ms": 107.7,
+      "lines": 1,
+      "urls": [
+        "http://123.146.162.24:8017/c2F0hmi/1000/live.m3u8$优选"
+      ]
+    },
+    {
+      "name": "广州竞赛",
+      "group": "地方",
+      "score": 95.8,
+      "latency_ms": 144.6,
+      "lines": 1,
+      "urls": [
+        "http://8.138.7.223/tv/gzjs.m3u8$优选"
+      ]
+    },
+    {
+      "name": "汾西综合",
+      "group": "地方",
+      "score": 95.3,
+      "latency_ms": 437.7,
+      "lines": 1,
+      "urls": [
+        "https://qmmqvzoz.live.sxmty.com/live/hls/f24f8a390c084386a564074c9260100c/be3fdf07606145739ab2c4b80fe0136a.m3u8?zshanxd$优选"
+      ]
+    },
+    {
+      "name": "白山公共",
+      "group": "地方",
+      "score": 94.0,
+      "latency_ms": 223.0,
+      "lines": 1,
+      "urls": [
+        "http://stream8.jlntv.cn/baishan2/playlist.m3u8?zjild$优选"
+      ]
+    },
+    {
+      "name": "延边2",
+      "group": "地方",
+      "score": 93.9,
+      "latency_ms": 228.9,
+      "lines": 1,
+      "urls": [
+        "http://stream5.jlntv.cn/wq/playlist.m3u8$优选"
+      ]
+    },
+    {
+      "name": "广西国际",
+      "group": "地方",
+      "score": 93.8,
+      "latency_ms": 502.8,
+      "lines": 1,
+      "urls": [
+        "https://hlscdn.liangtv.cn/live/0234c48e0bc24fe1b41b9999a253e581/1075ee38e04f490690f6a36a16e09c79.m3u8$优选"
+      ]
+    },
+    {
+      "name": "东方卫视",
+      "group": "地方",
+      "score": 92.7,
+      "latency_ms": 4459.1,
+      "lines": 1,
+      "urls": [
+        "https://bp-resource-dfl.bestv.cn/148/3/video.m3u8$优选"
+      ]
+    },
+    {
+      "name": "兵团八师石河子新闻综合",
+      "group": "地方",
+      "score": 91.9,
+      "latency_ms": 294.9,
+      "lines": 1,
+      "urls": [
+        "http://124.88.144.73:1935/live/xwzh/playlist.m3u8?zxinjd$优选"
+      ]
+    },
+    {
+      "name": "敦化一套",
+      "group": "地方",
+      "score": 91.4,
+      "latency_ms": 341.6,
+      "lines": 1,
+      "urls": [
+        "http://stream8.jlntv.cn/dhtv/playlist.m3u8$优选"
+      ]
+    },
+    {
+      "name": "来宾综合",
+      "group": "地方",
+      "score": 91.0,
+      "latency_ms": 358.9,
+      "lines": 1,
+      "urls": [
+        "http://zb.gxlbamc.com:1935/live/lbzh.stream/playlist.m3u8$优选"
+      ]
+    },
+    {
+      "name": "句容党建",
+      "group": "地方",
+      "score": 90.4,
+      "latency_ms": 387.1,
+      "lines": 1,
+      "urls": [
+        "http://jrlive.jrntv.com/live/_definst_/dangjians/playlist.m3u8?%E5%85%B3%E6%B3%A8%E5%BE%AE%E4%BF%A1%E5%85%AC%E4%BC%97%E5%8F%B7[%E6%99%B4%E5%9B%AD]$优选"
+      ]
+    },
+    {
+      "name": "怀仁综合",
+      "group": "地方",
+      "score": 90.0,
+      "latency_ms": 3656.2,
+      "lines": 1,
+      "urls": [
+        "https://1yp7hc5p.live.sxmty.com/live/hls/bff8529922344209985b6e49baa9555a/efa2543628fc4a7ea93d3d6c975f77dc-1.m3u8$优选"
+      ]
+    },
+    {
+      "name": "滨海新闻综合",
+      "group": "地方",
+      "score": 89.0,
+      "latency_ms": 448.5,
+      "lines": 1,
+      "urls": [
+        "http://traffic.jbh.tjbh.com/live/bhtv10/playlist.m3u8$优选"
+      ]
+    },
+    {
+      "name": "湖州新闻综合",
+      "group": "地方",
+      "score": 88.0,
+      "latency_ms": 2250.3,
+      "lines": 1,
+      "urls": [
+        "http://hzcm-live.media.hugd.com/3f5fa7d64c7c46a38c6bd8ad35e836cc/65128273761b4731ae53729ea6dcf932.m3u8?auth_key=2277598215-9d21c15111244bea8d298c361d31a72e-0-d031198f58d44b0e91ba2e3f3b188865$优选"
+      ]
+    },
+    {
+      "name": "湖州文化娱乐",
+      "group": "地方",
+      "score": 87.6,
+      "latency_ms": 2261.6,
+      "lines": 1,
+      "urls": [
+        "http://hzcm-live.media.hugd.com/613c47f0ab0d4eaa98b21378d0db6ded/0051d31c9dd543a7825eea4e49675b2a.m3u8?auth_key=2277598059-0a5ebfa1c0dc4671b42a60810fc37039-0-fa625b7d1feab612062453c12e3c8887$优选"
+      ]
+    },
+    {
+      "name": "句容生活",
+      "group": "地方",
+      "score": 87.1,
+      "latency_ms": 536.9,
+      "lines": 1,
+      "urls": [
+        "http://jrlive.jrntv.com/live/_definst_/shenghuos/playlist.m3u8?%E5%85%B3%E6%B3%A8%E5%BE%AE%E4%BF%A1%E5%85%AC%E4%BC%97%E5%8F%B7[%E6%99%B4%E5%9B%AD]$优选"
+      ]
+    },
+    {
+      "name": "河南卫视",
+      "group": "地方",
+      "score": 86.8,
+      "latency_ms": 2293.0,
+      "lines": 1,
+      "urls": [
+        "http://113.96.132.26/tvcdn.stream3.hndt.com/tv/65c4a6d5017e1000b2b6ea2500000000_transios/playlist.m3u8?wsSecret=42bda4425b4034ed6679cdbdb24ef500&wsTime=1798268646&wsSession=b426b3b83725a1a2e94ac75a-179825424745229&wsIPSercert=f1ed5e80c31ab65580d88c6bbb451005&wsBindIP=2&wsserid=1168295647829026346$优选"
+      ]
+    },
+    {
+      "name": "湖南卫视",
+      "group": "地方",
+      "score": 86.6,
+      "latency_ms": 6257.1,
+      "lines": 2,
+      "urls": [
+        "http://hlsal-ldvt.qing.mgtv.com/nn_live/nn_x64/Y2RuZXhfaWQ9YWxfaGxzX2xkdnQmZT02OTE0NjA0JnY9MSZpZD1ITldTWkdTVCZzPTcwN2RiYTc2YzJjNmJmMTQ4MmUyZGYzOWU2NWM3YWFi/HNWSZGST.m3u8$优选",
+        "https://txmov2.a.kwimgs.com/bs3/video-hls/5199687338554291078_hlsb.m3u8$备用1"
+      ]
+    },
+    {
+      "name": "江津新闻",
+      "group": "地方",
+      "score": 84.9,
+      "latency_ms": 6258.5,
+      "lines": 1,
+      "urls": [
+        "http://222.179.155.21:1935/ch1.m3u8?zzhongqd$优选"
+      ]
+    },
+    {
+      "name": "湖州公共民生",
+      "group": "地方",
+      "score": 84.1,
+      "latency_ms": 2412.0,
+      "lines": 1,
+      "urls": [
+        "http://hzcm-live.media.hugd.com/1e6b554b9ab74513958c0e1ffe664d22/9acaa7634309494cb29a85eb12136607.m3u8?auth_key=2272900830-9a2389b8bf4e49d580d4ad807423d326-0-ea78a5c7a678c436263582d368f5009e$优选"
+      ]
+    },
+    {
+      "name": "广州综合",
+      "group": "地方",
+      "score": 84.0,
+      "latency_ms": 4451.0,
+      "lines": 2,
+      "urls": [
+        "https://tencentplay.gztv.com/live/zonghes.m3u8?txSecret=f0147ae6453a80f5989f382368b72aad&txTime=18d00acf487$优选",
+        "https://tencentplaybusiness.gztv.com/live/zonghes.m3u8$备用1"
+      ]
+    },
+    {
+      "name": "萧山新闻综合",
+      "group": "地方",
+      "score": 83.2,
+      "latency_ms": 9329.4,
+      "lines": 1,
+      "urls": [
+        "https://l.cztvcloud.com/channels/lantian/SXxiaoshan1/720p.m3u8$优选"
+      ]
+    },
+    {
+      "name": "诸暨新闻综合",
+      "group": "地方",
+      "score": 83.0,
+      "latency_ms": 9339.3,
+      "lines": 1,
+      "urls": [
+        "https://l.cztvcloud.com/channels/lantian/SXzhuji3/720p.m3u8$优选"
+      ]
+    },
+    {
+      "name": "苏州生活资讯",
+      "group": "地方",
+      "score": 82.9,
+      "latency_ms": 4493.3,
+      "lines": 1,
+      "urls": [
+        "https://live-auth.51kandianshi.com/szgd/csztv5.m3u8$优选"
+      ]
+    },
+    {
+      "name": "兵团五师双河新闻综合",
+      "group": "地方",
+      "score": 82.5,
+      "latency_ms": 2491.2,
+      "lines": 1,
+      "urls": [
+        "http://liveout.btzx.com.cn/62ds9e/4nxdih.m3u8?fbl=$优选"
+      ]
+    },
+    {
+      "name": "龙游新闻综合",
+      "group": "地方",
+      "score": 82.5,
+      "latency_ms": 8411.4,
+      "lines": 1,
+      "urls": [
+        "https://l.cztvcloud.com/channels/lantian/SXlongyou1/720p.m3u8$优选"
+      ]
+    },
+    {
+      "name": "南国都市",
+      "group": "地方",
+      "score": 82.1,
+      "latency_ms": 3652.1,
+      "lines": 1,
+      "urls": [
+        "https://tencentplay.gztv.com/live/nanguodushi.m3u8?txSecret=550af55c0ea34ce492748481415b6dfa&txTime=1903e7b17de$优选"
+      ]
+    },
+    {
+      "name": "苏州社会经济",
+      "group": "地方",
+      "score": 82.1,
+      "latency_ms": 4523.9,
+      "lines": 1,
+      "urls": [
+        "https://live-auth.51kandianshi.com/szgd/csztv2.m3u8$优选"
+      ]
+    },
+    {
+      "name": "镇江二套社会民生",
+      "group": "地方",
+      "score": 82.0,
+      "latency_ms": 2509.2,
+      "lines": 1,
+      "urls": [
+        "http://zjtv-wshls.homecdn.com/live/2aa16.m3u8$优选"
+      ]
+    },
+    {
+      "name": "嵊泗综合",
+      "group": "地方",
+      "score": 82.0,
+      "latency_ms": 8174.7,
+      "lines": 1,
+      "urls": [
+        "http://l.cztvcloud.com/channels/lantian/SXshengzhou1/720p.m3u8?zzhed$优选"
+      ]
+    },
+    {
+      "name": "龙游生活娱乐",
+      "group": "地方",
+      "score": 81.9,
+      "latency_ms": 8436.6,
+      "lines": 1,
+      "urls": [
+        "https://l.cztvcloud.com/channels/lantian/SXlongyou2/720p.m3u8$优选"
+      ]
+    },
+    {
+      "name": "缙云综合",
+      "group": "地方",
+      "score": 81.8,
+      "latency_ms": 8178.9,
+      "lines": 1,
+      "urls": [
+        "http://l.cztvcloud.com/channels/lantian/SXjinyun1/720p.m3u8?zzhed?$优选"
+      ]
+    },
+    {
+      "name": "浙江钱江",
+      "group": "地方",
+      "score": 80.9,
+      "latency_ms": 6484.7,
+      "lines": 1,
+      "urls": [
+        "http://ali-xwl.cztv.com/live/channel02720Plxw.m3u8$优选"
+      ]
+    },
+    {
+      "name": "苏州4K",
+      "group": "地方",
+      "score": 80.8,
+      "latency_ms": 3707.4,
+      "lines": 2,
+      "urls": [
+        "https://tylive.kan0512.com/norecord/csztv4k_4k.m3u8$优选",
+        "https://live-auth.51kandianshi.com/szgd/csztv4k_hd.m3u8$备用1"
+      ]
+    },
+    {
+      "name": "青田电视台",
+      "group": "地方",
+      "score": 80.8,
+      "latency_ms": 8224.5,
+      "lines": 1,
+      "urls": [
+        "http://l.cztvcloud.com/channels/lantian/SXqingtian1/720p.m3u8$优选"
+      ]
+    },
+    {
+      "name": "萧山综合",
+      "group": "地方",
+      "score": 80.5,
+      "latency_ms": 9186.5,
+      "lines": 1,
+      "urls": [
+        "http://l.cztvcloud.com/channels/lantian/SXxiaoshan1/720p.m3u8$优选"
+      ]
+    },
+    {
+      "name": "嵊州新闻综合",
+      "group": "地方",
+      "score": 80.2,
+      "latency_ms": 8251.7,
+      "lines": 1,
+      "urls": [
+        "http://l.cztvcloud.com/channels/lantian/SXshengzhou1/720p.m3u8?zzhed#http://l.cztvcloud.com/channels/lantian/SXshengzhou1/720p.m3u8$优选"
+      ]
+    },
+    {
+      "name": "缙云新闻综合",
+      "group": "地方",
+      "score": 80.2,
+      "latency_ms": 8251.9,
+      "lines": 1,
+      "urls": [
+        "http://l.cztvcloud.com/channels/lantian/SXjinyun1/720p.m3u8$优选"
+      ]
+    },
+    {
+      "name": "镇江新闻综合",
+      "group": "地方",
+      "score": 80.0,
+      "latency_ms": 2592.8,
+      "lines": 1,
+      "urls": [
+        "http://cm-wshls.homecdn.com/live/2aa50.m3u8$优选"
+      ]
+    },
+    {
+      "name": "山西卫视",
+      "group": "地方",
+      "score": 79.9,
+      "latency_ms": 7373.7,
+      "lines": 1,
+      "urls": [
+        "http://119.39.9.8:9901/tsfile/live/0118_1.m3u8$优选"
+      ]
+    },
+    {
+      "name": "象山新闻综合",
+      "group": "地方",
+      "score": 79.9,
+      "latency_ms": 8262.3,
+      "lines": 1,
+      "urls": [
+        "http://l.cztvcloud.com/channels/lantian/SXxiangshan1/720p.m3u8$优选"
+      ]
+    },
+    {
+      "name": "松阳综合",
+      "group": "地方",
+      "score": 79.8,
+      "latency_ms": 8264.8,
+      "lines": 1,
+      "urls": [
+        "http://l.cztvcloud.com/channels/lantian/SXsongyang1/720p.m3u8?zzhed?$优选"
+      ]
+    },
+    {
+      "name": "云和新闻综合",
+      "group": "地方",
+      "score": 79.6,
+      "latency_ms": 8273.4,
+      "lines": 1,
+      "urls": [
+        "http://l.cztvcloud.com/channels/lantian/SXyunhe1/720p.m3u8?zzhed$优选"
+      ]
+    },
+    {
+      "name": "长沙新闻频道",
+      "group": "地方",
+      "score": 79.4,
+      "latency_ms": 5660.5,
+      "lines": 1,
+      "urls": [
+        "http://phonehw.qing.mgtv.com/nn_live/nn_x64/Y2hzPSZkZWY9MSZ1aXA9MTA2LjE0LjM4LjU1JnRlcm09NSZtYWNpZD02ODZlOGNmOGM4OGU3N2VjOWEwNzkzMjg5ZjUzNDg0MmFiZWM0ZjNjJnFpZD0mcmF1dGhfZW5hYmxlPW9uJmNkbmV4X2lkPWh3X3Bob25lJmVzPTE3OTgyODI4NzAmdXVpZD0yNDRlMGQzOGI0YzQ0ZmM0ODc0YjE0YWQ2ODRmNzk1NSZzPTAwZDE0Mzg1MTU1MTM3ZGRmMDVmOTZiMDU4NzEwNmQxJnVpZD0mbmR2PWlvcy02LjUuMCZ2PTImYXM9MCZfY2FyQ29kZT0w/CSXWMPP360.m3u8$优选"
+      ]
+    },
+    {
+      "name": "龙泉新闻综合",
+      "group": "地方",
+      "score": 79.3,
+      "latency_ms": 8281.5,
+      "lines": 1,
+      "urls": [
+        "http://l.cztvcloud.com/channels/lantian/SXlongquan1/720p.m3u8$优选"
+      ]
+    },
+    {
+      "name": "浙江卫视",
+      "group": "地方",
+      "score": 79.1,
+      "latency_ms": 6574.6,
+      "lines": 1,
+      "urls": [
+        "http://ali-xwl.cztv.com/live/channel4k2160p.m3u8$优选"
+      ]
+    },
+    {
+      "name": "萧山生活",
+      "group": "地方",
+      "score": 79.0,
+      "latency_ms": 9241.7,
+      "lines": 1,
+      "urls": [
+        "http://l.cztvcloud.com/channels/lantian/SXxiaoshan2/720p.m3u8?zzhed?$优选"
+      ]
+    },
+    {
+      "name": "广州新闻",
+      "group": "地方",
+      "score": 78.8,
+      "latency_ms": 4417.0,
+      "lines": 1,
+      "urls": [
+        "http://tencentplay.gztv.com/live/xinwen.m3u8?txSecret=d2c2db0b598c02ec1b5623728434d367&txTime=18d57929bd3$优选"
+      ]
+    },
+    {
+      "name": "四川科教",
+      "group": "地方",
+      "score": 78.7,
+      "latency_ms": 5312.5,
+      "lines": 1,
+      "urls": [
+        "http://182.150.115.21:8030/pcgacg/pcgacg_0.m3u8$优选"
+      ]
+    },
+    {
+      "name": "湖南经视",
+      "group": "地方",
+      "score": 78.7,
+      "latency_ms": 5711.3,
+      "lines": 1,
+      "urls": [
+        "http://phoneqq.qing.mgtv.com/nn_live/nn_x64/Y2hzPSZkZWY9MSZ1aXA9MTA2LjE0LjM4LjU1JnRlcm09NSZtYWNpZD02ODZlOGNmOGM4OGU3N2VjOWEwNzkzMjg5ZjUzNDg0MmFiZWM0ZjNjJnFpZD0mcmF1dGhfZW5hYmxlPW9uJmNkbmV4X2lkPXFxX3Bob25lX2xpdmUmZXM9MTc5ODI4MjgyOSZ1dWlkPWJjMmRiY2M3NDIyZTQxNjlhOWYwYTkwMzMyNGQ2MzgxJnM9N2YyMDE1Y2FjMjI3YzY5YjBiOWQ4NTZhMzQ3Njc4MDQmdWlkPSZuZHY9aW9zLTYuNS4wJnY9MiZhcz0wJl9jYXJDb2RlPTA,/HNJSMPP360.m3u8$优选"
+      ]
+    },
+    {
+      "name": "衢江新闻综合",
+      "group": "地方",
+      "score": 78.7,
+      "latency_ms": 8314.9,
+      "lines": 1,
+      "urls": [
+        "http://l.cztvcloud.com/channels/lantian/SXqujiang1/720p.m3u8?zzhed$优选"
+      ]
+    },
+    {
+      "name": "南宁都市生活",
+      "group": "地方",
+      "score": 78.6,
+      "latency_ms": 2661.6,
+      "lines": 1,
+      "urls": [
+        "http://615bbf179ba53515dccad7b1da5d1ad9.livehwc3.cn/hls.nntv.cn/nnlive/WLSH_24.m3u8?sub_m3u8=true&edge_slice=true&user_session_id=2598844eaee8a4265e706fc14b3fc11d$优选"
+      ]
+    },
+    {
+      "name": "苏州新闻综合",
+      "group": "地方",
+      "score": 78.5,
+      "latency_ms": 4671.5,
+      "lines": 1,
+      "urls": [
+        "https://live-auth.51kandianshi.com/szgd/csztv1.m3u8$优选"
+      ]
+    },
+    {
+      "name": "乐至综合",
+      "group": "地方",
+      "score": 78.5,
+      "latency_ms": 6202.6,
+      "lines": 1,
+      "urls": [
+        "http://175.155.106.72:89/live1/live1.m3u8?zsicd$优选"
+      ]
+    },
+    {
+      "name": "陕西卫视",
+      "group": "地方",
+      "score": 78.0,
+      "latency_ms": 5344.6,
+      "lines": 1,
+      "urls": [
+        "http://stream.snrtv.com/sxbc-star-bgsuU2.m3u8$优选"
+      ]
+    },
+    {
+      "name": "太谷新闻综合",
+      "group": "地方",
+      "score": 77.9,
+      "latency_ms": 3810.4,
+      "lines": 1,
+      "urls": [
+        "https://p2.vzan.com/slowlive/596867413819827251/live.m3u8?zbid=1725814272&tpid=1516989100&type=0$优选"
+      ]
+    },
+    {
+      "name": "浙江钱江都市",
+      "group": "地方",
+      "score": 77.7,
+      "latency_ms": 8405.0,
+      "lines": 1,
+      "urls": [
+        "http://ali-xwl.cztv.com/live/channel021080Plxw.m3u8$优选"
+      ]
+    },
+    {
+      "name": "苏州文化生活",
+      "group": "地方",
+      "score": 77.4,
+      "latency_ms": 4731.8,
+      "lines": 1,
+      "urls": [
+        "https://live-auth.51kandianshi.com/szgd/csztv3.m3u8$优选"
+      ]
+    },
+    {
+      "name": "河北4K",
+      "group": "地方",
+      "score": 77.4,
+      "latency_ms": 4744.2,
+      "lines": 1,
+      "urls": [
+        "https://event.pull.hebtv.com/live/live101.m3u8$优选"
+      ]
+    },
+    {
+      "name": "内蒙古卫视",
+      "group": "地方",
+      "score": 76.1,
+      "latency_ms": 4535.6,
+      "lines": 1,
+      "urls": [
+        "http://play1-qk.nmtv.cn/live/1769652018126032.m3u8$优选"
+      ]
+    },
+    {
+      "name": "东莞新闻综合",
+      "group": "地方",
+      "score": 75.9,
+      "latency_ms": 6585.5,
+      "lines": 1,
+      "urls": [
+        "https://stream.sun0769.com/dgrtv1/mp4tv1_800/index.m3u8$优选"
+      ]
+    },
+    {
+      "name": "湖南都市",
+      "group": "地方",
+      "score": 75.6,
+      "latency_ms": 5824.1,
+      "lines": 1,
+      "urls": [
+        "http://phonehw.qing.mgtv.com/nn_live/nn_x64/Y2hzPSZkZWY9MSZ1aXA9MTA2LjE0LjM4LjU1JnRlcm09NSZtYWNpZD02ODZlOGNmOGM4OGU3N2VjOWEwNzkzMjg5ZjUzNDg0MmFiZWM0ZjNjJnFpZD0mcmF1dGhfZW5hYmxlPW9uJmNkbmV4X2lkPWh3X3Bob25lJmVzPTE3OTgyODI4MTMmdXVpZD0wMGIzMDczYjI5Mjc0NWIzOTVjMWNmYmQyNGI5MThjNSZzPTZjYWU4YmRmZDlhY2FhNDg2YmM2MWUyZTI1NTNiMzAzJnVpZD0mbmR2PWlvcy02LjUuMCZ2PTImYXM9MCZfY2FyQ29kZT0w/HNDSMPP360.m3u8$优选"
+      ]
+    },
+    {
+      "name": "上虞新商都",
+      "group": "地方",
+      "score": 75.6,
+      "latency_ms": 8456.3,
+      "lines": 1,
+      "urls": [
+        "http://l.cztvcloud.com/channels/lantian/SXshangyu3/720p.m3u8$优选"
+      ]
+    },
+    {
+      "name": "上虞新闻综合",
+      "group": "地方",
+      "score": 75.5,
+      "latency_ms": 8461.9,
+      "lines": 1,
+      "urls": [
+        "http://l.cztvcloud.com/channels/lantian/SXshangyu1/720p.m3u8?zzhed$优选"
+      ]
+    },
+    {
+      "name": "湖南爱晚",
+      "group": "地方",
+      "score": 75.0,
+      "latency_ms": 5870.7,
+      "lines": 1,
+      "urls": [
+        "http://phoneqq.qing.mgtv.com/nn_live/nn_x64/Y2hzPSZkZWY9MSZ1aXA9MTA2LjE0LjM4LjU1JnRlcm09NSZtYWNpZD02ODZlOGNmOGM4OGU3N2VjOWEwNzkzMjg5ZjUzNDg0MmFiZWM0ZjNjJnFpZD0mcmF1dGhfZW5hYmxlPW9uJmNkbmV4X2lkPXFxX3Bob25lX2xpdmUmZXM9MTc5ODI4MjgwNCZ1dWlkPTE5YTRlOTA0NjI4NjQ5OWY5NzU4ODkyMGU2YzQzNzY0JnM9MTNlNmU0Mzg3OTA1NTEwMzQ1YzJjYTdmMzJkYjkwYzkmdWlkPSZuZHY9aW9zLTYuNS4wJnY9MiZhcz0wJl9jYXJDb2RlPTA,/HNGGMPP360.m3u8$优选"
+      ]
+    },
+    {
+      "name": "青川综合",
+      "group": "地方",
+      "score": 75.0,
+      "latency_ms": 6352.3,
+      "lines": 1,
+      "urls": [
+        "http://qcfile.qcrmt.com/nmip-media/channellive/channel100933/playlist.m3u8$优选"
+      ]
+    },
+    {
+      "name": "嘉兴新闻综合",
+      "group": "地方",
+      "score": 74.6,
+      "latency_ms": 7267.7,
+      "lines": 1,
+      "urls": [
+        "http://live.zohi.tv/video/s10001-fztv-1/index.m3u8$优选"
+      ]
+    },
+    {
+      "name": "泸县新闻综合",
+      "group": "地方",
+      "score": 74.5,
+      "latency_ms": 6353.6,
+      "lines": 2,
+      "urls": [
+        "http://lxfile.lxxcb.cn/nmip-media/channellive/channel103799/playlist.m3u8?zsicd$优选",
+        "https://m3u8channel.ganzitv.com/nmip-media/channellive/channel1/playlist.m3u8$备用1"
+      ]
+    },
+    {
+      "name": "环球电视",
+      "group": "地方",
+      "score": 74.1,
+      "latency_ms": 5494.4,
+      "lines": 1,
+      "urls": [
+        "http://utv1.hqtvzb.com:9999/hls/world.m3u8$优选"
+      ]
+    },
+    {
+      "name": "龙门飞甲",
+      "group": "地方",
+      "score": 74.0,
+      "latency_ms": 7288.2,
+      "lines": 1,
+      "urls": [
+        "http://jsmov2.a.yximgs.com/bs3/video-hls/5203346449046555193_hlsb.m3u8$优选"
+      ]
+    },
+    {
+      "name": "河北卫视",
+      "group": "地方",
+      "score": 73.9,
+      "latency_ms": 7291.2,
+      "lines": 1,
+      "urls": [
+        "http://event.pull.hebtv.com/jishi/weishi_tingyun.m3u8$优选"
+      ]
+    },
+    {
+      "name": "夹江新闻综合",
+      "group": "地方",
+      "score": 73.8,
+      "latency_ms": 6386.8,
+      "lines": 1,
+      "urls": [
+        "http://tvfile.jjrm.org.cn/nmip-media/channellive/channel106282/playlist.m3u8?zsicd$优选"
+      ]
+    },
+    {
+      "name": "通化县",
+      "group": "地方",
+      "score": 73.7,
+      "latency_ms": 6395.1,
+      "lines": 1,
+      "urls": [
+        "http://stream5.jlntv.cn/thx/sd/live.m3u8?zjild$优选"
+      ]
+    },
+    {
+      "name": "汪清",
+      "group": "地方",
+      "score": 73.7,
+      "latency_ms": 6400.7,
+      "lines": 1,
+      "urls": [
+        "http://stream5.jlntv.cn/wq/sd/live.m3u8?zjild$优选"
+      ]
+    },
+    {
+      "name": "营山电视台",
+      "group": "地方",
+      "score": 73.3,
+      "latency_ms": 6410.2,
+      "lines": 1,
+      "urls": [
+        "http://file.ysxtv.cn/cms/videos/nmip-media/channellive/channel4/playlist.m3u8?zsicd#http://file.ysxtv.cn/cms/videos/nmip-media/channellive/channel4/playlist.m3u8$优选"
+      ]
+    },
+    {
+      "name": "辉南新闻",
+      "group": "地方",
+      "score": 73.3,
+      "latency_ms": 6411.0,
+      "lines": 1,
+      "urls": [
+        "http://stream5.jlntv.cn/hn/sd/live.m3u8?zjild$优选"
+      ]
+    },
+    {
+      "name": "汪清综合",
+      "group": "地方",
+      "score": 73.2,
+      "latency_ms": 6423.1,
+      "lines": 1,
+      "urls": [
+        "http://stream5.jlntv.cn/wq/sd/live.m3u8$优选"
+      ]
+    },
+    {
+      "name": "湖南娱乐频道",
+      "group": "地方",
+      "score": 73.1,
+      "latency_ms": 5946.8,
+      "lines": 1,
+      "urls": [
+        "http://phoneqq.qing.mgtv.com/nn_live/nn_x64/Y2hzPSZkZWY9MSZ1aXA9MTA2LjE0LjM4LjU1JnRlcm09NSZtYWNpZD02ODZlOGNmOGM4OGU3N2VjOWEwNzkzMjg5ZjUzNDg0MmFiZWM0ZjNjJnFpZD0mcmF1dGhfZW5hYmxlPW9uJmNkbmV4X2lkPXFxX3Bob25lX2xpdmUmZXM9MTc5ODI4MjgyMSZ1dWlkPTFjZjVhOWQzNjY0YjQ4OWViZDIxNzQ1Y2JhYWRhMGI4JnM9NzUxNTcyNjlkOTBkNWRlODEzNzE4MDRiOGY5NDE0MDgmdWlkPSZuZHY9aW9zLTYuNS4wJnY9MiZhcz0wJl9jYXJDb2RlPTA,/HNYLMPP360.m3u8$优选"
+      ]
+    },
+    {
+      "name": "双辽",
+      "group": "地方",
+      "score": 73.0,
+      "latency_ms": 6441.6,
+      "lines": 1,
+      "urls": [
+        "http://stream5.jlntv.cn/sl/sd/live.m3u8?zjild$优选"
+      ]
+    },
+    {
+      "name": "辉南新闻综合",
+      "group": "地方",
+      "score": 72.9,
+      "latency_ms": 6444.3,
+      "lines": 1,
+      "urls": [
+        "http://stream5.jlntv.cn/hn/sd/live.m3u8$优选"
+      ]
+    },
+    {
+      "name": "湖南电视剧",
+      "group": "地方",
+      "score": 72.7,
+      "latency_ms": 5953.4,
+      "lines": 1,
+      "urls": [
+        "http://phonehw.qing.mgtv.com/nn_live/nn_x64/Y2hzPSZkZWY9MSZ1aXA9MTA2LjE0LjM4LjU1JnRlcm09NSZtYWNpZD02ODZlOGNmOGM4OGU3N2VjOWEwNzkzMjg5ZjUzNDg0MmFiZWM0ZjNjJnFpZD0mcmF1dGhfZW5hYmxlPW9mZiZjZG5leF9pZD1od19waG9uZSZlcz0xNzk4MjgyODYyJnV1aWQ9ZDljODAxZWZiMTNiNDY4ZjliMGY3MzI1ZDE2MjZlMjMmcz0xMzYxNjk3ZjhjNTI1YWM5MjYyYzNhNDJjMjA4MDI4MiZ1aWQ9Jm5kdj1pb3MtNi41LjAmdj0yJmFzPTAmX2NhckNvZGU9MA,,/HNDSJMPP360.m3u8$优选"
+      ]
+    },
+    {
+      "name": "雅安新闻综合",
+      "group": "地方",
+      "score": 72.6,
+      "latency_ms": 6725.2,
+      "lines": 1,
+      "urls": [
+        "https://play.yunxya.com/channellive/xinwen.m3u8$优选"
+      ]
+    },
+    {
+      "name": "名山综合",
+      "group": "地方",
+      "score": 72.6,
+      "latency_ms": 6725.4,
+      "lines": 1,
+      "urls": [
+        "https://m3u8channel-bx.yunxya.com/nmip-media/channellive/channel104666/playlist.m3u8$优选"
+      ]
+    },
+    {
+      "name": "江夏新闻综合",
+      "group": "地方",
+      "score": 72.5,
+      "latency_ms": 6465.7,
+      "lines": 1,
+      "urls": [
+        "http://59.175.226.142:280/gb28181/xwzh.m3u8?zhubd$优选"
+      ]
+    },
+    {
+      "name": "新闻综合",
+      "group": "地方",
+      "score": 72.5,
+      "latency_ms": 6733.6,
+      "lines": 1,
+      "urls": [
+        "https://m3u8channel.yunxya.com/nmip-media/channellive/channel100028/playlist.m3u8$优选"
+      ]
+    },
+    {
+      "name": "广元公共",
+      "group": "地方",
+      "score": 72.3,
+      "latency_ms": 8484.9,
+      "lines": 1,
+      "urls": [
+        "https://m3u8.channel.dzsm.com/nmip-media/channellive/channel101257/playlist.m3u8$优选"
+      ]
+    },
+    {
+      "name": "沐川综合",
+      "group": "地方",
+      "score": 72.2,
+      "latency_ms": 6462.6,
+      "lines": 1,
+      "urls": [
+        "http://file.ysxtv.cn/cms/videos/nmip-media/channellive/channel4/playlist.m3u8?zsicd$优选"
+      ]
+    },
+    {
+      "name": "湖南国际频道",
+      "group": "地方",
+      "score": 72.1,
+      "latency_ms": 5964.2,
+      "lines": 1,
+      "urls": [
+        "http://phoneal.qing.mgtv.com/nn_live/nn_x64/Y2hzPSZkZWY9MSZ1aXA9MTA2LjE0LjM4LjU1JnRlcm09NSZtYWNpZD02ODZlOGNmOGM4OGU3N2VjOWEwNzkzMjg5ZjUzNDg0MmFiZWM0ZjNjJnFpZD0mcmF1dGhfZW5hYmxlPW9uJmNkbmV4X2lkPWFsX3Bob25lMyZlcz0xNzk4MjgyODU0JnV1aWQ9MzYwM2VlNzc4NWJiNDZjZGJhNGQ1NDg5OGU5MDA2ZjYmcz01OTBlOTBmNGNmZmI0MTAwMTFjYTRkZDQwNTRkMmNkYSZ1aWQ9Jm5kdj1pb3MtNi41LjAmdj0yJmFzPTAmX2NhckNvZGU9MA,,/HNGJMPP360.m3u8$优选"
+      ]
+    },
+    {
+      "name": "新沂生活",
+      "group": "地方",
+      "score": 72.0,
+      "latency_ms": 6482.9,
+      "lines": 1,
+      "urls": [
+        "http://live.xysrmt.cn/shpd/sd/live.m3u8?zjiangsd$优选"
+      ]
+    },
+    {
+      "name": "朝天综合",
+      "group": "地方",
+      "score": 71.7,
+      "latency_ms": 8502.7,
+      "lines": 1,
+      "urls": [
+        "https://m3u8.channel.dzsm.com/nmip-media/channellive/channel104601/playlist.m3u8$优选"
+      ]
+    },
+    {
+      "name": "固镇新闻",
+      "group": "地方",
+      "score": 71.5,
+      "latency_ms": 4724.6,
+      "lines": 1,
+      "urls": [
+        "http://www.guzhenm.com:7001/hls/hd-live.m3u8$优选"
+      ]
+    },
+    {
+      "name": "海宁新闻综合",
+      "group": "地方",
+      "score": 71.2,
+      "latency_ms": 4078.9,
+      "lines": 1,
+      "urls": [
+        "https://p2hs.vzan.com/slowlive/317913155078575177/live.m3u8$优选"
+      ]
+    },
+    {
+      "name": "旺苍新闻综合",
+      "group": "地方",
+      "score": 71.2,
+      "latency_ms": 7386.4,
+      "lines": 2,
+      "urls": [
+        "http://channel.wcrmt.cn/nmip-media/channellive/channel105268/playlist.m3u8$优选",
+        "http://live.spccmc.com:90/live/spxwzh.m3u8?%E5%85%B3%E6%B3%A8%E5%BE%AE%E4%BF%A1%E5%85%AC%E4%BC%97%E5%8F%B7[%E6%99%B4%E5%9B%AD]$备用1"
+      ]
+    },
+    {
+      "name": "新沂新闻",
+      "group": "地方",
+      "score": 71.1,
+      "latency_ms": 6521.7,
+      "lines": 1,
+      "urls": [
+        "http://live.xysrmt.cn/xwzh/sd/live.m3u8?zjiangsd\"$优选"
+      ]
+    },
+    {
+      "name": "剑阁综合",
+      "group": "地方",
+      "score": 70.9,
+      "latency_ms": 8546.0,
+      "lines": 1,
+      "urls": [
+        "https://m3u8.channel.dzsm.com/nmip-media/channellive/channel105549/playlist.m3u8$优选"
+      ]
+    },
+    {
+      "name": "柳河",
+      "group": "地方",
+      "score": 70.6,
+      "latency_ms": 7419.8,
+      "lines": 1,
+      "urls": [
+        "http://stream5.jlntv.cn/lh/sd/live.m3u8?zjild$优选"
+      ]
+    },
+    {
+      "name": "万荣综合",
+      "group": "地方",
+      "score": 70.4,
+      "latency_ms": 6548.6,
+      "lines": 1,
+      "urls": [
+        "http://60.222.246.220:19433/hls1.m3u8$优选"
+      ]
+    },
+    {
+      "name": "象山综合",
+      "group": "地方",
+      "score": 70.0,
+      "latency_ms": 6566.8,
+      "lines": 1,
+      "urls": [
+        "http://play-sh13.quklive.com/live/1702360350551252.m3u8?auth_key=2037107484-800189c57a5a44d3b823b60cf84f6756-0-a6f6828a62d5c167cff5e68735fa0d39$优选"
+      ]
+    },
+    {
+      "name": "龙井",
+      "group": "地方",
+      "score": 69.6,
+      "latency_ms": 6575.6,
+      "lines": 1,
+      "urls": [
+        "http://stream8.jlntv.cn/ljtv/sd/live.m3u8?zjild$优选"
+      ]
+    },
+    {
+      "name": "长白山电视台",
+      "group": "地方",
+      "score": 69.6,
+      "latency_ms": 6583.3,
+      "lines": 1,
+      "urls": [
+        "http://stream8.jlntv.cn/cbstv/sd/live.m3u8?zjild$优选"
+      ]
+    },
+    {
+      "name": "荥阳综合",
+      "group": "地方",
+      "score": 69.4,
+      "latency_ms": 10293.7,
+      "lines": 1,
+      "urls": [
+        "http://tvpull.dxhmt.cn:9081/tv/10182-1.m3u8$优选"
+      ]
+    },
+    {
+      "name": "南京教科",
+      "group": "地方",
+      "score": 69.2,
+      "latency_ms": 4826.0,
+      "lines": 1,
+      "urls": [
+        "http://nklive.nbs.cn/hls/75b3c462-b831-4de7-a34b-5d3221db2069/index.m3u8$优选"
+      ]
+    },
+    {
+      "name": "南京新闻综合",
+      "group": "地方",
+      "score": 69.2,
+      "latency_ms": 4830.0,
+      "lines": 1,
+      "urls": [
+        "http://nklive.nbs.cn/hls/d511bc9d-a694-4453-b3a2-4fc842cc97a1/index.m3u8$优选"
+      ]
+    },
+    {
+      "name": "梨园",
+      "group": "地方",
+      "score": 68.9,
+      "latency_ms": 5099.3,
+      "lines": 1,
+      "urls": [
+        "https://dxtx.hntv.tv/live/lypd.m3u8?txSecret=10c771842a0be59e8b575d765173ec96&txTime=7B923E0A&wsSecret=41543190cdf375f1c73207222bb96542&wsTime=1769313549$优选"
+      ]
+    },
+    {
+      "name": "长沙新闻综合",
+      "group": "地方",
+      "score": 68.7,
+      "latency_ms": 8333.5,
+      "lines": 1,
+      "urls": [
+        "http://ls.qingting.fm/live/4877.m3u8$优选"
+      ]
+    },
+    {
+      "name": "汶川新闻综合",
+      "group": "地方",
+      "score": 68.5,
+      "latency_ms": 6627.0,
+      "lines": 1,
+      "urls": [
+        "http://file.ysxtv.cn/cms/videos/nmip-media/channellive/channel4/playlist.m3u8?zsicd#rtmp://tv.mcrm.org.cn:1935/channellive/tv01$优选"
+      ]
+    },
+    {
+      "name": "荥经综合",
+      "group": "地方",
+      "score": 68.4,
+      "latency_ms": 6909.9,
+      "lines": 1,
+      "urls": [
+        "https://m3u8channel-yj.yunxya.com/nmip-media/channellive/channel101140/playlist.m3u8$优选"
+      ]
+    },
+    {
+      "name": "井研综合",
+      "group": "地方",
+      "score": 68.3,
+      "latency_ms": 6644.8,
+      "lines": 1,
+      "urls": [
+        "http://tvfile.jyrmt.cn/nmip-media/channellive/channel104452/playlist.m3u8$优选"
+      ]
+    },
+    {
+      "name": "永城综合",
+      "group": "地方",
+      "score": 68.3,
+      "latency_ms": 10344.4,
+      "lines": 1,
+      "urls": [
+        "http://tvpull.dxhmt.cn:9081/tv/11481-1.m3u8$优选"
+      ]
+    },
+    {
+      "name": "铜梁综合",
+      "group": "地方",
+      "score": 67.9,
+      "latency_ms": 7540.0,
+      "lines": 1,
+      "urls": [
+        "http://183.64.174.171:40123/ch1.m3u8?zzhongqd$优选"
+      ]
+    },
+    {
+      "name": "衡水公共",
+      "group": "地方",
+      "score": 67.6,
+      "latency_ms": 8381.2,
+      "lines": 1,
+      "urls": [
+        "http://ls.qingting.fm/live/2810.m3u8$优选"
+      ]
+    },
+    {
+      "name": "磐石",
+      "group": "地方",
+      "score": 67.6,
+      "latency_ms": 8441.1,
+      "lines": 1,
+      "urls": [
+        "http://stream5.jlntv.cn/ps/sd/live.m3u8?zjild$优选"
+      ]
+    },
+    {
+      "name": "舒兰新闻",
+      "group": "地方",
+      "score": 67.6,
+      "latency_ms": 8442.7,
+      "lines": 1,
+      "urls": [
+        "http://stream8.jlntv.cn/shulan/sd/live.m3u8?zjild$优选"
+      ]
+    },
+    {
+      "name": "珲春新闻",
+      "group": "地方",
+      "score": 67.3,
+      "latency_ms": 7560.8,
+      "lines": 1,
+      "urls": [
+        "http://stream8.jlntv.cn/hctv/sd/live.m3u8?zjild$优选"
+      ]
+    },
+    {
+      "name": "浙江生活",
+      "group": "地方",
+      "score": 67.2,
+      "latency_ms": 8408.4,
+      "lines": 1,
+      "urls": [
+        "http://ls.qingting.fm/live/1099.m3u8$优选"
+      ]
+    },
+    {
+      "name": "铜陵新闻综合",
+      "group": "地方",
+      "score": 67.2,
+      "latency_ms": 8639.2,
+      "lines": 1,
+      "urls": [
+        "https://ls.qingting.fm/live/21303/64k.m3u8$优选"
+      ]
+    },
+    {
+      "name": "金川新闻综合",
+      "group": "地方",
+      "score": 67.2,
+      "latency_ms": 11410.8,
+      "lines": 1,
+      "urls": [
+        "http://139.203.180.9:90/live/zhxw.m3u8$优选"
+      ]
+    },
+    {
+      "name": "九台综合",
+      "group": "地方",
+      "score": 67.0,
+      "latency_ms": 6695.3,
+      "lines": 1,
+      "urls": [
+        "http://stream10.jlntv.cn/jiutaitv/sd/live.m3u8$优选"
+      ]
+    },
+    {
+      "name": "人间卫视",
+      "group": "地方",
+      "score": 66.6,
+      "latency_ms": 7566.1,
+      "lines": 2,
+      "urls": [
+        "http://61.216.67.119:1935/bltvhd/bltv1/chunklist_w1266569526.m3u$优选",
+        "https://5ddce30eb4b55.streamlock.net/bltvhd/bltv1/chunklist_w511254805.m3u8$备用1"
+      ]
+    },
+    {
+      "name": "武汉一台新闻综合",
+      "group": "地方",
+      "score": 66.6,
+      "latency_ms": 8664.9,
+      "lines": 1,
+      "urls": [
+        "https://ls.qingting.fm/live/20198/64k.m3u8$优选"
+      ]
+    },
+    {
+      "name": "广德生活",
+      "group": "地方",
+      "score": 66.5,
+      "latency_ms": 7869.5,
+      "lines": 1,
+      "urls": [
+        "https://live.gdtv.ah.cn/live/newsTV.m3u8$优选"
+      ]
+    },
+    {
+      "name": "绍兴电视台公共",
+      "group": "地方",
+      "score": 66.4,
+      "latency_ms": 7584.9,
+      "lines": 1,
+      "urls": [
+        "http://live.shaoxing.com.cn/video/s10001-sxtv2/index.m3u8?%E5%85%B3%E6%B3%A8%E5%BE%AE%E4%BF%A1%E5%85%AC%E4%BC%97%E5%8F%B7[%E6%99%B4%E5%9B%AD]$优选"
+      ]
+    },
+    {
+      "name": "黑龙江新闻",
+      "group": "地方",
+      "score": 66.4,
+      "latency_ms": 8668.4,
+      "lines": 1,
+      "urls": [
+        "https://ls.qingting.fm/live/4974/64k.m3u8$优选"
+      ]
+    },
+    {
+      "name": "灌阳新闻综合",
+      "group": "地方",
+      "score": 66.2,
+      "latency_ms": 8685.3,
+      "lines": 1,
+      "urls": [
+        "https://ls.qingting.fm/live/5043/64k.m3u8$优选"
+      ]
+    },
+    {
+      "name": "靖江新闻综合",
+      "group": "地方",
+      "score": 66.1,
+      "latency_ms": 8440.8,
+      "lines": 1,
+      "urls": [
+        "http://ls.qingting.fm/live/23797.m3u8$优选"
+      ]
+    },
+    {
+      "name": "桦甸",
+      "group": "地方",
+      "score": 66.1,
+      "latency_ms": 9459.1,
+      "lines": 1,
+      "urls": [
+        "http://stream10.jlntv.cn/huadian/sd/live.m3u8?zjild$优选"
+      ]
+    },
+    {
+      "name": "昌黎综合",
+      "group": "地方",
+      "score": 66.0,
+      "latency_ms": 12718.6,
+      "lines": 1,
+      "urls": [
+        "https://jwcdnqx.hebyun.com.cn/live/clzhpd/1500k/tzwj_video.m3u8$优选"
+      ]
+    },
+    {
+      "name": "陕西公共",
+      "group": "地方",
+      "score": 65.9,
+      "latency_ms": 8447.8,
+      "lines": 1,
+      "urls": [
+        "http://ls.qingting.fm/live/1222.m3u8$优选"
+      ]
+    },
+    {
+      "name": "新野综合",
+      "group": "地方",
+      "score": 65.6,
+      "latency_ms": 10466.2,
+      "lines": 1,
+      "urls": [
+        "http://tvpull.dxhmt.cn:9081/tv/11329-1.m3u8$优选"
+      ]
+    },
+    {
+      "name": "松潘新闻综合",
+      "group": "地方",
+      "score": 65.5,
+      "latency_ms": 11495.3,
+      "lines": 1,
+      "urls": [
+        "http://live.spccmc.com:90/live/spxwzh.m3u8$优选"
+      ]
+    },
+    {
+      "name": "绍兴公共",
+      "group": "地方",
+      "score": 65.4,
+      "latency_ms": 7632.5,
+      "lines": 1,
+      "urls": [
+        "http://live.shaoxing.com.cn/video/s10001-sxtv2/index.m3u8$优选"
+      ]
+    },
+    {
+      "name": "邯郸新闻",
+      "group": "地方",
+      "score": 65.4,
+      "latency_ms": 11744.7,
+      "lines": 1,
+      "urls": [
+        "https://jwcdnqx.hebyun.com.cn/live/hdxwzh/1500k/tzwj_video.m3u8$优选"
+      ]
+    },
+    {
+      "name": "广安公共",
+      "group": "地方",
+      "score": 65.3,
+      "latency_ms": 11508.7,
+      "lines": 1,
+      "urls": [
+        "http://live1.gatv.com.cn:85/live/GGPD_ggpdzm.m3u8?zsicd$优选"
+      ]
+    },
+    {
+      "name": "深圳卫视",
+      "group": "地方",
+      "score": 65.2,
+      "latency_ms": 5833.9,
+      "lines": 1,
+      "urls": [
+        "http://gmxw.7766.org:808/hls/45/index.m3u8$优选"
+      ]
+    },
+    {
+      "name": "福州少儿",
+      "group": "地方",
+      "score": 65.0,
+      "latency_ms": 7689.8,
+      "lines": 1,
+      "urls": [
+        "http://live.zohi.tv/video/s10001-fztv-4/index.m3u8$优选"
+      ]
+    },
+    {
+      "name": "邢台综合",
+      "group": "地方",
+      "score": 65.0,
+      "latency_ms": 12747.0,
+      "lines": 1,
+      "urls": [
+        "https://jwplay.hebyun.com.cn/live/xtsrmtzs/1500k/tzwj_video.m3u8$优选"
+      ]
+    },
+    {
+      "name": "东南卫视",
+      "group": "地方",
+      "score": 64.8,
+      "latency_ms": 7687.4,
+      "lines": 1,
+      "urls": [
+        "http://live.zohi.tv/video/s10001-fztv-3/index.m3u8$优选"
+      ]
+    },
+    {
+      "name": "邯郸公共频道",
+      "group": "地方",
+      "score": 64.8,
+      "latency_ms": 12773.8,
+      "lines": 1,
+      "urls": [
+        "https://jwcdnqx.hebyun.com.cn/live/hdgg/1500k/tzwj_video.m3u8$优选"
+      ]
+    },
+    {
+      "name": "海南新闻",
+      "group": "地方",
+      "score": 64.6,
+      "latency_ms": 8513.9,
+      "lines": 1,
+      "urls": [
+        "http://ls.qingting.fm/live/1861.m3u8$优选"
+      ]
+    },
+    {
+      "name": "邢台生活",
+      "group": "地方",
+      "score": 64.3,
+      "latency_ms": 12788.0,
+      "lines": 1,
+      "urls": [
+        "https://jwcdnqx.hebyun.com.cn/live/xtcsshpd/1500k/tzwj_video.m3u8$优选"
+      ]
+    },
+    {
+      "name": "河北农民",
+      "group": "地方",
+      "score": 64.3,
+      "latency_ms": 12798.1,
+      "lines": 2,
+      "urls": [
+        "https://jwcdnqx.hebyun.com.cn/live/clzhpd/1500k/tzwj_video.m3u8?zhebd$优选",
+        "http://ls.qingting.fm/live/1650.m3u8$备用1"
+      ]
+    },
+    {
+      "name": "辽宁都市",
+      "group": "地方",
+      "score": 64.2,
+      "latency_ms": 8820.9,
+      "lines": 1,
+      "urls": [
+        "https://ls.qingting.fm/live/1099/64k.m3u8$优选"
+      ]
+    },
+    {
+      "name": "璧山综合",
+      "group": "地方",
+      "score": 63.9,
+      "latency_ms": 11554.9,
+      "lines": 1,
+      "urls": [
+        "http://222.179.42.129:8181/hls1.m3u8$优选"
+      ]
+    },
+    {
+      "name": "黑龙江少儿",
+      "group": "地方",
+      "score": 63.8,
+      "latency_ms": 8785.0,
+      "lines": 1,
+      "urls": [
+        "https://ls.qingting.fm/live/4972/64k.m3u8$优选"
+      ]
+    },
+    {
+      "name": "常熟民生",
+      "group": "地方",
+      "score": 63.8,
+      "latency_ms": 11535.0,
+      "lines": 1,
+      "urls": [
+        "http://3gvod.zjgonline.com.cn:1935/live/_definst_/shehuishenghuo_app/chunklist.m3u8$优选"
+      ]
+    },
+    {
+      "name": "清河经济综艺",
+      "group": "地方",
+      "score": 63.7,
+      "latency_ms": 10814.1,
+      "lines": 1,
+      "urls": [
+        "https://jwcdnqx.hebyun.com.cn/live/qinghe1/1500k/tzwj_video.m3u8$优选"
+      ]
+    },
+    {
+      "name": "平泉综合",
+      "group": "地方",
+      "score": 63.2,
+      "latency_ms": 10841.9,
+      "lines": 1,
+      "urls": [
+        "https://jwcdnqx.hebyun.com.cn/live/pqzh/1500k/tzwj_video.m3u8$优选"
+      ]
+    },
+    {
+      "name": "长影频道",
+      "group": "地方",
+      "score": 63.1,
+      "latency_ms": 6852.6,
+      "lines": 1,
+      "urls": [
+        "http://tpc.x3322.net:9901/tsfile/live/1010_1.m3u8$优选"
+      ]
+    },
+    {
+      "name": "邯郸科技教育",
+      "group": "地方",
+      "score": 63.0,
+      "latency_ms": 12851.0,
+      "lines": 1,
+      "urls": [
+        "https://jwcdnqx.hebyun.com.cn/live/hdkj/1500k/tzwj_video.m3u8$优选"
+      ]
+    },
+    {
+      "name": "金川乡村",
+      "group": "地方",
+      "score": 63.0,
+      "latency_ms": 13610.5,
+      "lines": 1,
+      "urls": [
+        "http://live.jinchuanrmt.com:90/live/jcxc.m3u8?zsicd$优选"
+      ]
+    },
+    {
+      "name": "云霄综合",
+      "group": "地方",
+      "score": 62.8,
+      "latency_ms": 11593.9,
+      "lines": 1,
+      "urls": [
+        "http://live.zzyxxw.com:85/live/xwzh.m3u8?fujian,$优选"
+      ]
+    },
+    {
+      "name": "九台",
+      "group": "地方",
+      "score": 62.7,
+      "latency_ms": 6877.4,
+      "lines": 1,
+      "urls": [
+        "http://stream10.jlntv.cn/jiutaitv/sd/live.m3u8?zjild$优选"
+      ]
+    },
+    {
+      "name": "舒兰新闻综合",
+      "group": "地方",
+      "score": 62.4,
+      "latency_ms": 8655.6,
+      "lines": 1,
+      "urls": [
+        "http://stream8.jlntv.cn/shulan/sd/live.m3u8?_upt=332db6421699196585$优选"
+      ]
+    },
+    {
+      "name": "东丰",
+      "group": "地方",
+      "score": 62.1,
+      "latency_ms": 9645.8,
+      "lines": 1,
+      "urls": [
+        "http://stream5.jlntv.cn/df/sd/live.m3u8?zjild$优选"
+      ]
+    },
+    {
+      "name": "靖宇",
+      "group": "地方",
+      "score": 61.8,
+      "latency_ms": 8696.7,
+      "lines": 1,
+      "urls": [
+        "http://stream8.jlntv.cn/jytv/sd/live.m3u8?zjild$优选"
+      ]
+    },
+    {
+      "name": "德惠综合",
+      "group": "地方",
+      "score": 61.5,
+      "latency_ms": 8708.0,
+      "lines": 1,
+      "urls": [
+        "http://stream11.jlntv.cn/dehuitv/sd/live.m3u8$优选"
+      ]
+    },
+    {
+      "name": "兴隆综合",
+      "group": "地方",
+      "score": 61.1,
+      "latency_ms": 12928.0,
+      "lines": 1,
+      "urls": [
+        "https://jwcdnqx.hebyun.com.cn/live/xlzh/1500k/tzwj_video.m3u8$优选"
+      ]
+    },
+    {
+      "name": "安徽卫视",
+      "group": "地方",
+      "score": 61.0,
+      "latency_ms": 6024.7,
+      "lines": 1,
+      "urls": [
+        "http://gmxw.7766.org:808/hls/40/index.m3u8$优选"
+      ]
+    },
+    {
+      "name": "任丘综合",
+      "group": "地方",
+      "score": 60.6,
+      "latency_ms": 10936.6,
+      "lines": 1,
+      "urls": [
+        "https://jwcdnqx.hebyun.com.cn/live/rqtv1/1500k/tzwj_video.m3u8$优选"
+      ]
+    },
+    {
+      "name": "滦平新闻",
+      "group": "地方",
+      "score": 59.2,
+      "latency_ms": 10707.5,
+      "lines": 1,
+      "urls": [
+        "http://jwplay.hebyun.com.cn/live/LPTV001/1500k/tzwj_video.m3u8$优选"
+      ]
+    },
+    {
+      "name": "延边卫视",
+      "group": "地方",
+      "score": 58.9,
+      "latency_ms": 11029.5,
+      "lines": 1,
+      "urls": [
+        "https://srs.iyb983.cn/video/CYS/index.m3u8$优选"
+      ]
+    },
+    {
+      "name": "安徽导视",
+      "group": "地方",
+      "score": 58.2,
+      "latency_ms": 7040.4,
+      "lines": 1,
+      "urls": [
+        "http://dspdhls.appcoo.com:8888/live/dspd/index.m3u8$优选"
+      ]
+    },
+    {
+      "name": "六安新闻综合",
+      "group": "地方",
+      "score": 58.1,
+      "latency_ms": 8784.1,
+      "lines": 1,
+      "urls": [
+        "http://ls.qingting.fm/live/267.m3u8$优选"
+      ]
+    },
+    {
+      "name": "精品体育",
+      "group": "地方",
+      "score": 57.8,
+      "latency_ms": 3905.4,
+      "lines": 1,
+      "urls": [
+        "https://epg.pw/stream/866a097a0907c9832440f8df38272dd555abf05200dfbafcc137e214c9b30ca7.m3u8$优选"
+      ]
+    },
+    {
+      "name": "三明新闻综合",
+      "group": "地方",
+      "score": 55.0,
+      "latency_ms": 8924.5,
+      "lines": 1,
+      "urls": [
+        "http://ls.qingting.fm/live/4885.m3u8$优选"
+      ]
+    },
+    {
+      "name": "七台河新闻综合",
+      "group": "地方",
+      "score": 54.3,
+      "latency_ms": 7240.8,
+      "lines": 1,
+      "urls": [
+        "http://live.qthnews.org.cn:1935/live/live1/800k/tzwj_video.m3u8$优选"
+      ]
+    },
+    {
+      "name": "山东生活",
+      "group": "地方",
+      "score": 48.0,
+      "latency_ms": 9215.2,
+      "lines": 1,
+      "urls": [
+        "http://ls.qingting.fm/live/60260.m3u8$优选"
+      ]
+    },
+    {
+      "name": "海峡卫视",
+      "group": "地方",
+      "score": 47.6,
+      "latency_ms": 2692.0,
+      "lines": 1,
+      "urls": [
+        "http://8.138.7.223/tv/hxws.m3u8$优选"
+      ]
+    },
+    {
+      "name": "六安公共",
+      "group": "地方",
+      "score": 47.1,
+      "latency_ms": 9234.5,
+      "lines": 1,
+      "urls": [
+        "http://ls.qingting.fm/live/1794199.m3u8$优选"
+      ]
+    },
+    {
+      "name": "江苏卫视4K",
+      "group": "地方",
+      "score": 44.4,
+      "latency_ms": 4744.2,
+      "lines": 1,
+      "urls": [
+        "http://8.138.7.223/tv/jsws4k.php$优选"
+      ]
+    },
+    {
+      "name": "TVBS亚洲",
+      "group": "港澳台",
+      "score": 86.9,
+      "latency_ms": 474.9,
+      "lines": 1,
+      "urls": [
+        "http://38.64.72.148/hls/modn/list/4005/playlist.m3u8$优选"
+      ]
+    },
+    {
+      "name": "纬来体育",
+      "group": "港澳台",
+      "score": 56.4,
+      "latency_ms": 2787.9,
+      "lines": 1,
+      "urls": [
+        "https://epg.pw/stream/ab6df63b64d0cc44a1f4f029ed847a26fa54a7aebd455578fb05a63f02c22f4b.m3u8$优选"
+      ]
+    },
+    {
+      "name": "台视新闻",
+      "group": "港澳台",
+      "score": 53.1,
+      "latency_ms": 7268.2,
+      "lines": 1,
+      "urls": [
+        "http://38.64.72.148/hls/modn/list/4013/chunklist1.m3u8$优选"
+      ]
+    },
+    {
+      "name": "1987年春晚",
+      "group": "轮播",
+      "score": 84.5,
+      "latency_ms": 7098.0,
+      "lines": 1,
+      "urls": [
+        "https://txmov2.a.kwimgs.com/bs3/video-hls/5195746663405928031_hlsb.m3u8$优选"
+      ]
+    },
+    {
+      "name": "1988年春晚",
+      "group": "轮播",
+      "score": 84.3,
+      "latency_ms": 7104.6,
+      "lines": 1,
+      "urls": [
+        "https://txmov2.a.kwimgs.com/bs3/video-hls/5216575810935394655_hlsb.m3u8$优选"
+      ]
+    },
+    {
+      "name": "1989年春晚",
+      "group": "轮播",
+      "score": 83.1,
+      "latency_ms": 7157.9,
+      "lines": 1,
+      "urls": [
+        "https://txmov2.a.kwimgs.com/bs3/video-hls/5194620763762726260_hlsb.m3u8$优选"
+      ]
+    },
+    {
+      "name": "春晚2025",
+      "group": "轮播",
+      "score": 82.5,
+      "latency_ms": 12406.5,
+      "lines": 1,
+      "urls": [
+        "https://res.cctvnews.cctv.com/video/3005/record/cctv/merge1/133396667284143308839013005/8fbd6180bdef4da19f6155cf6b4652e1-4.m3u8$优选"
+      ]
+    },
+    {
+      "name": "上虞文化影院",
+      "group": "轮播",
+      "score": 80.4,
+      "latency_ms": 8243.2,
+      "lines": 1,
+      "urls": [
+        "http://l.cztvcloud.com/channels/lantian/SXshangyu2/720p.m3u8$优选"
+      ]
+    },
+    {
+      "name": "天映经典",
+      "group": "轮播",
+      "score": 63.2,
+      "latency_ms": 1811.7,
+      "lines": 1,
+      "urls": [
+        "https://cdn3.indevs.in/stream/live/ccm/$优选"
+      ]
+    },
+    {
+      "name": "句容影院",
+      "group": "轮播",
+      "score": 60.8,
+      "latency_ms": 11702.7,
+      "lines": 1,
+      "urls": [
+        "http://jrlive.jrntv.com/live/_definst_/yingshis/chunklist_w1994429382.m3u8?zjiangsd$优选"
+      ]
+    }
+  ]
+}

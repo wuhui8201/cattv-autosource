@@ -1,0 +1,859 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""CatTV 定制直播源 · 每周自愈优选引擎
+
+流程：公开清单采集 -> 频道归一与四类分组 -> HLS 首包/切片实测 ->
+      稳定性 + 低延迟评分 -> 多线路优选 -> 生成 CatTV/AVBox 配置与状态报告。
+
+仅使用 Python 标准库；不托管、不转存、不分发任何音视频内容。
+"""
+
+from __future__ import annotations
+
+import argparse
+import concurrent.futures
+import datetime as dt
+import gzip
+import html
+import json
+import os
+import re
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+import zlib
+from collections import defaultdict
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+UA = "Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 CatTV-AutoSource/1.0"
+
+GROUPS = ["中央", "地方", "港澳台", "轮播"]
+
+# iptv-org 等英文台名归一到中文常用名，避免同一频道重复出现
+ALIASES = {
+    "cctv1": "CCTV1", "cctv2": "CCTV2", "cctv3": "CCTV3", "cctv4": "CCTV4",
+    "cctv5": "CCTV5", "cctv5+": "CCTV5+", "cctv6": "CCTV6", "cctv7": "CCTV7",
+    "cctv8": "CCTV8", "cctv9": "CCTV9", "cctv10": "CCTV10", "cctv11": "CCTV11",
+    "cctv12": "CCTV12", "cctv13": "CCTV13", "cctv14": "CCTV14", "cctv15": "CCTV15",
+    "cctv16": "CCTV16", "cctv17": "CCTV17", "cctv4k": "CCTV4K", "cctv4k超高清": "CCTV4K",
+    "cgtn": "CGTN", "cgtnenglish": "CGTN英语", "cgtnfrancais": "CGTN法语",
+    "cgtnespanol": "CGTN西语", "cgtnarabic": "CGTN阿语", "cgtnrussian": "CGTN俄语",
+    "cgtndocumentary": "CGTN纪录",
+    "cgnt新闻频道": "CGTN新闻频道",
+}
+
+REJECT_NAME = (
+    "支持作者", "赞助", "打赏", "广告", "推广", "二维码", "卡密", "测试", "解密",
+    "geo-blocked", "成人", "色情", "porn", "xxx", "sex", "博彩", "赌博",
+    "韩国", "日本", "韩剧", "日剧", "欧美", "俄语", "korean", "japanese", "russian",
+)
+REJECT_URL = (".mp4", ".mkv", ".avi", ".flv", "/audio/", "youtube.com", "bilibili.com/live")
+
+CENTRAL_PAT = re.compile(
+    r"(^|[^a-z0-9])(cctv|cgtn|cetv|央视|中央广播电视总台|中国教育(电视)?台|"
+    r"中国之声|央视频)", re.I,
+)
+HKMT_PAT = re.compile(
+    r"(香港|澳门|台湾|台港|港澳|tvb|翡翠台|明珠台|亚视|ativ|viutv|hoy\s*tv|hoy78|"
+    r"港台|有线电视|now\s*tv|澳广视|tdm|台视|中视|华视|公视|民视|三立|东森|中天|"
+    r"纬来|八大|年代|壹电视|tvbs|寰宇|靖天|福斯台湾|台湾台|台语|"
+    r"hktv|rthk|hoystream|myvideo|catchplay)", re.I,
+)
+CAROUSEL_GROUP = {
+    "电影频道", "影视频道", "纪录频道", "纪录人文", "春晚频道", "儿童频道",
+    "少儿动漫", "音乐频道", "戏曲频道", "轮播", "轮播频道", "经典剧场",
+    "电视剧场", "剧场", "怀旧频道",
+}
+CAROUSEL_PAT = re.compile(
+    r"(轮播|轮播台|剧场|影院|电影|大片|春晚|动画|卡通|动漫|怀旧|重温|"
+    r"纪录片|纪录|戏曲|相声|小品|音乐欣赏|影视|港剧|剧集|电视剧|连续剧|"
+    r"疯狂动物城|喜羊羊|哆啦a梦|名侦探柯南|海绵宝宝|七龙珠|猫和老鼠|"
+    r"中华小当家|灌篮高手|刘德华|周星驰|古天乐|成龙|李连杰)", re.I,
+)
+CN_PROVINCES = (
+    "北京", "天津", "上海", "重庆", "河北", "山西", "辽宁", "吉林", "黑龙江",
+    "江苏", "浙江", "安徽", "福建", "江西", "山东", "河南", "湖北", "湖南",
+    "广东", "海南", "四川", "贵州", "云南", "陕西", "甘肃", "青海", "内蒙古",
+    "广西", "西藏", "宁夏", "新疆", "兵团", "深圳", "广州", "杭州", "南京",
+    "成都", "武汉", "西安", "苏州", "青岛", "大连", "厦门", "宁波", "济南",
+    "福州", "昆明", "长沙", "郑州", "合肥", "南昌", "太原", "石家庄", "沈阳",
+    "长春", "哈尔滨", "兰州", "银川", "西宁", "乌鲁木齐", "拉萨", "南宁",
+    "海口", "呼和浩特", "贵州", "卫视", "综合", "新闻", "都市", "生活", "科教",
+    "财经", "体育", "少儿", "文艺", "公共", "影视频道", "交通", "美食", "旅游",
+)
+
+
+def now_iso() -> str:
+    return dt.datetime.now(dt.timezone(dt.timedelta(hours=8))).isoformat(timespec="seconds")
+
+
+def load_config() -> dict:
+    with open(os.path.join(BASE_DIR, "config.json"), "r", encoding="utf-8") as f:
+        return json.load(f)
+
+
+def http_get(url: str, timeout: float = 5.0, max_bytes: int | None = None,
+             range_bytes: int | None = None) -> tuple[dict, bytes]:
+    """返回 (元信息, 字节内容)，元信息含 status / ttfb_ms / total_ms / headers。"""
+    req = urllib.request.Request(url, headers={
+        "User-Agent": UA,
+        "Accept": "*/*",
+        "Accept-Encoding": "gzip, deflate",
+        "Connection": "close",
+    })
+    if range_bytes:
+        req.add_header("Range", "bytes=0-%d" % (range_bytes - 1))
+    started = time.monotonic()
+    ttfb = 0.0
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        status = getattr(resp, "status", resp.getcode())
+        headers = resp.headers
+        first = resp.read(1)
+        ttfb = (time.monotonic() - started) * 1000
+        chunks = [first] if first else []
+        size = len(first)
+        while True:
+            if max_bytes is not None and size >= max_bytes:
+                break
+            want = 16384 if max_bytes is None else min(16384, max_bytes - size)
+            chunk = resp.read(want)
+            if not chunk:
+                break
+            chunks.append(chunk)
+            size += len(chunk)
+        body = b"".join(chunks)
+    total = (time.monotonic() - started) * 1000
+    enc = (headers.get("Content-Encoding") or "").lower()
+    if enc == "gzip":
+        try:
+            body = gzip.decompress(body)
+        except Exception:
+            pass
+    elif enc == "deflate":
+        try:
+            body = zlib.decompress(body)
+        except Exception:
+            pass
+    info = {
+        "status": status,
+        "ttfb_ms": round(ttfb, 1),
+        "total_ms": round(total, 1),
+        "content_type": headers.get("Content-Type", ""),
+        "bytes": len(body),
+    }
+    return info, body
+
+
+def fetch_text(url: str, timeout: float = 12.0) -> str | None:
+    for attempt in range(2):
+        try:
+            _, body = http_get(url, timeout=timeout)
+            for enc in ("utf-8-sig", "utf-8", "gb18030"):
+                try:
+                    return body.decode(enc)
+                except UnicodeDecodeError:
+                    continue
+            return body.decode("utf-8", "ignore")
+        except Exception as exc:
+            if attempt == 1:
+                print("  [warn] 清单获取失败 %s: %s" % (url, exc), file=sys.stderr)
+    return None
+
+
+def norm_url(url: str) -> str:
+    """去掉默认端口以便去重，保留其余查询参数。"""
+    p = urllib.parse.urlsplit(url)
+    host = p.hostname or ""
+    port = p.port
+    if port in (80, 443):
+        netloc = host
+        if p.username:
+            netloc = p.username + ("@" + netloc)
+        return urllib.parse.urlunsplit((p.scheme, netloc, p.path, p.query, p.fragment))
+    return url
+
+
+def attr(line: str, key: str) -> str:
+    m = re.search(key + r'="([^"]*)"', line)
+    return m.group(1).strip() if m else ""
+
+
+def clean_name(raw: str) -> str:
+    s = raw.strip()
+    s = re.sub(r"\[[^\]]*\]|（[^）]*）|\([^)]*\)|【[^】]*】", "", s)
+    s = re.sub(r"\b(1080P|720P|540P|4K|8K|HD|UHD|FHD|蓝光|超清|高清|标清|频道)\b",
+               "", s, flags=re.I)
+    s = re.sub(r"\bCGNT\b", "CGTN", s, flags=re.I)
+    s = s.replace("\u3000", " ").strip(" -_·|")
+    return s or raw.strip()
+
+
+def canonical_key(name: str) -> str:
+    key = clean_name(name).lower()
+    key = ALIASES.get(key, key)
+    key = re.sub(r"[\s\-_+·|()\[\]【】（）]", "", key)
+    key = re.sub(r"(1080p|720p|4k|8k|hd|uhd|高清|超清|蓝光)$", "", key)
+    m = re.match(r"^(cctv\d+\+?)[a-z\u4e00-\u9fff]+$", key)
+    if m:
+        key = m.group(1)
+    return key or name.strip().lower()
+
+
+STRONG_CAROUSEL_PAT = re.compile(
+    r"(轮播|春晚|电影|剧场|影院|大片|怀旧|重温|经典剧|港剧|剧集|动漫|卡通|"
+    r"纪录片|刘德华|周星驰|古天乐|成龙|李连杰|喜羊羊|哆啦a梦|名侦探柯南)", re.I,
+)
+
+
+def is_chinese_channel(name: str, tvg_id: str = "") -> bool:
+    """仅保留中文频道及明确的中国官方英文标识，剔除外语国际频道。"""
+    if re.search(r"[\u4e00-\u9fff]", name):
+        return True
+    return bool(re.search(r"^(cctv|cgtn|cetv)", name, re.I))
+
+
+def classify(entry: dict) -> str | None:
+    name = entry["name"]
+    low = name.lower()
+    if any(k in low for k in REJECT_NAME):
+        return None
+    group = entry.get("group", "")
+    tvg_id = entry.get("tvg_id", "").lower()
+    region = entry.get("region", "")
+    if not is_chinese_channel(name, tvg_id):
+        return None
+
+    has_cn_prefix = any(name.startswith(p) for p in CN_PROVINCES)
+
+    # 1. 港澳台优先（避免港澳台电影/音乐频道被误分到轮播）
+    if "港澳台" in group or "港·澳·台" in group or HKMT_PAT.search(name):
+        return "港澳台"
+
+    # 2. 中央级频道（CCTV / CGTN / CETV 等）
+    if CENTRAL_PAT.search(name) or "央视" in group or "央视频道" in group:
+        return "中央"
+
+    # 3. 地方省市频道（省市台名开头且非明确轮播，避免“浙江少儿”“湖南电视剧”被误判）
+    if has_cn_prefix and not STRONG_CAROUSEL_PAT.search(name):
+        return "地方"
+
+    # 4. 轮播/点播循环频道
+    if group in CAROUSEL_GROUP or any(k in group for k in ("电影", "剧场", "春晚", "动漫", "少儿动漫", "纪录人文")):
+        return "轮播"
+    if STRONG_CAROUSEL_PAT.search(name) or re.search(r"(19|20)\d{2}年春晚", name):
+        return "轮播"
+    if CAROUSEL_PAT.search(name) and not any(p in name for p in ("卫视", "新闻", "综合")):
+        return "轮播"
+
+    # 5. 其余中国大陆地方频道
+    if any(p in name for p in CN_PROVINCES) or any(p in group for p in CN_PROVINCES):
+        return "地方"
+    if any(k in group for k in ("地方", "卫视", "央视", "卫视频道")) or region == "港澳台":
+        return "地方" if region != "港澳台" else "港澳台"
+    if re.search(r"[\u4e00-\u9fff]", name) and not re.search(r"[a-z]{4,}", low):
+        return "地方"
+    return None
+
+
+def parse_m3u(text: str, catalog: dict) -> list[dict]:
+    out: list[dict] = []
+    pending: dict | None = None
+    for raw in text.replace("\r\n", "\n").replace("\r", "\n").split("\n"):
+        line = raw.strip()
+        if not line:
+            continue
+        if line.startswith("#EXTINF"):
+            comma = line.rfind(",")
+            name = clean_name(line[comma + 1:].strip()) if comma > 0 else ""
+            pending = {
+                "name": name,
+                "group": attr(line, "group-title"),
+                "logo": attr(line, "tvg-logo"),
+                "tvg_id": attr(line, "tvg-id"),
+                "tvg_name": attr(line, "tvg-name"),
+                "catalog": catalog["name"],
+                "priority": catalog.get("priority", 50),
+                "region": catalog.get("region", ""),
+            }
+        elif line.startswith("#"):
+            continue
+        elif pending and (line.startswith("http://") or line.startswith("https://")):
+            item = dict(pending)
+            item["url"] = line.split("|", 1)[0].strip()
+            out.append(item)
+            # 同一 #EXTINF 可跟多行备用地址，直到下一个 #EXTINF 为止
+    return out
+
+
+def parse_txt(text: str, catalog: dict) -> list[dict]:
+    out: list[dict] = []
+    group = ""
+    for raw in text.replace("\r\n", "\n").replace("\r", "\n").split("\n"):
+        line = raw.strip()
+        if not line or line.startswith("#EXTM3U"):
+            continue
+        if line.endswith("#genre#"):
+            group = line.split(",", 1)[0].strip()
+            continue
+        if "," not in line:
+            continue
+        name, urls = line.split(",", 1)
+        for url in urls.split("#"):
+            url = url.strip()
+            if url.startswith(("http://", "https://")):
+                out.append({
+                    "name": clean_name(name),
+                    "group": group,
+                    "logo": "",
+                    "tvg_id": "",
+                    "tvg_name": "",
+                    "catalog": catalog["name"],
+                    "priority": catalog.get("priority", 50),
+                    "region": catalog.get("region", ""),
+                    "url": url,
+                })
+    return out
+
+
+def parse_json_live(text: str, catalog: dict) -> list[dict]:
+    data = json.loads(text)
+    if isinstance(data, dict) and isinstance(data.get("lives"), list):
+        groups = data["lives"]
+    elif isinstance(data, list):
+        groups = data
+    else:
+        return []
+    out: list[dict] = []
+    for obj in groups:
+        if not isinstance(obj, dict):
+            continue
+        gname = obj.get("group", obj.get("name", ""))
+        for ch in obj.get("channels", obj.get("channel", [])):
+            if not isinstance(ch, dict):
+                continue
+            for u in ch.get("urls", []):
+                u = str(u).split("$", 1)[0].strip()
+                if u.startswith(("http://", "https://")):
+                    out.append({
+                        "name": clean_name(str(ch.get("name", ""))),
+                        "group": gname,
+                        "logo": ch.get("logo", ""),
+                        "tvg_id": ch.get("tvg-id", ""),
+                        "tvg_name": ch.get("tvg-name", ""),
+                        "catalog": catalog["name"],
+                        "priority": catalog.get("priority", 50),
+                        "region": catalog.get("region", ""),
+                        "url": u,
+                    })
+    return out
+
+
+def collect(cfg: dict) -> tuple[list[dict], list[dict]]:
+    catalogs = list(cfg["catalogs"])
+    for i, url in enumerate(cfg.get("extra_sources", [])):
+        catalogs.append({"name": "自定义候选%d" % (i + 1), "url": url, "priority": 95})
+    entries: list[dict] = []
+    report: list[dict] = []
+    for cat in catalogs:
+        text = fetch_text(cat["url"])
+        if not text:
+            report.append({"name": cat["name"], "url": cat["url"], "ok": False, "entries": 0})
+            continue
+        stripped = text.lstrip("\ufeff \t\r\n")
+        try:
+            if stripped.startswith("[") or stripped.startswith("{"):
+                items = parse_json_live(stripped, cat)
+            elif stripped.startswith("#EXTM3U"):
+                items = parse_m3u(stripped, cat)
+            else:
+                items = parse_txt(stripped, cat)
+        except Exception as exc:
+            print("  [warn] 清单解析失败 %s: %s" % (cat["name"], exc), file=sys.stderr)
+            items = []
+        report.append({"name": cat["name"], "url": cat["url"], "ok": True, "entries": len(items)})
+        entries.extend(items)
+        print("  [catalog] %-28s %4d 条" % (cat["name"], len(items)))
+    return entries, report
+
+
+def parse_datetime(text: str) -> dt.datetime | None:
+    try:
+        s = text.strip().replace("Z", "+00:00")
+        d = dt.datetime.fromisoformat(s)
+        if d.tzinfo is None:
+            d = d.replace(tzinfo=dt.timezone.utc)
+        return d
+    except Exception:
+        return None
+
+
+def probe_url(url: str, probe_cfg: dict) -> dict:
+    """实测 HLS 清单 + 首个媒体切片，返回稳定性与延时指标。"""
+    timeout = float(probe_cfg.get("timeout", 4.0))
+    res = {"url": url, "ok": False, "error": "", "status": 0,
+           "ttfb_ms": 0.0, "segment_ms": 0.0, "segment_ttfb_ms": 0.0,
+           "startup_ms": 0.0, "network_ms": 0.0,
+           "latency_ms": 0.0, "target_duration": 0.0,
+           "program_date": "", "stale_hours": 0.0}
+    try:
+        info, body = http_get(url, timeout=timeout, max_bytes=32768)
+        res["status"] = info["status"]
+        res["ttfb_ms"] = info["ttfb_ms"]
+        if info["status"] not in (200, 206):
+            res["error"] = "http_%d" % info["status"]
+            return res
+        text = body.decode("utf-8", "ignore")
+        if "#EXTM3U" not in text[:128]:
+            res["error"] = "not_hls"
+            return res
+        if "#EXT-X-ENDLIST" in text:
+            res["error"] = "vod_endlist"
+            return res
+        m = re.search(r"#EXT-X-TARGETDURATION:(\d+(?:\.\d+)?)", text)
+        target = float(m.group(1)) if m else 0.0
+        res["target_duration"] = target
+        m = re.search(r"#EXT-X-PROGRAM-DATE-TIME:([^\r\n]+)", text)
+        if m:
+            res["program_date"] = m.group(1).strip()
+            parsed = parse_datetime(res["program_date"])
+            if parsed:
+                age = (dt.datetime.now(dt.timezone.utc) - parsed).total_seconds() / 3600.0
+                res["stale_hours"] = round(max(0.0, age), 2)
+        lines = [ln.strip() for ln in text.replace("\r\n", "\n").split("\n") if ln.strip()]
+        seg_url = ""
+        for idx, ln in enumerate(lines):
+            if ln.startswith("#EXTINF:"):
+                for nxt in lines[idx + 1:]:
+                    if nxt.startswith("#"):
+                        continue
+                    seg_url = urllib.parse.urljoin(url, nxt)
+                    break
+                break
+        if not seg_url:
+            # 可能是二级播放列表，取第一行 URL
+            for ln in lines:
+                if not ln.startswith("#") and ln.startswith("http"):
+                    seg_url = ln
+                    break
+        if probe_cfg.get("verify_segment", True) and seg_url:
+            sinfo, sbody = http_get(seg_url, timeout=timeout,
+                                    max_bytes=int(probe_cfg.get("segment_bytes", 65536)),
+                                    range_bytes=int(probe_cfg.get("segment_bytes", 65536)))
+            res["segment_ms"] = sinfo["total_ms"]
+            res["segment_ttfb_ms"] = sinfo["ttfb_ms"]
+            res["segment_status"] = sinfo["status"]
+            res["segment_bytes"] = sinfo["bytes"]
+            if sinfo["status"] not in (200, 206) or sinfo["bytes"] < 512:
+                res["error"] = "segment_%d" % sinfo["status"]
+                return res
+        # 启播网络耗时取首包时间（不受 Range 被忽略时整段下载影响）
+        seg_wait = res["segment_ttfb_ms"] or res["segment_ms"]
+        res["startup_ms"] = round(res["ttfb_ms"] + seg_wait, 1)
+        res["network_ms"] = res["startup_ms"]
+        # 预估端到端延时：启播网络耗时 + 一个切片时长（HLS 固有滞后）
+        res["latency_ms"] = round(res["startup_ms"] + target * 1000, 1)
+        res["ok"] = True
+        return res
+    except urllib.error.HTTPError as exc:
+        res["status"] = exc.code
+        res["error"] = "http_%d" % exc.code
+    except Exception as exc:
+        res["error"] = type(exc).__name__.lower()
+    return res
+
+
+def score_url(res: dict, entry: dict, probe_cfg: dict) -> float:
+    if not res["ok"]:
+        return 0.0
+    s = 100.0
+    s -= min(45.0, res["network_ms"] / 45.0)
+    s -= min(22.0, res["target_duration"] * 2.6)
+    s -= min(8.0, res["segment_ms"] / 400.0)
+    if res["url"].startswith("https://"):
+        s += 6.0
+    host = urllib.parse.urlparse(res["url"]).hostname or ""
+    if any(t in host for t in probe_cfg.get("trusted_hosts", [])):
+        s += 9.0
+    s += min(8.0, entry.get("priority", 50) * 0.07)
+    hours = res.get("stale_hours", 0.0)
+    if hours > float(probe_cfg.get("stale_reject_hours", 48)):
+        return 0.0
+    if hours > float(probe_cfg.get("stale_warn_hours", 6)):
+        s -= 28.0
+    elif not res.get("program_date"):
+        s -= 8.0
+    if res.get("segment_status") == 200 and res.get("segment_bytes", 0) > 200000:
+        s -= 4.0  # Range 被忽略，首包偏大
+    return round(max(0.0, min(100.0, s)), 1)
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="CatTV 直播源每周自愈优选引擎")
+    ap.add_argument("--ci", action="store_true", help="CI 模式（提交前校验）")
+    ap.add_argument("--limit", type=int, default=0, help="仅探测前 N 个候选 URL（调试用）")
+    ap.add_argument("--out", default=BASE_DIR, help="产物输出目录")
+    args = ap.parse_args()
+
+    t0 = time.monotonic()
+    cfg = load_config()
+    out_dir = args.out
+    os.makedirs(out_dir, exist_ok=True)
+    print("== CatTV 直播源自愈检测 %s ==" % now_iso())
+
+    entries, catalog_report = collect(cfg)
+    print("原始条目：%d" % len(entries))
+
+    # 归一、分组、URL 去重
+    by_key: dict[str, dict] = {}
+    url_seen: set[str] = set()
+    candidates: list[dict] = []
+    for e in entries:
+        url = norm_url(e["url"])
+        if not url or url in url_seen:
+            continue
+        low = url.lower()
+        if any(k in low for k in REJECT_URL):
+            continue
+        if e["name"].lower() in REJECT_NAME:
+            continue
+        group = classify(e)
+        if group is None:
+            continue
+        key = canonical_key(e["name"])
+        if not key:
+            continue
+        url_seen.add(url)
+        ch = by_key.get(key)
+        if ch is None:
+            ch = {
+                "key": key, "name": clean_name(e["name"]), "group": group,
+                "logo": e.get("logo", ""), "tvg_id": e.get("tvg_id", ""),
+                "priority": e.get("priority", 50), "urls": [],
+            }
+            by_key[key] = ch
+            candidates.append(ch)
+        else:
+            if e.get("priority", 0) > ch["priority"] and len(ch["name"]) <= len(e["name"]):
+                ch["name"] = clean_name(e["name"])
+                ch["priority"] = e["priority"]
+            if not ch["logo"] and e.get("logo"):
+                ch["logo"] = e["logo"]
+            if not ch["tvg_id"] and e.get("tvg_id"):
+                ch["tvg_id"] = e["tvg_id"]
+        ch["urls"].append(url)
+
+    # 优先探测核心频道（中央 / 港澳台 / 高优先级地方），控制总量
+    def cand_order(c: dict) -> tuple:
+        rank = {"中央": 0, "港澳台": 1, "地方": 2, "轮播": 3}[c["group"]]
+        return (rank, -c["priority"], c["key"])
+
+    candidates.sort(key=cand_order)
+    max_urls = int(cfg["probe"].get("max_urls", 1800))
+    tasks: list[tuple[dict, str]] = []
+    for c in candidates:
+        for u in c["urls"][:6]:  # 单频道最多探测 6 条候选，避免长尾拖慢
+            tasks.append((c, u))
+    if args.limit:
+        tasks = tasks[:args.limit]
+    elif len(tasks) > max_urls:
+        tasks = tasks[:max_urls]
+    print("频道数：%d，待测链接：%d，并发：%d" %
+          (len(candidates), len(tasks), int(cfg["probe"]["max_workers"])))
+
+    results: dict[str, dict] = {}
+    with concurrent.futures.ThreadPoolExecutor(max_workers=int(cfg["probe"]["max_workers"])) as pool:
+        futs = {pool.submit(probe_url, u, cfg["probe"]): (c, u) for c, u in tasks}
+        done = 0
+        for fut in concurrent.futures.as_completed(futs):
+            ch, url = futs[fut]
+            try:
+                r = fut.result()
+            except Exception as exc:
+                r = {"url": url, "ok": False, "error": type(exc).__name__.lower()}
+            r["score"] = score_url(r, ch, cfg["probe"])
+            results[url] = r
+            done += 1
+            if done % 200 == 0 or done == len(tasks):
+                print("  已检测 %d/%d" % (done, len(tasks)))
+
+    sel = cfg["selection"]
+    min_score = float(sel.get("min_score", 45))
+    max_latency = float(sel.get("max_latency_ms", 12000))
+    max_startup = float(sel.get("max_startup_ms", 3500))
+    max_backups = int(sel.get("max_backups", 3))
+
+    grouped: dict[str, list[dict]] = {g: [] for g in GROUPS}
+    all_metrics: list[dict] = []
+    failed_hosts: dict[str, int] = defaultdict(int)
+    for url, r in results.items():
+        if not r["ok"]:
+            failed_hosts[urllib.parse.urlparse(url).hostname or ""] += 1
+
+    for ch in candidates:
+        good = []
+        for u in ch["urls"]:
+            r = results.get(u)
+            if (r and r["ok"] and r["score"] >= min_score
+                    and r["latency_ms"] <= max_latency and r["network_ms"] <= max_startup):
+                item = dict(r)
+                item["source"] = ""
+                good.append(item)
+        good.sort(key=lambda x: (-x["score"], x["latency_ms"]))
+        picked: list[dict] = []
+        seen_hosts: set[str] = set()
+        for item in good:
+            host = urllib.parse.urlparse(item["url"]).hostname or ""
+            if sel.get("distinct_hosts", True) and host in seen_hosts:
+                continue
+            seen_hosts.add(host)
+            label = "优选" if len(picked) == 0 else "备用%d" % len(picked)
+            item["source"] = label
+            picked.append(item)
+            if len(picked) > max_backups:
+                break
+        if not picked:
+            continue
+        all_metrics.extend(picked)
+        entry = {
+            "name": ch["name"],
+            "group": ch["group"],
+            "logo": ch["logo"],
+            "tvg-id": ch["tvg_id"] or ch["key"],
+            "urls": ["%s$%s" % (p["url"], p["source"]) for p in picked],
+            "best_score": picked[0]["score"],
+            "best_latency_ms": picked[0]["latency_ms"],
+            "lines": len(picked),
+        }
+        grouped[ch["group"]].append(entry)
+
+    for g in GROUPS:
+        grouped[g].sort(key=lambda x: (-x["best_score"], x["best_latency_ms"], x["name"]))
+
+    total_channels = sum(len(v) for v in grouped.values())
+    ok_urls = sum(1 for r in results.values() if r["ok"])
+    ts = now_iso()
+    version = dt.datetime.now().strftime("%Y.%m.%d.%H%M")
+    epg_url = cfg["epg"][0] if cfg.get("epg") else ""
+
+    # 1) live.json —— AVBox/TVBox 原生直播分组数组（4 个固定分类）
+    live_groups = []
+    for g in GROUPS:
+        channels = []
+        for c in grouped[g]:
+            channels.append({
+                "name": c["name"],
+                "logo": c["logo"],
+                "tvg-id": c["tvg-id"],
+                "urls": c["urls"],
+            })
+        live_groups.append({"group": g, "channels": channels})
+    write_json(os.path.join(out_dir, "live.json"), live_groups)
+
+    # 2) CatTV.m3u —— 兼容 M3U 播放器；同名多行在 AVBox 中会自动合并为多条线路
+    repo_raw = "https://raw.githubusercontent.com/%s/%s" % (
+        cfg["repository"], cfg["branch"])
+    lines = ['#EXTM3U x-tvg-url="%s"' % epg_url,
+             "# Generated: %s | CatTV AutoSource" % ts]
+    for g in GROUPS:
+        for c in grouped[g]:
+            for u in c["urls"]:
+                url, label = u.rsplit("$", 1) if "$" in u else (u, "线路")
+                extra = (' tvg-logo="%s"' % c["logo"]) if c["logo"] else ""
+                lines.append('#EXTINF:-1 tvg-id="%s"%s group-title="%s",%s' %
+                             (c["tvg-id"], extra, g, c["name"]))
+                lines.append(url)
+    with open(os.path.join(out_dir, "CatTV.m3u"), "w", encoding="utf-8") as f:
+        f.write("\n".join(lines) + "\n")
+
+    # 3) CatTV.json —— 点播+直播总入口（sites 留空，遵守 CatTV 不内置内容原则）
+    cattv_cfg = {
+        "sites": [],
+        "lives": [{
+            "name": "CatTV 优选直播",
+            "type": 0,
+            "url": "%s/live.json" % repo_raw,
+            "epg": epg_url,
+            "timeout": 10,
+            "ua": UA,
+        }],
+    }
+    write_json(os.path.join(out_dir, "CatTV.json"), cattv_cfg)
+
+    # 4) sources.json —— 上游清单与各组频道摘要
+    sources = {
+        "updated": ts,
+        "version": version,
+        "repository": cfg["repository"],
+        "catalogs": catalog_report,
+        "groups": {g: len(grouped[g]) for g in GROUPS},
+        "channels": [
+            {"name": c["name"], "group": c["group"], "score": c["best_score"],
+             "latency_ms": c["best_latency_ms"], "lines": c["lines"],
+             "urls": c["urls"]}
+            for g in GROUPS for c in grouped[g]
+        ],
+    }
+    write_json(os.path.join(out_dir, "sources.json"), sources)
+
+    latencies = sorted(m["latency_ms"] for m in all_metrics)
+    avg_latency = round(sum(latencies) / len(latencies), 1) if latencies else 0.0
+    med_latency = latencies[len(latencies) // 2] if latencies else 0.0
+    p90_latency = latencies[int(len(latencies) * 0.9)] if latencies else 0.0
+    status = {
+        "updated": ts,
+        "version": version,
+        "elapsed_sec": round(time.monotonic() - t0, 1),
+        "total_channels": total_channels,
+        "groups": {g: len(grouped[g]) for g in GROUPS},
+        "candidates": len(candidates),
+        "probed_urls": len(results),
+        "working_urls": ok_urls,
+        "selected_urls": len(all_metrics),
+        "avg_latency_ms": avg_latency,
+        "median_latency_ms": med_latency,
+        "p90_latency_ms": p90_latency,
+        "active_upstreams": sum(1 for c in catalog_report if c["ok"]),
+        "catalogs": catalog_report,
+        "top_failed_hosts": sorted(failed_hosts.items(), key=lambda x: -x[1])[:10],
+        "changes": [],
+    }
+    write_json(os.path.join(out_dir, "status.json"), status)
+    write_html(os.path.join(out_dir, "status.html"), status, grouped, cfg)
+
+    print("完成：%d 个频道，中央 %d / 地方 %d / 港澳台 %d / 轮播 %d，"
+          "可用链接 %d/%d，中位延时 %.0f ms，耗时 %.1fs" % (
+              total_channels, len(grouped["中央"]), len(grouped["地方"]),
+              len(grouped["港澳台"]), len(grouped["轮播"]),
+              ok_urls, len(results), med_latency, status["elapsed_sec"]))
+    if args.ci and total_channels < 20:
+        print("[error] 有效频道过少，拒绝提交空配置", file=sys.stderr)
+        return 1
+    return 0
+
+
+def write_json(path: str, obj) -> None:
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(obj, f, ensure_ascii=False, indent=2)
+        f.write("\n")
+
+
+def write_html(path: str, status: dict, grouped: dict, cfg: dict) -> None:
+    repo = cfg["repository"]
+    esc = html.escape
+    cards = [
+        ("有效频道", str(status["total_channels"]), "个（4 类分组）"),
+        ("中央 / 地方", "%d / %d" % (status["groups"]["中央"], status["groups"]["地方"]), ""),
+        ("港澳台 / 轮播", "%d / %d" % (status["groups"]["港澳台"], status["groups"]["轮播"]), ""),
+        ("中位预估延时", "%.0f" % status["median_latency_ms"], "ms"),
+        ("可用线路 / 实测", "%d / %d" % (status["working_urls"], status["probed_urls"]), ""),
+        ("生成版本", status["version"], ""),
+    ]
+    card_html = "".join(
+        '<div class="card"><div class="k">%s</div><div class="v">%s <small>%s</small></div></div>' %
+        (esc(k), esc(v), esc(u)) for k, v, u in cards
+    )
+    cat_rows = "".join(
+        "<tr><td>%s</td><td><span class='badge %s'>%s</span></td><td>%d</td>"
+        "<td class='meta'>%s</td></tr>" % (
+            esc(c["name"]), "ok" if c["ok"] else "bad", "正常" if c["ok"] else "异常",
+            c["entries"], esc(c["url"]))
+        for c in status["catalogs"]
+    )
+    top_rows = []
+    for g in GROUPS:
+        for c in grouped[g][:12]:
+            top_rows.append(
+                "<tr><td><span class='chip active'>%s</span></td><td class='sname'>%s</td>"
+                "<td>%.0f ms</td><td>%.1f</td><td>%d</td><td class='meta'>%s</td></tr>" % (
+                    esc(g), esc(c["name"]), c["best_latency_ms"], c["best_score"],
+                    c["lines"], esc(c["urls"][0].rsplit("$", 1)[0])))
+    top_html = "".join(top_rows)
+    doc = """<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CatTV 定制直播源 · 每周优选状态报告</title>
+<style>
+  :root { --bg:#f6f8fb; --card:#fff; --text:#1a2233; --muted:#66748c; --line:#e5eaf2; --blue:#2563eb; --green:#16a34a; --amber:#d97706; --red:#dc2626; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; }
+  .wrap { max-width:1180px; margin:0 auto; padding:28px 20px 60px; }
+  h1 { font-size:24px; margin:0 0 6px; }
+  .sub { color:var(--muted); margin-bottom:22px; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:14px; margin-bottom:22px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 18px; }
+  .card .k { color:var(--muted); font-size:12px; }
+  .card .v { font-size:21px; font-weight:650; margin-top:4px; }
+  .card .v small { font-size:12px; color:var(--muted); font-weight:400; }
+  .panel { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px 20px; margin-bottom:20px; }
+  .panel h2 { font-size:16px; margin:0 0 12px; }
+  code { background:#eef2f8; padding:2px 6px; border-radius:5px; font-size:12px; word-break:break-all; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th,td { padding:10px; border-bottom:1px solid var(--line); text-align:left; vertical-align:middle; }
+  th { color:var(--muted); font-weight:600; font-size:12px; }
+  tr:last-child td { border-bottom:none; }
+  .sname { font-weight:600; }
+  .meta { color:var(--muted); font-size:11px; word-break:break-all; }
+  .badge { display:inline-block; padding:2px 8px; border-radius:99px; font-size:11px; font-weight:600; }
+  .ok { background:#dcfce7; color:#15803d; } .bad { background:#fee2e2; color:#b91c1c; }
+  .chip { display:inline-block; padding:2px 8px; border-radius:5px; background:#f1f5f9; color:#475569; font-size:11px; }
+  .chip.active { background:#dbeafe; color:#1d4ed8; font-weight:600; }
+  ul { margin:0; padding-left:20px; color:var(--muted); }
+  a { color:var(--blue); text-decoration:none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>CatTV 定制直播源 · 每周优选状态报告</h1>
+  <div class="sub">最近更新：__TS__ · 每周一自动复检并优选（支持手动触发） · 仅收录公开可访问流地址，不托管任何内容</div>
+  <div class="cards">__CARDS__</div>
+  <div class="panel">
+    <h2>导入地址（固定不变，每周自动刷新）</h2>
+    <p><b>方式一 · 点播+直播总配置</b>（配置管理 → 点播配置/接口地址）：<br><code>https://raw.githubusercontent.com/__REPO__/main/CatTV.json</code></p>
+    <p><b>方式二 · 仅直播订阅</b>（配置管理 → 直播配置/直播接口）：<br><code>https://raw.githubusercontent.com/__REPO__/main/live.json</code><br>
+    <span class="meta">兼容 M3U 的播放器可用 <code>https://raw.githubusercontent.com/__REPO__/main/CatTV.m3u</code></span></p>
+    <p class="meta">分类顺序固定为：中央 / 地方 / 港澳台 / 轮播；每个频道内置 1 条优选线路与多条备用线路，播放失败可在「线路」中切换。建议直播超时设为 10~15 秒。</p>
+  </div>
+  <div class="panel">
+    <h2>优选规则</h2>
+    <ul>
+      <li>从 8 个公开清单采集候选，按频道名归一去重，自动过滤广告、赞助、点播文件与失效流。</li>
+      <li>逐条实测 HLS 清单与首个媒体切片，校验 HTTP 状态、切片可读性与节目时间新鲜度。</li>
+      <li>预估端到端延时 = 清单与切片首包耗时 + 一个切片时长；综合 HTTPS、官方域名、来源优先级评分，同频道保留不同主机的备用线路。</li>
+      <li>每周一 12:00（北京时间）由 GitHub Actions 重新探测并提交；延时或可用性变化时自动更新，导入地址不变。</li>
+    </ul>
+  </div>
+  <div class="panel">
+    <h2>上游清单状态</h2>
+    <table><thead><tr><th>清单</th><th>状态</th><th>原始条目</th><th>地址</th></tr></thead><tbody>__CATS__</tbody></table>
+  </div>
+  <div class="panel">
+    <h2>各组低延迟优选频道（每组前 12）</h2>
+    <table><thead><tr><th>分类</th><th>频道</th><th>预估延时</th><th>评分</th><th>线路数</th><th>优选地址</th></tr></thead><tbody>__TOPS__</tbody></table>
+  </div>
+  <div class="panel">
+    <h2>合规说明</h2>
+    <ul>
+      <li>本项目仅做公开流地址的可用性探测、健康评分与分组整理，不制作、上传、存储、转存或分发任何音视频内容。</li>
+      <li>所有播放请求由用户设备直接向第三方源站发起；源的合法性、稳定性与授权情况由提供方及用户自行判断。</li>
+      <li>仅供个人技术学习与测试使用；请遵守所在地区法律法规，支持正版与官方平台。</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>
+"""
+    doc = (doc.replace("__TS__", esc(status["updated"]))
+              .replace("__REPO__", esc(repo))
+              .replace("__CARDS__", card_html)
+              .replace("__CATS__", cat_rows)
+              .replace("__TOPS__", top_html))
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(doc)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CatTV 定制直播源 · 每周优选状态报告</title>
+<style>
+  :root { --bg:#f6f8fb; --card:#fff; --text:#1a2233; --muted:#66748c; --line:#e5eaf2; --blue:#2563eb; --green:#16a34a; --amber:#d97706; --red:#dc2626; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; }
+  .wrap { max-width:1180px; margin:0 auto; padding:28px 20px 60px; }
+  h1 { font-size:24px; margin:0 0 6px; }
+  .sub { color:var(--muted); margin-bottom:22px; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:14px; margin-bottom:22px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 18px; }
+  .card .k { color:var(--muted); font-size:12px; }
+  .card .v { font-size:21px; font-weight:650; margin-top:4px; }
+  .card .v small { font-size:12px; color:var(--muted); font-weight:400; }
+  .panel { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px 20px; margin-bottom:20px; }
+  .panel h2 { font-size:16px; margin:0 0 12px; }
+  code { background:#eef2f8; padding:2px 6px; border-radius:5px; font-size:12px; word-break:break-all; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th,td { padding:10px; border-bottom:1px solid var(--line); text-align:left; vertical-align:middle; }
+  th { color:var(--muted); font-weight:600; font-size:12px; }
+  tr:last-child td { border-bottom:none; }
+  .sname { font-weight:600; }
+  .meta { color:var(--muted); font-size:11px; word-break:break-all; }
+  .badge { display:inline-block; padding:2px 8px; border-radius:99px; font-size:11px; font-weight:600; }
+  .ok { background:#dcfce7; color:#15803d; } .bad { background:#fee2e2; color:#b91c1c; }
+  .chip { display:inline-block; padding:2px 8px; border-radius:5px; background:#f1f5f9; color:#475569; font-size:11px; }
+  .chip.active { background:#dbeafe; color:#1d4ed8; font-weight:600; }
+  ul { margin:0; padding-left:20px; color:var(--muted); }
+  a { color:var(--blue); text-decoration:none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>CatTV 定制直播源 · 每周优选状态报告</h1>
+  <div class="sub">最近更新：2026-12-26T13:02:46+08:00 · 每周一自动复检并优选（支持手动触发） · 仅收录公开可访问流地址，不托管任何内容</div>
+  <div class="cards"><div class="card"><div class="k">有效频道</div><div class="v">191 <small>个（4 类分组）</small></div></div><div class="card"><div class="k">中央 / 地方</div><div class="v">8 / 173 <small></small></div></div><div class="card"><div class="k">港澳台 / 轮播</div><div class="v">3 / 7 <small></small></div></div><div class="card"><div class="k">中位预估延时</div><div class="v">6877 <small>ms</small></div></div><div class="card"><div class="k">可用线路 / 实测</div><div class="v">302 / 1342 <small></small></div></div><div class="card"><div class="k">生成版本</div><div class="v">2026.12.26.1302 <small></small></div></div></div>
+  <div class="panel">
+    <h2>导入地址（固定不变，每周自动刷新）</h2>
+    <p><b>方式一 · 点播+直播总配置</b>（配置管理 → 点播配置/接口地址）：<br><code>https://raw.githubusercontent.com/wuhui8201/cattv-autosource/main/CatTV.json</code></p>
+    <p><b>方式二 · 仅直播订阅</b>（配置管理 → 直播配置/直播接口）：<br><code>https://raw.githubusercontent.com/wuhui8201/cattv-autosource/main/live.json</code><br>
+    <span class="meta">兼容 M3U 的播放器可用 <code>https://raw.githubusercontent.com/wuhui8201/cattv-autosource/main/CatTV.m3u</code></span></p>
+    <p class="meta">分类顺序固定为：中央 / 地方 / 港澳台 / 轮播；每个频道内置 1 条优选线路与多条备用线路，播放失败可在「线路」中切换。建议直播超时设为 10~15 秒。</p>
+  </div>
+  <div class="panel">
+    <h2>优选规则</h2>
+    <ul>
+      <li>从 8 个公开清单采集候选，按频道名归一去重，自动过滤广告、赞助、点播文件与失效流。</li>
+      <li>逐条实测 HLS 清单与首个媒体切片，校验 HTTP 状态、切片可读性与节目时间新鲜度。</li>
+      <li>预估端到端延时 = 清单与切片首包耗时 + 一个切片时长；综合 HTTPS、官方域名、来源优先级评分，同频道保留不同主机的备用线路。</li>
+      <li>每周一 12:00（北京时间）由 GitHub Actions 重新探测并提交；延时或可用性变化时自动更新，导入地址不变。</li>
+    </ul>
+  </div>
+  <div class="panel">
+    <h2>上游清单状态</h2>
+    <table><thead><tr><th>清单</th><th>状态</th><th>原始条目</th><th>地址</th></tr></thead><tbody><tr><td>Collect-IPTV 低延迟优选</td><td><span class='badge ok'>正常</span></td><td>538</td><td class='meta'>https://raw.githubusercontent.com/zilong7728/Collect-IPTV/main/best_sorted.m3u</td></tr>
+<tr><td>IPTV-CCTV 央视专集</td><td><span class='badge bad'>异常</span></td><td>0</td><td class='meta'>https://huggingface.co/datasets/junwen-yang/iptv-cctv/resolve/main/cctv.m3u</td></tr>
+<tr><td>mrx1123 央视多线路(实测重建)</td><td><span class='badge ok'>正常</span></td><td>103</td><td class='meta'>https://gist.githubusercontent.com/mrx1123/b97f6274b12e935064b96bb493b78b2d/raw/cctv.m3u</td></tr>
+<tr><td>vbskycn/iptv IPv4</td><td><span class='badge ok'>正常</span></td><td>303</td><td class='meta'>https://raw.githubusercontent.com/vbskycn/iptv/master/tv/iptv4.m3u</td></tr>
+<tr><td>小旭/iptv 运营商 IPv6</td><td><span class='badge ok'>正常</span></td><td>168</td><td class='meta'>https://gitee.com/yuer0304/iptv/raw/master/IPv6.m3u</td></tr>
+<tr><td>ssili126/tv 酒店组播转单播</td><td><span class='badge ok'>正常</span></td><td>6</td><td class='meta'>https://raw.githubusercontent.com/ssili126/tv/main/itvlist.txt</td></tr>
+<tr><td>iptv-org 中国大陆</td><td><span class='badge ok'>正常</span></td><td>158</td><td class='meta'>https://iptv-org.github.io/iptv/countries/cn.m3u</td></tr>
+<tr><td>iptv-org 中国香港</td><td><span class='badge ok'>正常</span></td><td>25</td><td class='meta'>https://iptv-org.github.io/iptv/countries/hk.m3u</td></tr>
+<tr><td>iptv-org 中国澳门</td><td><span class='badge ok'>正常</span></td><td>6</td><td class='meta'>https://iptv-org.github.io/iptv/countries/mo.m3u</td></tr>
+<tr><td>iptv-org 中国台湾</td><td><span class='badge ok'>正常</span></td><td>38</td><td class='meta'>https://iptv-org.github.io/iptv/countries/tw.m3u</td></tr>
+<tr><td>Guovin/iptv-api 测速结果</td><td><span class='badge ok'>正常</span></td><td>837</td><td class='meta'>https://guovin.github.io/iptv-api/result.m3u</td></tr></tbody></table>
+  </div>
+  <div class="panel">
+    <h2>各组低延迟优选频道（每组前 12）</h2>
+    <table><thead><tr><th>分类</th><th>频道</th><th>预估延时</th><th>评分</th><th>线路数</th><th>优选地址</th></tr></thead><tbody><tr><td><span class='chip active'>中央</span></td><td class='sname'>熊猫直播</td><td>422 ms</td><td>95.6</td><td>1</td><td class='meta'>https://gcwbndali.v.myalicdn.com/gcwbnd/ipanda1000_2/index.m3u8</td></tr>
+<tr><td><span class='chip active'>中央</span></td><td class='sname'>CGTN 新闻频道</td><td>4474 ms</td><td>92.6</td><td>1</td><td class='meta'>https://english-livebkali.cgtn.com/live/encgtn_0.m3u8</td></tr>
+<tr><td><span class='chip active'>中央</span></td><td class='sname'>CGTN法语</td><td>6388 ms</td><td>83.4</td><td>1</td><td class='meta'>http://espanol-liveali.cgtn.com/hls/LSveOGBaBw41Ea7ukkVAUdKQ220802LSTexu6xAuFH8VZNBLE1ZNEa220802cd.m3u8</td></tr>
+<tr><td><span class='chip active'>中央</span></td><td class='sname'>CGTN记录</td><td>10943 ms</td><td>78.0</td><td>1</td><td class='meta'>https://english-livetx.cgtn.com/hls/yypdjlctzb_hd.m3u8</td></tr>
+<tr><td><span class='chip active'>中央</span></td><td class='sname'>CCTV8</td><td>6495 ms</td><td>71.5</td><td>2</td><td class='meta'>http://124.165.251.82:85/tsfile/live/0008_1.m3u8?key=txiptv&amp;playlive=1&amp;authid=0</td></tr>
+<tr><td><span class='chip active'>中央</span></td><td class='sname'>中学生</td><td>10702 ms</td><td>59.7</td><td>1</td><td class='meta'>http://live-play.zxstv.com.cn/zhongxuesheng/zhongxuesheng.m3u8</td></tr>
+<tr><td><span class='chip active'>中央</span></td><td class='sname'>CCTV16</td><td>6189 ms</td><td>55.2</td><td>1</td><td class='meta'>http://gmxw.7766.org:808/hls/169/index.m3u8</td></tr>
+<tr><td><span class='chip active'>中央</span></td><td class='sname'>CCTV15</td><td>6750 ms</td><td>43.4</td><td>1</td><td class='meta'>http://gmxw.7766.org:808/hls/102/index.m3u8</td></tr>
+<tr><td><span class='chip active'>地方</span></td><td class='sname'>广西卫视</td><td>171 ms</td><td>100.0</td><td>1</td><td class='meta'>https://hlscdn.liangtv.cn/live/de0f97348eb84f62aa6b7d8cf0430770/dd505d87880c478f901f38560ca4d4e6.m3u8</td></tr>
+<tr><td><span class='chip active'>地方</span></td><td class='sname'>荆门新闻综合</td><td>299 ms</td><td>97.8</td><td>1</td><td class='meta'>https://stream.jmtv.com.cn/xwzh/playlist.m3u8?_upt=3e28e7271664278691</td></tr>
+<tr><td><span class='chip active'>地方</span></td><td class='sname'>古县综合</td><td>323 ms</td><td>97.8</td><td>1</td><td class='meta'>https://l2fpdktp.live.sxmty.com/live/hls/e4c3b363cc4549788e2d983f403e07db/d99ce1eb686e41b9afc888110bd95aa7.m3u8?zshanxd</td></tr>
+<tr><td><span class='chip active'>地方</span></td><td class='sname'>万州三峡移民</td><td>108 ms</td><td>96.0</td><td>1</td><td class='meta'>http://123.146.162.24:8017/c2F0hmi/1000/live.m3u8</td></tr>
+<tr><td><span class='chip active'>地方</span></td><td class='sname'>广州竞赛</td><td>145 ms</td><td>95.8</td><td>1</td><td class='meta'>http://8.138.7.223/tv/gzjs.m3u8</td></tr>
+<tr><td><span class='chip active'>地方</span></td><td class='sname'>汾西综合</td><td>438 ms</td><td>95.3</td><td>1</td><td class='meta'>https://qmmqvzoz.live.sxmty.com/live/hls/f24f8a390c084386a564074c9260100c/be3fdf07606145739ab2c4b80fe0136a.m3u8?zshanxd</td></tr>
+<tr><td><span class='chip active'>地方</span></td><td class='sname'>白山公共</td><td>223 ms</td><td>94.0</td><td>1</td><td class='meta'>http://stream8.jlntv.cn/baishan2/playlist.m3u8?zjild</td></tr>
+<tr><td><span class='chip active'>地方</span></td><td class='sname'>延边2</td><td>229 ms</td><td>93.9</td><td>1</td><td class='meta'>http://stream5.jlntv.cn/wq/playlist.m3u8</td></tr>
+<tr><td><span class='chip active'>地方</span></td><td class='sname'>广西国际</td><td>503 ms</td><td>93.8</td><td>1</td><td class='meta'>https://hlscdn.liangtv.cn/live/0234c48e0bc24fe1b41b9999a253e581/1075ee38e04f490690f6a36a16e09c79.m3u8</td></tr>
+<tr><td><span class='chip active'>地方</span></td><td class='sname'>东方卫视</td><td>4459 ms</td><td>92.7</td><td>1</td><td class='meta'>https://bp-resource-dfl.bestv.cn/148/3/video.m3u8</td></tr>
+<tr><td><span class='chip active'>地方</span></td><td class='sname'>兵团八师石河子新闻综合</td><td>295 ms</td><td>91.9</td><td>1</td><td class='meta'>http://124.88.144.73:1935/live/xwzh/playlist.m3u8?zxinjd</td></tr>
+<tr><td><span class='chip active'>地方</span></td><td class='sname'>敦化一套</td><td>342 ms</td><td>91.4</td><td>1</td><td class='meta'>http://stream8.jlntv.cn/dhtv/playlist.m3u8</td></tr>
+<tr><td><span class='chip active'>港澳台</span></td><td class='sname'>TVBS亚洲</td><td>475 ms</td><td>86.9</td><td>1</td><td class='meta'>http://38.64.72.148/hls/modn/list/4005/playlist.m3u8</td></tr>
+<tr><td><span class='chip active'>港澳台</span></td><td class='sname'>纬来体育</td><td>2788 ms</td><td>56.4</td><td>1</td><td class='meta'>https://epg.pw/stream/ab6df63b64d0cc44a1f4f029ed847a26fa54a7aebd455578fb05a63f02c22f4b.m3u8</td></tr>
+<tr><td><span class='chip active'>港澳台</span></td><td class='sname'>台视新闻</td><td>7268 ms</td><td>53.1</td><td>1</td><td class='meta'>http://38.64.72.148/hls/modn/list/4013/chunklist1.m3u8</td></tr>
+<tr><td><span class='chip active'>轮播</span></td><td class='sname'>1987年春晚</td><td>7098 ms</td><td>84.5</td><td>1</td><td class='meta'>https://txmov2.a.kwimgs.com/bs3/video-hls/5195746663405928031_hlsb.m3u8</td></tr>
+<tr><td><span class='chip active'>轮播</span></td><td class='sname'>1988年春晚</td><td>7105 ms</td><td>84.3</td><td>1</td><td class='meta'>https://txmov2.a.kwimgs.com/bs3/video-hls/5216575810935394655_hlsb.m3u8</td></tr>
+<tr><td><span class='chip active'>轮播</span></td><td class='sname'>1989年春晚</td><td>7158 ms</td><td>83.1</td><td>1</td><td class='meta'>https://txmov2.a.kwimgs.com/bs3/video-hls/5194620763762726260_hlsb.m3u8</td></tr>
+<tr><td><span class='chip active'>轮播</span></td><td class='sname'>春晚2025</td><td>12406 ms</td><td>82.5</td><td>1</td><td class='meta'>https://res.cctvnews.cctv.com/video/3005/record/cctv/merge1/133396667284143308839013005/8fbd6180bdef4da19f6155cf6b4652e1-4.m3u8</td></tr>
+<tr><td><span class='chip active'>轮播</span></td><td class='sname'>上虞文化影院</td><td>8243 ms</td><td>80.4</td><td>1</td><td class='meta'>http://l.cztvcloud.com/channels/lantian/SXshangyu2/720p.m3u8</td></tr>
+<tr><td><span class='chip active'>轮播</span></td><td class='sname'>天映经典</td><td>1812 ms</td><td>63.2</td><td>1</td><td class='meta'>https://cdn3.indevs.in/stream/live/ccm/</td></tr>
+<tr><td><span class='chip active'>轮播</span></td><td class='sname'>句容影院</td><td>11703 ms</td><td>60.8</td><td>1</td><td class='meta'>http://jrlive.jrntv.com/live/_definst_/yingshis/chunklist_w1994429382.m3u8?zjiangsd</td></tr></tbody></table>
+  </div>
+  <div class="panel">
+    <h2>合规说明</h2>
+    <ul>
+      <li>本项目仅做公开流地址的可用性探测、健康评分与分组整理，不制作、上传、存储、转存或分发任何音视频内容。</li>
+      <li>所有播放请求由用户设备直接向第三方源站发起；源的合法性、稳定性与授权情况由提供方及用户自行判断。</li>
+      <li>仅供个人技术学习与测试使用；请遵守所在地区法律法规，支持正版与官方平台。</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,51 @@
+name: CatTV 直播源 · 每周优选更新
+
+on:
+  schedule:
+    # 每周一 04:00 UTC = 北京时间 12:00
+    - cron: '0 4 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cattv-autosource
+  cancel-in-progress: true
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: 拉取仓库
+        uses: actions/checkout@v4
+
+      - name: 准备 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 每周探测、评分并生成四类分组直播源
+        run: python keeper.py --ci
+
+      - name: 校验产物结构
+        run: python verify_bundle.py
+
+      - name: 提交变更
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add CatTV.json live.json CatTV.m3u sources.json status.json status.html
+          if git diff --cached --quiet; then
+            echo "本次周检结果与线上一致，跳过提交"
+            exit 0
+          fi
+          git commit -m "chore: 每周刷新 CatTV 优选直播源 $(date -u +'%Y-%m-%d %H:%M UTC')"
+          git push
+
+      - name: 刷新 jsDelivr 加速缓存
+        run: |
+          for f in CatTV.json live.json CatTV.m3u sources.json status.html status.json; do
+            curl -fsS "https://purge.jsdelivr.net/gh/${GITHUB_REPOSITORY}@main/$f" || true
+          done

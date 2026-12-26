@@ -1,0 +1,87 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""校验 CatTV/AVBox 配置产物是否符合客户端解析约定。"""
+
+import json
+import os
+import sys
+
+BASE = os.path.dirname(os.path.abspath(__file__))
+GROUPS = ["中央", "地方", "港澳台", "轮播"]
+
+
+def main() -> int:
+    errors = []
+
+    # 1. CatTV.json 总配置
+    with open(os.path.join(BASE, "CatTV.json"), "r", encoding="utf-8") as f:
+        main_cfg = json.load(f)
+    if not isinstance(main_cfg.get("sites"), list):
+        errors.append("CatTV.json 缺少 sites 数组")
+    lives = main_cfg.get("lives")
+    if not isinstance(lives, list) or not lives:
+        errors.append("CatTV.json 缺少 lives 数组")
+    else:
+        for item in lives:
+            if item.get("type", 0) not in (0, "0") or not item.get("url", "").startswith("https://"):
+                errors.append("CatTV.json lives 项不符合 type=0 + https url 约定: %s" % item)
+            elif not item["url"].endswith("/main/live.json") or "/main/main/" in item["url"]:
+                errors.append("CatTV.json lives 导入地址路径异常: %s" % item["url"])
+
+    # 2. live.json 必须为顶层分组数组（AVBox: TxtSubscribe.parseToJsonArray -> LiveChannelParser.parse）
+    with open(os.path.join(BASE, "live.json"), "r", encoding="utf-8") as f:
+        live_groups = json.load(f)
+    if not isinstance(live_groups, list):
+        errors.append("live.json 顶层必须是数组")
+        live_groups = []
+    actual = [g.get("group") for g in live_groups if isinstance(g, dict)]
+    if actual != GROUPS:
+        errors.append("live.json 分组不符合预期 %s，实际 %s" % (GROUPS, actual))
+
+    total = 0
+    for g in live_groups:
+        chs = g.get("channels", [])
+        if not isinstance(chs, list):
+            errors.append("分组 %s 缺少 channels 数组" % g.get("group"))
+            continue
+        total += len(chs)
+        for ch in chs:
+            if not ch.get("name"):
+                errors.append("存在无名称频道")
+            urls = ch.get("urls", [])
+            if not isinstance(urls, list) or not urls:
+                errors.append("频道 %s 缺少 urls" % ch.get("name"))
+                continue
+            for u in urls:
+                if not isinstance(u, str) or not u.startswith(("http://", "https://")):
+                    errors.append("频道 %s 存在非法 URL: %s" % (ch.get("name"), u))
+    if total < 20:
+        errors.append("有效频道数过少：%d" % total)
+
+    # 3. CatTV.m3u
+    with open(os.path.join(BASE, "CatTV.m3u"), "r", encoding="utf-8") as f:
+        m3u = f.read()
+    if not m3u.startswith("#EXTM3U"):
+        errors.append("CatTV.m3u 缺少 #EXTM3U 头")
+    for g in GROUPS:
+        if ('group-title="%s"' % g) not in m3u:
+            errors.append("CatTV.m3u 缺少分组 %s" % g)
+
+    # 4. status.json / sources.json
+    for name in ("status.json", "sources.json"):
+        with open(os.path.join(BASE, name), "r", encoding="utf-8") as f:
+            obj = json.load(f)
+        if not obj.get("updated"):
+            errors.append("%s 缺少 updated 字段" % name)
+
+    if errors:
+        print("校验失败：")
+        for e in errors[:20]:
+            print("  - " + e)
+        return 1
+    print("校验通过：4 个固定分组，共 %d 个频道，CatTV.json / live.json / CatTV.m3u / status.json / sources.json 均符合 AVBox 约定" % total)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

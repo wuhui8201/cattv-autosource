@@ -1,0 +1,99 @@
+{
+  "project": "CatTV 定制直播源 · 每周自愈优选",
+  "repository": "wuhui8201/cattv-autosource",
+  "branch": "main",
+  "catalogs": [
+    {
+      "name": "Collect-IPTV 低延迟优选",
+      "url": "https://raw.githubusercontent.com/zilong7728/Collect-IPTV/main/best_sorted.m3u",
+      "priority": 100
+    },
+    {
+      "name": "IPTV-CCTV 央视专集",
+      "url": "https://huggingface.co/datasets/junwen-yang/iptv-cctv/resolve/main/cctv.m3u",
+      "priority": 98
+    },
+    {
+      "name": "mrx1123 央视多线路(实测重建)",
+      "url": "https://gist.githubusercontent.com/mrx1123/b97f6274b12e935064b96bb493b78b2d/raw/cctv.m3u",
+      "priority": 96
+    },
+    {
+      "name": "vbskycn/iptv IPv4",
+      "url": "https://raw.githubusercontent.com/vbskycn/iptv/master/tv/iptv4.m3u",
+      "priority": 92
+    },
+    {
+      "name": "小旭/iptv 运营商 IPv6",
+      "url": "https://gitee.com/yuer0304/iptv/raw/master/IPv6.m3u",
+      "priority": 88
+    },
+    {
+      "name": "ssili126/tv 酒店组播转单播",
+      "url": "https://raw.githubusercontent.com/ssili126/tv/main/itvlist.txt",
+      "priority": 84
+    },
+    {
+      "name": "iptv-org 中国大陆",
+      "url": "https://iptv-org.github.io/iptv/countries/cn.m3u",
+      "priority": 72
+    },
+    {
+      "name": "iptv-org 中国香港",
+      "url": "https://iptv-org.github.io/iptv/countries/hk.m3u",
+      "priority": 72,
+      "region": "港澳台"
+    },
+    {
+      "name": "iptv-org 中国澳门",
+      "url": "https://iptv-org.github.io/iptv/countries/mo.m3u",
+      "priority": 72,
+      "region": "港澳台"
+    },
+    {
+      "name": "iptv-org 中国台湾",
+      "url": "https://iptv-org.github.io/iptv/countries/tw.m3u",
+      "priority": 72,
+      "region": "港澳台"
+    },
+    {
+      "name": "Guovin/iptv-api 测速结果",
+      "url": "https://guovin.github.io/iptv-api/result.m3u",
+      "priority": 78
+    }
+  ],
+  "extra_sources": [],
+  "epg": [
+    "https://epg.112114.xyz/pp.xml",
+    "http://epg.51zmt.top:8000/e.xml"
+  ],
+  "probe": {
+    "timeout": 4.0,
+    "max_workers": 40,
+    "max_urls": 1800,
+    "verify_segment": true,
+    "segment_bytes": 65536,
+    "stale_warn_hours": 6,
+    "stale_reject_hours": 48,
+    "trusted_hosts": [
+      "cctv.com",
+      "cntv.cn",
+      "cgtn.com",
+      "cztv.com",
+      "mgtv.com",
+      "bestv.cn",
+      "chinamobile.com",
+      "telecom.cn",
+      "unicom.cn",
+      "fanmingming.cn"
+    ]
+  },
+  "selection": {
+    "groups": ["中央", "地方", "港澳台", "轮播"],
+    "max_backups": 3,
+    "min_score": 40,
+    "max_startup_ms": 5000,
+    "max_latency_ms": 14000,
+    "distinct_hosts": true
+  }
+}
