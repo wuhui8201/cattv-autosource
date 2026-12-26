@@ -17,7 +17,7 @@ import time
 import urllib.parse
 import urllib.request
 
-SINGLE_LINK = ("https://gh-proxy.org/https://raw.githubusercontent.com/"
+SINGLE_LINK = ("https://gh-proxy.com/https://raw.githubusercontent.com/"
                "wuhui8201/cattv-autosource/main/CatTV.json")
 GROUPS = ["中央", "地方", "港澳台", "轮播"]
 UA = "Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 CatTV-AutoSource/1.0"

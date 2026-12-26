@@ -814,8 +814,8 @@ def main() -> int:
     # 2) CatTV.m3u —— 兼容 M3U 播放器；同名多行在 AVBox 中会自动合并为多条线路
     repo_raw = "https://raw.githubusercontent.com/%s/%s" % (
         cfg["repository"], cfg["branch"])
-    # jsDelivr 对 live.json/vod.json 缓存滞后明显（purge 后仍返回旧版），统一走 gh-proxy 实时读取
-    repo_cdn = "https://gh-proxy.org/" + repo_raw
+    # jsDelivr 与 gh-proxy.org 均有缓存滞后（purge/加参数仍返回旧版），统一走 gh-proxy.com 实时读取
+    repo_cdn = "https://gh-proxy.com/" + repo_raw
     lines = ['#EXTM3U x-tvg-url="%s"' % epg_url,
              "# Generated: %s | CatTV AutoSource" % ts]
     for g in GROUPS:
@@ -993,9 +993,9 @@ def write_html(path: str, status: dict, grouped: dict, cfg: dict) -> None:
   <div class="cards">__CARDS__</div>
   <div class="panel">
     <h2>导入地址（固定不变，每周自动刷新）</h2>
-    <p><b>唯一订阅链接（点播 + 直播已合并）</b>：配置管理 → <b>点播</b> → 添加订阅，名称任意，填入：<br><code>https://gh-proxy.org/https://raw.githubusercontent.com/__REPO__/main/CatTV.json</code><br>
+    <p><b>唯一订阅链接（点播 + 直播已合并）</b>：配置管理 → <b>点播</b> → 添加订阅，名称任意，填入：<br><code>https://gh-proxy.com/https://raw.githubusercontent.com/__REPO__/main/CatTV.json</code><br>
     <span class="meta">保持「跟随点播源」开启（默认开启）即可同时获得点播与「中央 / 地方 / 港澳台 / 轮播」四类直播，无需再单独添加直播源。若此前导入过旧版配置或单独设置过直播源，请先删除旧订阅 / 切回「跟随点播源」再重新添加，以刷新客户端缓存。</span></p>
-    <p class="meta">备用直链：<code>https://raw.githubusercontent.com/__REPO__/main/CatTV.json</code>；通用 M3U（仅直播）：<code>https://cdn.jsdelivr.net/gh/__REPO__@main/CatTV.m3u</code>。每个频道内置 1 条优选线路与多条备用线路，播放失败可在「线路」中切换。建议直播超时设为 10~15 秒。</p>
+    <p class="meta">备用直链：<code>https://github.com/__REPO__/raw/main/CatTV.json</code>；通用 M3U（仅直播）：<code>https://cdn.jsdelivr.net/gh/__REPO__@main/CatTV.m3u</code>。每个频道内置 1 条优选线路与多条备用线路，播放失败可在「线路」中切换。建议直播超时设为 10~15 秒。</p>
   </div>
   <div class="panel">
     <h2>优选规则</h2>
