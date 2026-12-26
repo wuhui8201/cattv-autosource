@@ -74,7 +74,7 @@
     "中央": 11,
     "地方": 171,
     "港澳台": 6,
-    "轮播": 6
+    "轮播": 2
   },
   "channels": [
     {
@@ -332,10 +332,9 @@
       "group": "地方",
       "score": 88.6,
       "latency_ms": 6168.2,
-      "lines": 2,
+      "lines": 1,
       "urls": [
-        "http://hlsal-ldvt.qing.mgtv.com/nn_live/nn_x64/dWlwPTEyNy4wLjAuMSZ1aWQ9cWluZy1jbXMmbm5fdGltZXpvbmU9OCZjZG5leF9pZD1hbF9obHNfbGR2dCZ1dWlkPTliODY4NmU5ZTM2YzYwMmMmZT02OTE0NjA0JnY9MSZpZD1ITldTWkdTVCZzPTcwN2RiYTc2YzJjNmJmMTQ4MmUyZGYzOWU2NWM3YWFi/HNWSZGST.m3u8$优选",
-        "https://txmov2.a.kwimgs.com/bs3/video-hls/5199687338554291078_hlsb.m3u8$备用1"
+        "http://hlsal-ldvt.qing.mgtv.com/nn_live/nn_x64/dWlwPTEyNy4wLjAuMSZ1aWQ9cWluZy1jbXMmbm5fdGltZXpvbmU9OCZjZG5leF9pZD1hbF9obHNfbGR2dCZ1dWlkPTliODY4NmU5ZTM2YzYwMmMmZT02OTE0NjA0JnY9MSZpZD1ITldTWkdTVCZzPTcwN2RiYTc2YzJjNmJmMTQ4MmUyZGYzOWU2NWM3YWFi/HNWSZGST.m3u8$优选"
       ]
     },
     {
@@ -1964,36 +1963,6 @@
       ]
     },
     {
-      "name": "1988年春晚",
-      "group": "轮播",
-      "score": 84.2,
-      "latency_ms": 7109.5,
-      "lines": 1,
-      "urls": [
-        "https://txmov2.a.kwimgs.com/bs3/video-hls/5216575810935394655_hlsb.m3u8$优选"
-      ]
-    },
-    {
-      "name": "1987年春晚",
-      "group": "轮播",
-      "score": 84.1,
-      "latency_ms": 7113.2,
-      "lines": 1,
-      "urls": [
-        "https://txmov2.a.kwimgs.com/bs3/video-hls/5195746663405928031_hlsb.m3u8$优选"
-      ]
-    },
-    {
-      "name": "1989年春晚",
-      "group": "轮播",
-      "score": 83.9,
-      "latency_ms": 7125.1,
-      "lines": 1,
-      "urls": [
-        "https://txmov2.a.kwimgs.com/bs3/video-hls/5194620763762726260_hlsb.m3u8$优选"
-      ]
-    },
-    {
       "name": "上虞文化影院",
       "group": "轮播",
       "score": 80.6,
@@ -2001,16 +1970,6 @@
       "lines": 1,
       "urls": [
         "http://l.cztvcloud.com/channels/lantian/SXshangyu2/720p.m3u8$优选"
-      ]
-    },
-    {
-      "name": "春晚2025",
-      "group": "轮播",
-      "score": 77.2,
-      "latency_ms": 12634.5,
-      "lines": 1,
-      "urls": [
-        "https://res.cctvnews.cctv.com/video/3005/record/cctv/merge1/133396667284143308839013005/8fbd6180bdef4da19f6155cf6b4652e1-4.m3u8$优选"
       ]
     },
     {

@@ -2,17 +2,17 @@
   "updated": "2026-12-26T14:15:25+08:00",
   "version": "2026.12.26.1415",
   "elapsed_sec": 175.5,
-  "total_channels": 194,
+  "total_channels": 190,
   "groups": {
     "中央": 11,
     "地方": 171,
     "港澳台": 6,
-    "轮播": 6
+    "轮播": 2
   },
   "candidates": 776,
   "probed_urls": 1340,
   "working_urls": 303,
-  "selected_urls": 200,
+  "selected_urls": 195,
   "avg_latency_ms": 6883.2,
   "median_latency_ms": 7239.6,
   "p90_latency_ms": 11106.5,

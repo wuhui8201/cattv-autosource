@@ -111,7 +111,8 @@ def load_config() -> dict:
 
 
 def http_get(url: str, timeout: float = 5.0, max_bytes: int | None = None,
-             range_bytes: int | None = None) -> tuple[dict, bytes]:
+             range_bytes: int | None = None,
+             tail_bytes: int | None = None) -> tuple[dict, bytes]:
     """返回 (元信息, 字节内容)，元信息含 status / ttfb_ms / total_ms / headers。"""
     req = urllib.request.Request(url, headers={
         "User-Agent": UA,
@@ -119,7 +120,9 @@ def http_get(url: str, timeout: float = 5.0, max_bytes: int | None = None,
         "Accept-Encoding": "gzip, deflate",
         "Connection": "close",
     })
-    if range_bytes:
+    if tail_bytes:
+        req.add_header("Range", "bytes=-%d" % tail_bytes)
+    elif range_bytes:
         req.add_header("Range", "bytes=0-%d" % (range_bytes - 1))
     started = time.monotonic()
     ttfb = 0.0
@@ -427,6 +430,16 @@ def probe_url(url: str, probe_cfg: dict) -> dict:
         if "#EXT-X-ENDLIST" in text:
             res["error"] = "vod_endlist"
             return res
+        # 长点播清单（如整场春晚 HLS）可能超过 32KB 截断上限，#EXT-X-ENDLIST 只在尾部；
+        # 补查尾部 Range，避免把静态点播文件误判为直播。
+        if len(body) >= 32768:
+            try:
+                tinfo, tail = http_get(url, timeout=timeout, max_bytes=32768, tail_bytes=32768)
+                if tinfo["status"] == 206 and b"#EXT-X-ENDLIST" in tail:
+                    res["error"] = "vod_endlist"
+                    return res
+            except Exception:
+                pass
         m = re.search(r"#EXT-X-TARGETDURATION:(\d+(?:\.\d+)?)", text)
         target = float(m.group(1)) if m else 0.0
         res["target_duration"] = target
@@ -980,11 +993,9 @@ def write_html(path: str, status: dict, grouped: dict, cfg: dict) -> None:
   <div class="cards">__CARDS__</div>
   <div class="panel">
     <h2>导入地址（固定不变，每周自动刷新）</h2>
-    <p><b>方式一 · 只看直播（推荐）</b>（配置管理 → 直播 → 添加直播源，名称任意）：<br><code>https://gh-proxy.org/https://raw.githubusercontent.com/__REPO__/main/live.json</code><br>
-    <span class="meta">M3U 备用：<code>https://cdn.jsdelivr.net/gh/__REPO__@main/CatTV.m3u</code>；此处不要填 CatTV.json，否则频道列表为空</span></p>
-    <p><b>方式二 · 点播+直播总配置（推荐完整体验）</b>（配置管理 → 点播 → 添加订阅，并开启「跟随点播源」）：<br><code>https://gh-proxy.org/https://raw.githubusercontent.com/__REPO__/main/CatTV.json</code><br>
-    <span class="meta">内含「CatTV 公开点播」站点（type=1 JSON 接口，仅索引央视网公开免费视频直链）：<code>https://gh-proxy.org/https://raw.githubusercontent.com/__REPO__/main/vod.json</code>；若此前导入过旧版配置，请先删除旧订阅再重新添加以刷新缓存。</span></p>
-    <p class="meta">直播分类顺序固定为：中央 / 地方 / 港澳台 / 轮播；每个频道内置 1 条优选线路与多条备用线路，播放失败可在「线路」中切换。建议直播超时设为 10~15 秒。</p>
+    <p><b>唯一订阅链接（点播 + 直播已合并）</b>：配置管理 → <b>点播</b> → 添加订阅，名称任意，填入：<br><code>https://gh-proxy.org/https://raw.githubusercontent.com/__REPO__/main/CatTV.json</code><br>
+    <span class="meta">保持「跟随点播源」开启（默认开启）即可同时获得点播与「中央 / 地方 / 港澳台 / 轮播」四类直播，无需再单独添加直播源。若此前导入过旧版配置或单独设置过直播源，请先删除旧订阅 / 切回「跟随点播源」再重新添加，以刷新客户端缓存。</span></p>
+    <p class="meta">备用直链：<code>https://raw.githubusercontent.com/__REPO__/main/CatTV.json</code>；通用 M3U（仅直播）：<code>https://cdn.jsdelivr.net/gh/__REPO__@main/CatTV.m3u</code>。每个频道内置 1 条优选线路与多条备用线路，播放失败可在「线路」中切换。建议直播超时设为 10~15 秒。</p>
   </div>
   <div class="panel">
     <h2>优选规则</h2>

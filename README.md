@@ -12,35 +12,33 @@
 - **授权与合规**：直播源的合法性、稳定性与授权情况由提供方及用户自行判断并承担；请遵守所在地区法律法规，支持正版及官方平台（央视影音/央视频、各卫视官方客户端等）。若某位作者不希望其地址被纳入检测清单，请提 Issue，会第一时间移除。
 - **不推广、不引流、不收费**：不面向他人组织分发，没有任何变现行为。
 
-## 快速使用（按 CatTV 实际入口填写）
+## 快速使用（直播 + 点播合并为单个订阅链接）
 
-CatTV → **配置管理** 有两个独立入口，**不要填反**（只需添加一次，固定地址内容由每周任务自动刷新）：
+只需导入 **一个地址**，无需在「直播」页再单独添加：
 
-### 方式一：只看直播（推荐，最快见效）
+```text
+https://gh-proxy.org/https://raw.githubusercontent.com/wuhui8201/cattv-autosource/main/CatTV.json
+```
 
-进入 **「直播」标签 → 添加直播源**，名称任意，地址填下列任一（支持 JSON / m3u / txt 直播源）：
+操作路径：CatTV → **配置管理 → 点播 → 添加订阅**，名称任意，粘贴上述链接并启用，保持 **「跟随点播源」开启**（默认即开启）。
 
-| 线路 | 地址 |
-|---|---|
-| gh-proxy 实时加速（推荐） | `https://gh-proxy.org/https://raw.githubusercontent.com/wuhui8201/cattv-autosource/main/live.json` |
-| GitHub 直链备用 | `https://raw.githubusercontent.com/wuhui8201/cattv-autosource/main/live.json` |
-| M3U 格式备用 | `https://cdn.jsdelivr.net/gh/wuhui8201/cattv-autosource@main/CatTV.m3u` |
+- `CatTV.json` 是点播与直播合并后的总配置：`sites[0]` 提供点播，`lives[0]` 提供直播加载地址。开启「跟随点播源」后，CatTV 在 `parseJson` 中同时应用 `sites` 与 `lives`，自动加载「中央 / 地方 / 港澳台 / 轮播」四类分组。
+- 点播站点 `sites[0].type = 1`（JSON 接口 `ac=detail`），指向 `vod.json`；MacCMS JSON 格式，含「推荐 / 新闻 / 综合 / 财经 / 文艺 / 体育 / 电影 / 纪录 / 科教 / 戏曲 / 社会与法」11 个分类、80 条央视网官网公开免费视频，直链均经实测。
+- 直播线路 `lives[0].url` 指向 `live.json`，附 EPG `https://epg.112114.xyz/pp.xml`，超时 10 秒，190 个频道 / 195 条线路。
+- **若此前导入过旧配置**：CatTV 会缓存订阅内容，请先删除「点播」里的旧订阅；若曾在「直播」页单独设置过源，也请删除或切回「跟随点播源」，再重新添加上面这一个链接并重启应用，以刷新缓存。
 
-保存并启用后即可看到「中央 / 地方 / 港澳台 / 轮播」四类分组。**此处不要填 `CatTV.json`**：它是点播+直播总配置，填进「直播」页会保存成功但频道列表为空。
-
-### 方式二：点播+直播总配置（推荐完整体验）
-
-进入 **「点播」标签 → 添加点播订阅**，地址填 `https://gh-proxy.org/https://raw.githubusercontent.com/wuhui8201/cattv-autosource/main/CatTV.json`（GitHub 直链备用：`https://raw.githubusercontent.com/wuhui8201/cattv-autosource/main/CatTV.json`），并打开 **「跟随点播源」**。
-
-- `sites[0]` 指向 `https://gh-proxy.org/https://raw.githubusercontent.com/wuhui8201/cattv-autosource/main/vod.json`，**`type: 1`**（CatTV/AVBox 中 `0` 为 XML 接口 `ac=videolist`，`1` 为 JSON 接口 `ac=detail`；填错会导致点播页空白）。MacCMS JSON 格式，含「推荐 / 新闻 / 综合 / 财经 / 文艺 / 体育 / 电影 / 纪录 / 科教 / 戏曲 / 社会与法」11 个分类，内容为央视网官网公开免费视频，直链均经实测，点播页可直接浏览播放。
-- `lives[0].url` 指向 CDN 上的 `live.json`，配合「跟随点播源」自动加载四类直播分组。
-- **此处必须填 `CatTV.json`（含 `sites` 的总配置）**：`vod.json` 只是站点接口，直接填进点播订阅会因缺少 `sites` 而加载失败。
-- **若此前已导入过旧版配置**：CatTV 会缓存订阅内容，请在「点播」里删除旧订阅后重新添加上述地址，再回到首页刷新，才能加载新的 `type: 1` 配置。
-
-> 其他地址：状态报告 `https://raw.githubusercontent.com/wuhui8201/cattv-autosource/main/status.html`；全量频道明细 `https://raw.githubusercontent.com/wuhui8201/cattv-autosource/main/sources.json`。
+> 备用单链接（GitHub 直链）：`https://raw.githubusercontent.com/wuhui8201/cattv-autosource/main/CatTV.json`
+> 通用 M3U（仅直播，供非 CatTV 播放器备用）：`https://cdn.jsdelivr.net/gh/wuhui8201/cattv-autosource@main/CatTV.m3u`
+> 状态报告 `https://raw.githubusercontent.com/wuhui8201/cattv-autosource/main/status.html`；全量频道明细 `https://raw.githubusercontent.com/wuhui8201/cattv-autosource/main/sources.json`。
 > 注：jsDelivr 对 `live.json` / `vod.json` 的缓存更新存在明显滞后，因此全链路统一采用 `gh-proxy.org` 实时直连 raw，保证每周更新后客户端能立即拿到新内容。
 
 > 说明：直播超时建议设为 **10~15 秒**。每个频道内置 1 条优选线路与至多 3 条备用线路，播放异常时可在播放器「线路」中手动切换。
+
+### 本地端到端自测
+
+```bash
+python test_single_link.py    # 仅从上述单个订阅链接出发，按 CatTV 源码解析链路实测点播+直播并抽查播放
+```
 
 ## 频道分类
 
@@ -113,6 +111,7 @@ python verify_bundle.py     # 校验直播 4 分组与点播、AVBox 配置结�
 | `keeper.py` | 每周自愈引擎：采集、归一分类、实测、评分与产物生成 |
 | `config.json` | 上游清单、EPG、探测并发/超时与优选阈值配置 |
 | `verify_bundle.py` | 产物与 AVBox 解析约定一致性校验 |
+| `test_single_link.py` | 单链接端到端冒烟测试（模拟 CatTV 解析链路 + HLS 实测） |
 | `.github/workflows/auto-update.yml` | 每周定时更新工作流 |
 
 ## 常见配置
