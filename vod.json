@@ -6,65 +6,65 @@
   "total": 80,
   "class": [
     {
-      "type_id": 1,
+      "type_id": "1",
       "type_name": "推荐",
       "type_flag": "cctv"
     },
     {
-      "type_id": 2,
+      "type_id": "2",
       "type_name": "新闻",
       "type_flag": "cctv"
     },
     {
-      "type_id": 3,
+      "type_id": "3",
       "type_name": "综合",
       "type_flag": "cctv"
     },
     {
-      "type_id": 4,
+      "type_id": "4",
       "type_name": "财经",
       "type_flag": "cctv"
     },
     {
-      "type_id": 5,
+      "type_id": "5",
       "type_name": "文艺",
       "type_flag": "cctv"
     },
     {
-      "type_id": 6,
+      "type_id": "6",
       "type_name": "体育",
       "type_flag": "cctv"
     },
     {
-      "type_id": 7,
+      "type_id": "7",
       "type_name": "电影",
       "type_flag": "cctv"
     },
     {
-      "type_id": 8,
+      "type_id": "8",
       "type_name": "纪录",
       "type_flag": "cctv"
     },
     {
-      "type_id": 9,
+      "type_id": "9",
       "type_name": "科教",
       "type_flag": "cctv"
     },
     {
-      "type_id": 10,
+      "type_id": "10",
       "type_name": "戏曲",
       "type_flag": "cctv"
     },
     {
-      "type_id": 11,
+      "type_id": "11",
       "type_name": "社会与法",
       "type_flag": "cctv"
     }
   ],
   "list": [
     {
-      "vod_id": 100001,
-      "type_id": 1,
+      "vod_id": "100001",
+      "type_id": "1",
       "type_name": "推荐",
       "vod_name": "《周末一起看电影》 20261225 跟着电影游成都",
       "vod_pic": "https://p5.img.cctvpic.com/fmspic/2026/12/26/612ca8ffb9bf4ccbaee7ea35b5534215-1.jpg",
@@ -75,8 +75,8 @@
       "vod_content": "来源：中央广播电视总台央视网公开免费视频（https://tv.cctv.com/2026/12/26/VIDEL1h9NdiJMt9C9PfTUBFH261226.shtml）"
     },
     {
-      "vod_id": 100002,
-      "type_id": 2,
+      "vod_id": "100002",
+      "type_id": "2",
       "type_name": "新闻",
       "vod_name": "[新闻直播间]神舟二十四号载人飞行任务满一个月 空间站多项科学实（试）验高效推进",
       "vod_pic": "https://p2.img.cctvpic.com/fmspic/2026/12/26/cdffbabcf85b427e85ba9bd6b0813471-1.jpg",
@@ -87,8 +87,8 @@
       "vod_content": "来源：中央广播电视总台央视网公开免费视频（https://tv.cctv.com/2026/12/26/VIDELgodC8YMNKftukJTjkai261226.shtml）"
     },
     {
-      "vod_id": 100003,
-      "type_id": 2,
+      "vod_id": "100003",
+      "type_id": "2",
       "type_name": "新闻",
       "vod_name": "[新闻直播间]我国开启中国大洋101航次科考",
       "vod_pic": "https://p2.img.cctvpic.com/fmspic/2026/12/26/8414e95bd36a4f11b2d61cb32b504a5e-1.jpg",
@@ -99,8 +99,8 @@
       "vod_content": "来源：中央广播电视总台央视网公开免费视频（https://tv.cctv.com/2026/12/26/VIDEkrsEjlZnVMzYfJUgTpLH261226.shtml）"
     },
     {
-      "vod_id": 100004,
-      "type_id": 2,
+      "vod_id": "100004",
+      "type_id": "2",
       "type_name": "新闻",
       "vod_name": "[新闻直播间]中国海军亚丁湾护航十八周年 十八载坚守 驰骋大洋卫和平",
       "vod_pic": "https://p2.img.cctvpic.com/fmspic/2026/12/26/c6bc00da9c6646b0a63a5bfc4307ca32-1.jpg",
@@ -111,8 +111,8 @@
       "vod_content": "来源：中央广播电视总台央视网公开免费视频（https://tv.cctv.com/2026/12/26/VIDEYgWp3YxaHVH8AoeGhfe5261226.shtml）"
     },
     {
-      "vod_id": 100005,
-      "type_id": 6,
+      "vod_id": "100005",
+      "type_id": "6",
       "type_name": "体育",
       "vod_name": "[乒乓球]上海中心俱乐部首次闯进女团决赛",
       "vod_pic": "https://p1.img.cctvpic.com/fmspic/2026/12/26/526a5d34c8bd45ceacfa3bceb6c61568-66446913-1.jpg",
@@ -123,8 +123,8 @@
       "vod_content": "来源：中央广播电视总台央视网公开免费视频（https://tv.cctv.com/2026/12/26/VIDE0HTY0O1HyN4OB83loIlD261226.shtml）"
     },
     {
-      "vod_id": 100006,
-      "type_id": 4,
+      "vod_id": "100006",
+      "type_id": "4",
       "type_name": "财经",
       "vod_name": "《经济半小时》 20261225 解码城市：AI产业的苏州密码",
       "vod_pic": "https://p5.img.cctvpic.com/fmspic/2026/12/25/046376d106a141bdae54a6c6f038e75b-1.jpg",
@@ -135,8 +135,8 @@
       "vod_content": "来源：中央广播电视总台央视网公开免费视频（https://tv.cctv.com/2026/12/25/VIDEfbukvBP69pcd1jDGNegN261225.shtml）"
     },
     {
-      "vod_id": 100007,
-      "type_id": 1,
+      "vod_id": "100007",
+      "type_id": "1",
       "type_name": "推荐",
       "vod_name": "《焦点访谈》 20261225 万里同归 国宝回家",
       "vod_pic": "https://p2.img.cctvpic.com/fmspic/2026/12/25/c28c565aa1034bba96110b1820147e2b-1.jpg",
@@ -147,8 +147,8 @@
       "vod_content": "来源：中央广播电视总台央视网公开免费视频（https://tv.cctv.com/2026/12/25/VIDEnYBUVLlEFQX3bh010JU1261225.shtml）"
     },
     {
-      "vod_id": 100008,
-      "type_id": 11,
+      "vod_id": "100008",
+      "type_id": "11",
       "type_name": "社会与法",
       "vod_name": "《法律讲堂(生活版)》 20261225 劝饮害两命",
       "vod_pic": "https://p2.img.cctvpic.com/fmspic/2026/12/25/ded8468ec09449eca93615e9b7d15e71-1.jpg",
@@ -159,8 +159,8 @@
       "vod_content": "来源：中央广播电视总台央视网公开免费视频（https://tv.cctv.com/2026/12/25/VIDECpwvtde6Uz0T0BFMz97X261225.shtml）"
     },
     {
-      "vod_id": 100009,
-      "type_id": 1,
+      "vod_id": "100009",
+      "type_id": "1",
       "type_name": "推荐",
       "vod_name": "《新闻1+1》 20261225 “学位+专项”，急需人才咋培养？",
       "vod_pic": "https://p1.img.cctvpic.com/fmspic/2026/12/25/556338a273934605bd82f064072c73eb-1.jpg",
@@ -171,8 +171,8 @@
       "vod_content": "来源：中央广播电视总台央视网公开免费视频（https://tv.cctv.com/2026/12/25/VIDEpCGdTn79IOKDvgjXELhY261225.shtml）"
     },
     {
-      "vod_id": 100010,
-      "type_id": 1,
+      "vod_id": "100010",
+      "type_id": "1",
       "type_name": "推荐",
       "vod_name": "《央视财经评论》 20261224 全球粮价震荡 中国何以从容",
       "vod_pic": "https://p1.img.cctvpic.com/fmspic/2026/12/24/cfb8164685b6479091180c755f9c278d-1.jpg",
@@ -183,8 +183,8 @@
       "vod_content": "来源：中央广播电视总台央视网公开免费视频（https://tv.cctv.com/2026/12/25/VIDE91gyyy6njt7u5J6QWo5W261225.shtml）"
     },
     {
-      "vod_id": 100011,
-      "type_id": 1,
+      "vod_id": "100011",
+      "type_id": "1",
       "type_name": "推荐",
       "vod_name": "《共富经》 20261224 慢长的黑猪卖得俏",
       "vod_pic": "https://p3.img.cctvpic.com/fmspic/2026/12/24/a5887da4bfcb4719b5cc6a2a1bbd5d9f-1.jpg",
@@ -195,8 +195,8 @@
       "vod_content": "来源：中央广播电视总台央视网公开免费视频（https://tv.cctv.com/2026/12/25/VIDEtsq4BCNJbRHKMFeuuLua261225.shtml）"
     },
     {
-      "vod_id": 100012,
-      "type_id": 1,
+      "vod_id": "100012",
+      "type_id": "1",
       "type_name": "推荐",
       "vod_name": "《5亿年 岩石里的生命奇迹 第二季》 第12集 布氏豹",
       "vod_pic": "https://p1.img.cctvpic.com/fmspic/2026/12/25/179a0033c9d64ea0960b92e5014b5dd2-1.jpg",
@@ -207,8 +207,8 @@
       "vod_content": "来源：中央广播电视总台央视网公开免费视频（https://tv.cctv.com/2026/12/25/VIDE5Z2F8su2KoWAOwgVebEk261225.shtml）"
     },
     {
-      "vod_id": 100013,
-      "type_id": 1,
+      "vod_id": "100013",
+      "type_id": "1",
       "type_name": "推荐",
       "vod_name": "[篮球公园]20261225 篮谈2026：中国男篮",
       "vod_pic": "https://p1.img.cctvpic.com/fmspic/2026/12/25/74d1d31958174e21b6be20d61cc99518-66436477-1.jpg",
@@ -219,8 +219,8 @@
       "vod_content": "来源：中央广播电视总台央视网公开免费视频（https://tv.cctv.com/2026/12/25/VIDENUETTH2SQDc5jhTqNudP261225.shtml）"
     },
     {
-      "vod_id": 100014,
-      "type_id": 1,
+      "vod_id": "100014",
+      "type_id": "1",
       "type_name": "推荐",
       "vod_name": "[第一时间]金融防骗进行时 “高仿保险”低价设套 三万余名车主被骗 涉案金额超一亿元",
       "vod_pic": "https://p5.img.cctvpic.com/fmspic/2026/12/25/f7859c93bc3a44ee8d32f872502fb6d4-1.jpg",
@@ -231,8 +231,8 @@
       "vod_content": "来源：中央广播电视总台央视网公开免费视频（https://tv.cctv.com/2026/12/25/VIDEpNnzZurNdpnFezZuct9m261225.shtml）"
     },
     {
-      "vod_id": 100015,
-      "type_id": 1,
+      "vod_id": "100015",
+      "type_id": "1",
       "type_name": "推荐",
       "vod_name": "[第一时间]年度最大满月现身天宇 全球多地共赏“超级月亮”",
       "vod_pic": "https://p4.img.cctvpic.com/fmspic/2026/12/25/e327c2b487d9419e85ed1709aded688b-1.jpg",
@@ -243,8 +243,8 @@
       "vod_content": "来源：中央广播电视总台央视网公开免费视频（https://tv.cctv.com/2026/12/25/VIDErmB24lCxErxM5m0CSai3261225.shtml）"
     },
     {
-      "vod_id": 100016,
-      "type_id": 1,
+      "vod_id": "100016",
+      "type_id": "1",
       "type_name": "推荐",
       "vod_name": "[正点财经]百万“抗癌针”自付费用有望降至10万元以内",
       "vod_pic": "https://p4.img.cctvpic.com/fmspic/2026/12/25/bb0eec261b824f22b69aabb6affc0f73-1.jpg",
@@ -255,8 +255,8 @@
       "vod_content": "来源：中央广播电视总台央视网公开免费视频（https://tv.cctv.com/2026/12/25/VIDEoXA34TEeb2aJG8hLZCtk261225.shtml）"
     },
     {
-      "vod_id": 100017,
-      "type_id": 1,
+      "vod_id": "100017",
+      "type_id": "1",
       "type_name": "推荐",
       "vod_name": "[正点财经]海外迷上“中国妆” 美妆产业出海提速",
       "vod_pic": "https://p5.img.cctvpic.com/fmspic/2026/12/25/c90ad7c789ac421d8f5d337d28c9cbe5-1.jpg",
@@ -267,8 +267,8 @@
       "vod_content": "来源：中央广播电视总台央视网公开免费视频（https://tv.cctv.com/2026/12/25/VIDEl6OkKeOXhy74bdQS0bQj261225.shtml）"
     },
     {
-      "vod_id": 100018,
-      "type_id": 1,
+      "vod_id": "100018",
+      "type_id": "1",
       "type_name": "推荐",
       "vod_name": "[正点财经]元旦假期临近 追雪避寒航线预订火爆",
       "vod_pic": "https://p1.img.cctvpic.com/fmspic/2026/12/25/c2516c1aa49c4151a2d0fbe6d5208fe4-1.jpg",
@@ -279,8 +279,8 @@
       "vod_content": "来源：中央广播电视总台央视网公开免费视频（https://tv.cctv.com/2026/12/25/VIDEOJwdzIPqwJqSy66i8CfX261225.shtml）"
     },
     {
-      "vod_id": 100019,
-      "type_id": 1,
+      "vod_id": "100019",
+      "type_id": "1",
       "type_name": "推荐",
       "vod_name": "[朝闻天下]内蒙古根河 不冻河薄雾缭绕“冰莲花”盛开",
       "vod_pic": "https://p5.img.cctvpic.com/fmspic/2026/12/25/7568b4de8d5c493090c9e94cdce85663-1.jpg",
@@ -291,8 +291,8 @@
       "vod_content": "来源：中央广播电视总台央视网公开免费视频（https://tv.cctv.com/2026/12/25/VIDEzhvZVeFETeRhNknGsurH261225.shtml）"
     },
     {
-      "vod_id": 100020,
-      "type_id": 1,
+      "vod_id": "100020",
+      "type_id": "1",
       "type_name": "推荐",
       "vod_name": "[新闻直播间]北京地铁22号线明天开通试运营 联通京冀",
       "vod_pic": "https://p5.img.cctvpic.com/fmspic/2026/12/25/d0e08aec025b492aae98feb492312d4a-1.jpg",
@@ -303,8 +303,8 @@
       "vod_content": "来源：中央广播电视总台央视网公开免费视频（https://tv.cctv.com/2026/12/25/VIDEDDZFRdgdwZpvU2YLZxwx261225.shtml）"
     },
     {
-      "vod_id": 100021,
-      "type_id": 1,
+      "vod_id": "100021",
+      "type_id": "1",
       "type_name": "推荐",
       "vod_name": "[新闻直播间]《“学位+急需高层次人才培养专项”管理办法（试行）》印发 精准快速响应国家需求 以项目制培养人才",
       "vod_pic": "https://p1.img.cctvpic.com/fmspic/2026/12/25/046ec84beeb04c44b17e3f71e127fedb-1.jpg",
@@ -315,8 +315,8 @@
       "vod_content": "来源：中央广播电视总台央视网公开免费视频（https://tv.cctv.com/2026/12/25/VIDEUoK6mwifltIcIXf8luP8261225.shtml）"
     },
     {
-      "vod_id": 100022,
-      "type_id": 1,
+      "vod_id": "100022",
+      "type_id": "1",
       "type_name": "推荐",
       "vod_name": "[今日环球]新版国家基本医保药品目录明年1月1日将实施",
       "vod_pic": "https://p2.img.cctvpic.com/fmspic/2026/12/25/30686e66fcf94ce3af6253549bba04cf-1.jpg",
@@ -327,8 +327,8 @@
       "vod_content": "来源：中央广播电视总台央视网公开免费视频（https://tv.cctv.com/2026/12/25/VIDEboT1DFUTxHuZ13k5YcDM261225.shtml）"
     },
     {
-      "vod_id": 100023,
-      "type_id": 1,
+      "vod_id": "100023",
+      "type_id": "1",
       "type_name": "推荐",
       "vod_name": "[今日环球]俄乌从停火到长期和平还有多远？",
       "vod_pic": "https://p2.img.cctvpic.com/fmspic/2026/12/25/17ba64c6c2094958861107c4945a126a-1.jpg",
@@ -339,8 +339,8 @@
       "vod_content": "来源：中央广播电视总台央视网公开免费视频（https://tv.cctv.com/2026/12/25/VIDEpWsaCC9qUNpbWtEWVEUc261225.shtml）"
     },
     {
-      "vod_id": 100024,
-      "type_id": 1,
+      "vod_id": "100024",
+      "type_id": "1",
       "type_name": "推荐",
       "vod_name": "[今日环球]2027年度载人航天飞行任务公布",
       "vod_pic": "https://p4.img.cctvpic.com/fmspic/2026/12/25/1114cc222aee4314a532b835af05382e-1.jpg",
@@ -351,8 +351,8 @@
       "vod_content": "来源：中央广播电视总台央视网公开免费视频（https://tv.cctv.com/2026/12/25/VIDEzz9ErxUwfZ3zfCYExWhs261225.shtml）"
     },
     {
-      "vod_id": 100025,
-      "type_id": 1,
+      "vod_id": "100025",
+      "type_id": "1",
       "type_name": "推荐",
       "vod_name": "[中国电影报道]把故事唱给你听！聆听2026年银幕好声音",
       "vod_pic": "https://p1.img.cctvpic.com/fmspic/2026/12/25/9ea67e0546794070a833841b4f1a993d-1.jpg",
@@ -363,8 +363,8 @@
       "vod_content": "来源：中央广播电视总台央视网公开免费视频（https://tv.cctv.com/2026/12/25/VIDEVcdb7XXUltLEQiEx1fBh261225.shtml）"
     },
     {
-      "vod_id": 100026,
-      "type_id": 1,
+      "vod_id": "100026",
+      "type_id": "1",
       "type_name": "推荐",
       "vod_name": "《道德观察(日播版)》 20261224 技能之巅的玫瑰",
       "vod_pic": "https://p4.img.cctvpic.com/fmspic/2026/12/24/49ec837d6bd74542b3d2ac91051cc078-1.jpg",
@@ -375,8 +375,8 @@
       "vod_content": "来源：中央广播电视总台央视网公开免费视频（https://tv.cctv.com/2026/12/24/VIDECc3zpCag3QMZFPOM1z1P261224.shtml）"
     },
     {
-      "vod_id": 100027,
-      "type_id": 1,
+      "vod_id": "100027",
+      "type_id": "1",
       "type_name": "推荐",
       "vod_name": "《解码财经》 20261224 商超崛起的河南密码",
       "vod_pic": "https://p3.img.cctvpic.com/fmspic/2026/12/24/df69d8081b914e6695846a1d231c6c0a-1.jpg",
@@ -387,8 +387,8 @@
       "vod_content": "来源：中央广播电视总台央视网公开免费视频（https://tv.cctv.com/2026/12/24/VIDEoxDpZGSHxmAQ0ySI9vnO261224.shtml）"
     },
     {
-      "vod_id": 100028,
-      "type_id": 1,
+      "vod_id": "100028",
+      "type_id": "1",
       "type_name": "推荐",
       "vod_name": "《解码科技史》 20261224 揭秘古代水利工程",
       "vod_pic": "https://p1.img.cctvpic.com/fmspic/2026/12/24/2f99ce33298441d381219652ce932523-1.jpg",
@@ -399,8 +399,8 @@
       "vod_content": "来源：中央广播电视总台央视网公开免费视频（https://tv.cctv.com/2026/12/24/VIDE76THCZQN3l9x1zxY61fu261224.shtml）"
     },
     {
-      "vod_id": 100029,
-      "type_id": 1,
+      "vod_id": "100029",
+      "type_id": "1",
       "type_name": "推荐",
       "vod_name": "《经济半小时》 20261224 当电力装备遇上算力浪潮",
       "vod_pic": "https://p5.img.cctvpic.com/fmspic/2026/12/24/881652f350274e889d72868d90e81a00-1.jpg",
@@ -411,8 +411,8 @@
       "vod_content": "来源：中央广播电视总台央视网公开免费视频（https://tv.cctv.com/2026/12/24/VIDE5zKO1nu3Q1sOjCyfcJJV261224.shtml）"
     },
     {
-      "vod_id": 100030,
-      "type_id": 1,
+      "vod_id": "100030",
+      "type_id": "1",
       "type_name": "推荐",
       "vod_name": "《焦点访谈》 20261224 海生万象 影领未来",
       "vod_pic": "https://p1.img.cctvpic.com/photoAlbum/vms/standard/img/2026/12/24/VIDEq5IpQQE9whLhPm6ISSfJ261224.jpg",
@@ -423,8 +423,8 @@
       "vod_content": "来源：中央广播电视总台央视网公开免费视频（https://tv.cctv.com/2026/12/24/VIDETEbrejKQCyV0TKBRQrNI261224.shtml）"
     },
     {
-      "vod_id": 100031,
-      "type_id": 1,
+      "vod_id": "100031",
+      "type_id": "1",
       "type_name": "推荐",
       "vod_name": "《法律讲堂(生活版)》 20261224 检察官说案·“少年男友”的真面目",
       "vod_pic": "https://p2.img.cctvpic.com/fmspic/2026/12/24/c1d37351cd2d436ba4dfcc0f7cb54e4e-1.jpg",
@@ -435,8 +435,8 @@
       "vod_content": "来源：中央广播电视总台央视网公开免费视频（https://tv.cctv.com/2026/12/24/VIDEBpItKhS9mKxcapZ7OWuI261224.shtml）"
     },
     {
-      "vod_id": 100032,
-      "type_id": 1,
+      "vod_id": "100032",
+      "type_id": "1",
       "type_name": "推荐",
       "vod_name": "《兵器面面观》 20261224 “海上刺客”无人艇为何难防",
       "vod_pic": "https://p3.img.cctvpic.com/fmspic/2026/12/24/9ae61986006840d2b252787c3494a776-1.jpg",
@@ -447,8 +447,8 @@
       "vod_content": "来源：中央广播电视总台央视网公开免费视频（https://tv.cctv.com/2026/12/24/VIDEJztwnSTUsmJd5XuJWhH8261224.shtml）"
     },
     {
-      "vod_id": 100033,
-      "type_id": 1,
+      "vod_id": "100033",
+      "type_id": "1",
       "type_name": "推荐",
       "vod_name": "《三农群英汇》 20261224 菠萝品种换新记",
       "vod_pic": "https://p2.img.cctvpic.com/fmspic/2026/12/24/f687abe7d4204030842555dda20ec331-1.jpg",
@@ -459,8 +459,8 @@
       "vod_content": "来源：中央广播电视总台央视网公开免费视频（https://tv.cctv.com/2026/12/24/VIDEsBzGjCbIwJz89Eh8wJix261224.shtml）"
     },
     {
-      "vod_id": 100034,
-      "type_id": 1,
+      "vod_id": "100034",
+      "type_id": "1",
       "type_name": "推荐",
       "vod_name": "《“味”你而来——拾鲜记》 20261224",
       "vod_pic": "https://p1.img.cctvpic.com/fmspic/2026/12/24/64c7f7a218564802b8641c3f179f2f72-1.jpg",
@@ -471,8 +471,8 @@
       "vod_content": "来源：中央广播电视总台央视网公开免费视频（https://tv.cctv.com/2026/12/24/VIDEL7jpf6RxsOZi3X5dw1UU261224.shtml）"
     },
     {
-      "vod_id": 100035,
-      "type_id": 1,
+      "vod_id": "100035",
+      "type_id": "1",
       "type_name": "推荐",
       "vod_name": "[足球之夜]20261224 吴曦：37岁的这一年",
       "vod_pic": "https://p5.img.cctvpic.com/fmspic/2026/12/24/45244829e8564923bbcc1482631d86a0-66403871-1.jpg",
@@ -483,8 +483,8 @@
       "vod_content": "来源：中央广播电视总台央视网公开免费视频（https://tv.cctv.com/2026/12/24/VIDE8LLTN1j0nqRZwmL2tmmM261224.shtml）"
     },
     {
-      "vod_id": 100036,
-      "type_id": 4,
+      "vod_id": "100036",
+      "type_id": "4",
       "type_name": "财经",
       "vod_name": "[第一时间]人工智能带动数字文娱消费发展",
       "vod_pic": "https://p1.img.cctvpic.com/fmspic/2026/12/24/f9c9107c931449fea742c041d3d4cf50-1.jpg",
@@ -495,8 +495,8 @@
       "vod_content": "来源：中央广播电视总台央视网公开免费视频（https://tv.cctv.com/2026/12/24/VIDEbUGJokADPVxrbPgoWccV261224.shtml）"
     },
     {
-      "vod_id": 100037,
-      "type_id": 1,
+      "vod_id": "100037",
+      "type_id": "1",
       "type_name": "推荐",
       "vod_name": "[环球视线]俄乌开启阶段性停火 冲突能否迎来降级？",
       "vod_pic": "https://p2.img.cctvpic.com/fmspic/2026/12/24/7df11c58b59941f5896e3aaf41badd28-1.jpg",
@@ -507,8 +507,8 @@
       "vod_content": "来源：中央广播电视总台央视网公开免费视频（https://tv.cctv.com/2026/12/24/VIDEuvCW2XPC44X2kMymo577261224.shtml）"
     },
     {
-      "vod_id": 100038,
-      "type_id": 9,
+      "vod_id": "100038",
+      "type_id": "9",
       "type_name": "科教",
       "vod_name": "[味道]四季风味（106） 打平伙是东乡一种古老的食俗",
       "vod_pic": "https://p3.img.cctvpic.com/fmspic/2026/12/24/b03bdfe71a3045749671293b3d52a99b-1.jpg",
@@ -519,8 +519,8 @@
       "vod_content": "来源：中央广播电视总台央视网公开免费视频（https://tv.cctv.com/2026/12/24/VIDEdIKOl1DDFgHAbNl9ZENr261224.shtml）"
     },
     {
-      "vod_id": 100039,
-      "type_id": 1,
+      "vod_id": "100039",
+      "type_id": "1",
       "type_name": "推荐",
       "vod_name": "[共同关注]日方对日本自卫队官员持刀侵闯中国使馆案作出判决 中国外交部：强烈不满 向日方提出严正交涉",
       "vod_pic": "https://p4.img.cctvpic.com/fmspic/2026/12/24/5c6947b84d0444438aa9350b8338ecf0-1.jpg",
@@ -531,8 +531,8 @@
       "vod_content": "来源：中央广播电视总台央视网公开免费视频（https://tv.cctv.com/2026/12/24/VIDEYRen3E6eudXgzyO7FkAz261224.shtml）"
     },
     {
-      "vod_id": 100040,
-      "type_id": 1,
+      "vod_id": "100040",
+      "type_id": "1",
       "type_name": "推荐",
       "vod_name": "[今日亚洲]首批中国品牌电动车登陆加拿大 美网友“酸了”",
       "vod_pic": "https://p3.img.cctvpic.com/fmspic/2026/12/24/682c336b72914341841a2e6e919dc4da-1.jpg",
@@ -543,8 +543,8 @@
       "vod_content": "来源：中央广播电视总台央视网公开免费视频（https://tv.cctv.com/2026/12/24/VIDEOi4C1z6G3tbMs4fQ9UDS261224.shtml）"
     },
     {
-      "vod_id": 100041,
-      "type_id": 6,
+      "vod_id": "100041",
+      "type_id": "6",
       "type_name": "体育",
       "vod_name": "[NBA]6人得分上双 奇才击败猛龙",
       "vod_pic": "https://p4.img.cctvpic.com/fmspic/2026/12/24/9e4e5ccc56d4467f80b267eb15c3c8cd-66389255-1.jpg",
@@ -555,8 +555,8 @@
       "vod_content": "来源：中央广播电视总台央视网公开免费视频（https://tv.cctv.com/2026/12/24/VIDESuF2Tkeo8DdW4qWtWsfH261224.shtml）"
     },
     {
-      "vod_id": 100042,
-      "type_id": 1,
+      "vod_id": "100042",
+      "type_id": "1",
       "type_name": "推荐",
       "vod_name": "《远方的家》 20261223 山河锦绣看中国 世遗泉州 海韵绵长",
       "vod_pic": "https://p5.img.cctvpic.com/fmspic/2026/12/23/9a0697c68734465b88916561d1f0490d-1.jpg",
@@ -567,8 +567,8 @@
       "vod_content": "来源：中央广播电视总台央视网公开免费视频（https://tv.cctv.com/2026/12/23/VIDEq8fDQakjwV5y4pNu5CTA261223.shtml）"
     },
     {
-      "vod_id": 100043,
-      "type_id": 1,
+      "vod_id": "100043",
+      "type_id": "1",
       "type_name": "推荐",
       "vod_name": "《解码财经》 20261223 小镇重塑全球提琴产业格局",
       "vod_pic": "https://p3.img.cctvpic.com/fmspic/2026/12/23/90d2e43bdb514f77b9ef18ada525b4b8-1.jpg",
@@ -579,8 +579,8 @@
       "vod_content": "来源：中央广播电视总台央视网公开免费视频（https://tv.cctv.com/2026/12/23/VIDEKMbV9cGR5d8pOW9UuFhQ261223.shtml）"
     },
     {
-      "vod_id": 100044,
-      "type_id": 1,
+      "vod_id": "100044",
+      "type_id": "1",
       "type_name": "推荐",
       "vod_name": "《经济半小时》 20261223 当AI遇上传统酿造",
       "vod_pic": "https://p2.img.cctvpic.com/fmspic/2026/12/23/78e7b1b3cafa4884ba59d0d421047f01-1.jpg",
@@ -591,8 +591,8 @@
       "vod_content": "来源：中央广播电视总台央视网公开免费视频（https://tv.cctv.com/2026/12/23/VIDEqAteoYLU4eGtJ5eeUt2U261223.shtml）"
     },
     {
-      "vod_id": 100045,
-      "type_id": 1,
+      "vod_id": "100045",
+      "type_id": "1",
       "type_name": "推荐",
       "vod_name": "《田园帮帮团》 20261223 农场新鲜事·黄鱼满舱",
       "vod_pic": "https://p3.img.cctvpic.com/fmspic/2026/12/23/e2fef46b18be4e9db6e16e40d61b16c8-1.jpg",
@@ -603,8 +603,8 @@
       "vod_content": "来源：中央广播电视总台央视网公开免费视频（https://tv.cctv.com/2026/12/23/VIDEy9blsyKILk5RTyyy2wY9261223.shtml）"
     },
     {
-      "vod_id": 100046,
-      "type_id": 1,
+      "vod_id": "100046",
+      "type_id": "1",
       "type_name": "推荐",
       "vod_name": "《田园帮帮团》 20261222 农场新鲜事·住楼房的猪",
       "vod_pic": "https://p5.img.cctvpic.com/fmspic/2026/12/22/1b7e0c3e136442f581491442142f2091-1.jpg",
@@ -615,8 +615,8 @@
       "vod_content": "来源：中央广播电视总台央视网公开免费视频（https://tv.cctv.com/2026/12/23/VIDEH8e7UvxZpRVfra86YEvn261223.shtml）"
     },
     {
-      "vod_id": 100047,
-      "type_id": 1,
+      "vod_id": "100047",
+      "type_id": "1",
       "type_name": "推荐",
       "vod_name": "《熊猫守护故事》 第1集 功夫寻猫",
       "vod_pic": "https://p4.img.cctvpic.com/fmspic/2026/12/23/d995f12fbafa45049dada001e671f0b9-1.jpg",
@@ -627,8 +627,8 @@
       "vod_content": "来源：中央广播电视总台央视网公开免费视频（https://tv.cctv.com/2026/12/23/VIDEw2ebRXhur93fPtoVpzVW261223.shtml）"
     },
     {
-      "vod_id": 100048,
-      "type_id": 1,
+      "vod_id": "100048",
+      "type_id": "1",
       "type_name": "推荐",
       "vod_name": "《焦点访谈》 20261223 千里押解救少年",
       "vod_pic": "https://p3.img.cctvpic.com/fmspic/2026/12/23/ee95bd0db1b74ae69069141a2778852b-1.jpg",
@@ -639,8 +639,8 @@
       "vod_content": "来源：中央广播电视总台央视网公开免费视频（https://tv.cctv.com/2026/12/23/VIDENAQ3B3KZCtBijhYuyZMm261223.shtml）"
     },
     {
-      "vod_id": 100049,
-      "type_id": 1,
+      "vod_id": "100049",
+      "type_id": "1",
       "type_name": "推荐",
       "vod_name": "《时光军史馆》 20261223 档案见证·长征 第4集 破晓新天",
       "vod_pic": "https://p3.img.cctvpic.com/fmspic/2026/12/23/61f43615136e4826b185c549486ee63b-1.jpg",
@@ -651,8 +651,8 @@
       "vod_content": "来源：中央广播电视总台央视网公开免费视频（https://tv.cctv.com/2026/12/23/VIDEAdqMP0WRis9owppwFBr0261223.shtml）"
     },
     {
-      "vod_id": 100050,
-      "type_id": 11,
+      "vod_id": "100050",
+      "type_id": "11",
       "type_name": "社会与法",
       "vod_name": "《天网》 20261223 遗落的背包",
       "vod_pic": "https://p1.img.cctvpic.com/fmspic/2026/12/23/93bb91c078174e54a90045667d3efc4e-1.jpg",
@@ -663,8 +663,8 @@
       "vod_content": "来源：中央广播电视总台央视网公开免费视频（https://tv.cctv.com/2026/12/23/VIDEttxwTFQRSJAHaINQxni9261223.shtml）"
     },
     {
-      "vod_id": 100051,
-      "type_id": 9,
+      "vod_id": "100051",
+      "type_id": "9",
       "type_name": "科教",
       "vod_name": "[味道]四季风味（105） 将整根韭菜套进海肠中是李大姐烧烤店的创新",
       "vod_pic": "https://p3.img.cctvpic.com/fmspic/2026/12/23/acaaafbf374a4297add0c0a94f1b56ac-1.jpg",
@@ -675,8 +675,8 @@
       "vod_content": "来源：中央广播电视总台央视网公开免费视频（https://tv.cctv.com/2026/12/23/VIDE9BmtSGrJqOILGVHV0s3X261223.shtml）"
     },
     {
-      "vod_id": 100052,
-      "type_id": 10,
+      "vod_id": "100052",
+      "type_id": "10",
       "type_name": "戏曲",
       "vod_name": "《戏曲影视剧场》 20261222 评剧电影《海棠红》",
       "vod_pic": "https://p3.img.cctvpic.com/fmspic/2026/12/22/6771b3105bba4b8a95b1dabd3220c9c4-1.jpg",
@@ -687,8 +687,8 @@
       "vod_content": "来源：中央广播电视总台央视网公开免费视频（https://tv.cctv.com/2026/12/22/VIDEqvgJSW9hP74vK4Rbr7X5261222.shtml）"
     },
     {
-      "vod_id": 100053,
-      "type_id": 9,
+      "vod_id": "100053",
+      "type_id": "9",
       "type_name": "科教",
       "vod_name": "[健康之路]与节气同行·冬至 冬至养生抓重点 固护阳气身体健",
       "vod_pic": "https://p4.img.cctvpic.com/fmspic/2026/12/22/f4f5e880263345c6a45c30c36a3fbf0d-1.jpg",
@@ -699,8 +699,8 @@
       "vod_content": "来源：中央广播电视总台央视网公开免费视频（https://tv.cctv.com/2026/12/22/VIDEdMMjApQ4w0bDj0iELhdL261222.shtml）"
     },
     {
-      "vod_id": 100054,
-      "type_id": 10,
+      "vod_id": "100054",
+      "type_id": "10",
       "type_name": "戏曲",
       "vod_name": "《青春戏苑》 20261221 秦腔《白蛇传》",
       "vod_pic": "https://p3.img.cctvpic.com/fmspic/2026/12/21/6f48241f79004047a192e71b7cf8593d-1.jpg",
@@ -711,8 +711,8 @@
       "vod_content": "来源：中央广播电视总台央视网公开免费视频（https://tv.cctv.com/2026/12/21/VIDEWhnFa5yw5q4sONP7Fgq9261221.shtml）"
     },
     {
-      "vod_id": 100055,
-      "type_id": 7,
+      "vod_id": "100055",
+      "type_id": "7",
       "type_name": "电影",
       "vod_name": "[中国电影报道]探班话剧《青蛇》 辛柏青赞青年演员有无所畏惧的劲",
       "vod_pic": "https://p2.img.cctvpic.com/fmspic/2026/12/21/7cf09000bfc6457b98f391960aa659b9-1.jpg",
@@ -723,8 +723,8 @@
       "vod_content": "来源：中央广播电视总台央视网公开免费视频（https://tv.cctv.com/2026/12/21/VIDEIyx51aVmWQ4xt6SWDLvC261221.shtml）"
     },
     {
-      "vod_id": 100056,
-      "type_id": 5,
+      "vod_id": "100056",
+      "type_id": "5",
       "type_name": "文艺",
       "vod_name": "《此生要去的100个地方》第二季 20261220 第8集 香青",
       "vod_pic": "https://p5.img.cctvpic.com/fmspic/2026/12/20/c6590992e82a46869309514f45e71c20-1.jpg",
@@ -735,8 +735,8 @@
       "vod_content": "来源：中央广播电视总台央视网公开免费视频（https://tv.cctv.com/2026/12/20/VIDEdRZB1K47s5dasy2iqB2J261220.shtml）"
     },
     {
-      "vod_id": 100057,
-      "type_id": 5,
+      "vod_id": "100057",
+      "type_id": "5",
       "type_name": "文艺",
       "vod_name": "《星光歌会》 20261220 榆林",
       "vod_pic": "https://p1.img.cctvpic.com/fmspic/2026/12/20/4b0b9f64ff7d4ed192b9f1107047fe02-1.jpg",
@@ -747,8 +747,8 @@
       "vod_content": "来源：中央广播电视总台央视网公开免费视频（https://tv.cctv.com/2026/12/20/VIDEz1uscCOVdMRBj5pqbm8t261220.shtml）"
     },
     {
-      "vod_id": 100058,
-      "type_id": 3,
+      "vod_id": "100058",
+      "type_id": "3",
       "type_name": "综合",
       "vod_name": "《开讲啦》 20261220 本期分享者：巫新华",
       "vod_pic": "https://p5.img.cctvpic.com/fmspic/2026/12/20/0937188b2f3342db8542a1af2d1f0f2a-1.jpg",
@@ -759,8 +759,8 @@
       "vod_content": "来源：中央广播电视总台央视网公开免费视频（https://tv.cctv.com/2026/12/20/VIDEesjNkMyCG8BySfGLAHfd261220.shtml）"
     },
     {
-      "vod_id": 100059,
-      "type_id": 3,
+      "vod_id": "100059",
+      "type_id": "3",
       "type_name": "综合",
       "vod_name": "《寻味山海》 20261220 广东汕头",
       "vod_pic": "https://p3.img.cctvpic.com/fmspic/2026/12/20/ad88207988e04fa8b0c23e604dbab75c-1.jpg",
@@ -771,8 +771,8 @@
       "vod_content": "来源：中央广播电视总台央视网公开免费视频（https://tv.cctv.com/2026/12/20/VIDErD90IAj9GZ3sZK7z6Pep261220.shtml）"
     },
     {
-      "vod_id": 100060,
-      "type_id": 7,
+      "vod_id": "100060",
+      "type_id": "7",
       "type_name": "电影",
       "vod_name": "[中国电影报道]曹骏 倪虹洁 张晔子：合作演员带给我表演启发",
       "vod_pic": "https://p2.img.cctvpic.com/fmspic/2026/12/20/188d0c034de34335aaea9a099861ed50-1.jpg",
@@ -783,8 +783,8 @@
       "vod_content": "来源：中央广播电视总台央视网公开免费视频（https://tv.cctv.com/2026/12/20/VIDER5sIMOcxuypB8UUON9c6261220.shtml）"
     },
     {
-      "vod_id": 100061,
-      "type_id": 5,
+      "vod_id": "100061",
+      "type_id": "5",
       "type_name": "文艺",
       "vod_name": "《诗酒又一春》 20261219",
       "vod_pic": "https://p4.img.cctvpic.com/fmspic/2026/12/19/4c15d516d8ea4185b33f996e27509bb3-1.jpg",
@@ -795,8 +795,8 @@
       "vod_content": "来源：中央广播电视总台央视网公开免费视频（https://tv.cctv.com/2026/12/19/VIDEcKW4p4FZdyjRJdf4CXo5261219.shtml）"
     },
     {
-      "vod_id": 100062,
-      "type_id": 3,
+      "vod_id": "100062",
+      "type_id": "3",
       "type_name": "综合",
       "vod_name": "《三餐四季》第四季 20261219 江苏篇",
       "vod_pic": "https://p3.img.cctvpic.com/fmspic/2026/12/19/1f9ce3eef94341b6a7bb5d7120426534-1.jpg",
@@ -807,8 +807,8 @@
       "vod_content": "来源：中央广播电视总台央视网公开免费视频（https://tv.cctv.com/2026/12/19/VIDEDMroUllBvHOXYMsnIcpn261219.shtml）"
     },
     {
-      "vod_id": 100063,
-      "type_id": 8,
+      "vod_id": "100063",
+      "type_id": "8",
       "type_name": "纪录",
       "vod_name": "《于斯为盛》第1集：1200℃的东方美学 釉下彩的诞生",
       "vod_pic": "https://p5.img.cctvpic.com/fmspic/2026/12/11/0690ae4fecb34096b9bc80b4b7f27f4e-1.jpg",
@@ -819,8 +819,8 @@
       "vod_content": "来源：中央广播电视总台央视网公开免费视频（https://tv.cctv.com/2026/12/11/VIDExHtRCUOLfSVNNrbZojPu261211.shtml）"
     },
     {
-      "vod_id": 100064,
-      "type_id": 7,
+      "vod_id": "100064",
+      "type_id": "7",
       "type_name": "电影",
       "vod_name": "[中国电影报道]银装素裹——电影中的大雪时节",
       "vod_pic": "https://p2.img.cctvpic.com/fmspic/2026/12/07/b7e02d6df07446c4b5e5cc2f508feb98-1.jpg",
@@ -831,8 +831,8 @@
       "vod_content": "来源：中央广播电视总台央视网公开免费视频（https://tv.cctv.com/2026/12/07/VIDEhDHjJeF90bsver0c83J8261207.shtml）"
     },
     {
-      "vod_id": 100065,
-      "type_id": 10,
+      "vod_id": "100065",
+      "type_id": "10",
       "type_name": "戏曲",
       "vod_name": "《戏曲影视剧场》 20261206 京剧电影工程《贞观盛事》",
       "vod_pic": "https://p4.img.cctvpic.com/fmspic/2026/12/06/3f8cafade2ab431ca91e0a32e07b23aa-1.jpg",
@@ -843,8 +843,8 @@
       "vod_content": "来源：中央广播电视总台央视网公开免费视频（https://tv.cctv.com/2026/12/06/VIDEfiTYe6OQyqyT3k8RV75i261206.shtml）"
     },
     {
-      "vod_id": 100066,
-      "type_id": 8,
+      "vod_id": "100066",
+      "type_id": "8",
       "type_name": "纪录",
       "vod_name": "《一餐一世界》第3集：厨房里的“姜太公” 一酱可统百味",
       "vod_pic": "https://p5.img.cctvpic.com/fmspic/2026/12/03/94f5ac07848a4763b84f9746fbce28ba-1.jpg",
@@ -855,8 +855,8 @@
       "vod_content": "来源：中央广播电视总台央视网公开免费视频（https://tv.cctv.com/2026/12/03/VIDEkTXcN5eZgaz7Fkrmc30J261203.shtml）"
     },
     {
-      "vod_id": 100067,
-      "type_id": 8,
+      "vod_id": "100067",
+      "type_id": "8",
       "type_name": "纪录",
       "vod_name": "《一餐一世界》第1集：在韩城 馄饨越小越体现诚意",
       "vod_pic": "https://p3.img.cctvpic.com/fmspic/2026/12/01/b1e339d632af49ee8a082a9c755b983a-1.jpg",
@@ -867,8 +867,8 @@
       "vod_content": "来源：中央广播电视总台央视网公开免费视频（https://tv.cctv.com/2026/12/01/VIDEvSTjunL0o1EnTlot6hSx261201.shtml）"
     },
     {
-      "vod_id": 100068,
-      "type_id": 8,
+      "vod_id": "100068",
+      "type_id": "8",
       "type_name": "纪录",
       "vod_name": "《如约而至 来自金牛岛的邀约》第1集：栗喉蜂虎以一身艳丽的羽色闻名 被誉为“中国最美小鸟”",
       "vod_pic": "https://p2.img.cctvpic.com/fmspic/2026/11/26/0c281c5aeea8477c9ed2660a60d5a93a-1.jpg",
@@ -879,8 +879,8 @@
       "vod_content": "来源：中央广播电视总台央视网公开免费视频（https://tv.cctv.com/2026/11/26/VIDE8weAlHIOean8Vv8XQZFM261126.shtml）"
     },
     {
-      "vod_id": 100069,
-      "type_id": 8,
+      "vod_id": "100069",
+      "type_id": "8",
       "type_name": "纪录",
       "vod_name": "《筷子上的星球》第5集：冬季来临 地中海的“红色宝石”愈发珍贵",
       "vod_pic": "https://p1.img.cctvpic.com/fmspic/2026/11/21/f03c5a73a2aa45e9b19009d465d9d919-1.jpg",
@@ -891,8 +891,8 @@
       "vod_content": "来源：中央广播电视总台央视网公开免费视频（https://tv.cctv.com/2026/11/21/VIDEyGvyFLNjUlwafEWnPjyd261121.shtml）"
     },
     {
-      "vod_id": 100070,
-      "type_id": 8,
+      "vod_id": "100070",
+      "type_id": "8",
       "type_name": "纪录",
       "vod_name": "《六朝》第5集：古人如何运用算筹记数？",
       "vod_pic": "https://p5.img.cctvpic.com/fmspic/2026/11/02/b9623c9f71d046859e1fb8615b6a492e-1.jpg",
@@ -903,8 +903,8 @@
       "vod_content": "来源：中央广播电视总台央视网公开免费视频（https://tv.cctv.com/2026/11/02/VIDEEyligmLHhKOOamL9yRcw261102.shtml）"
     },
     {
-      "vod_id": 100071,
-      "type_id": 8,
+      "vod_id": "100071",
+      "type_id": "8",
       "type_name": "纪录",
       "vod_name": "《六朝》第4集：在乡村的垄亩 草庐之间 陶渊明将为中国人构筑一处永恒的精神家园",
       "vod_pic": "https://p1.img.cctvpic.com/fmspic/2026/11/01/d56dd1aa384c448e9b69d1681f8d71b7-1.jpg",
@@ -915,8 +915,8 @@
       "vod_content": "来源：中央广播电视总台央视网公开免费视频（https://tv.cctv.com/2026/11/01/VIDEcDfKQBPdEEWREvHKtMIy261101.shtml）"
     },
     {
-      "vod_id": 100072,
-      "type_id": 8,
+      "vod_id": "100072",
+      "type_id": "8",
       "type_name": "纪录",
       "vod_name": "《纸韵千年》第2集：流沙笺 一种始于唐代的珍贵手工加工纸",
       "vod_pic": "https://p5.img.cctvpic.com/fmspic/2026/10/31/a6f3692758054511bf527e7ab27bb929-1.jpg",
@@ -927,8 +927,8 @@
       "vod_content": "来源：中央广播电视总台央视网公开免费视频（https://tv.cctv.com/2026/10/31/VIDEF1YN7O6yg3DDUHW5jXat261031.shtml）"
     },
     {
-      "vod_id": 100073,
-      "type_id": 8,
+      "vod_id": "100073",
+      "type_id": "8",
       "type_name": "纪录",
       "vod_name": "《黄河 我来了》第2集：高糖糖为何在沙漠深处创办邮局？",
       "vod_pic": "https://p3.img.cctvpic.com/fmspic/2026/10/28/befa2a3cf29f48bfb281adb63904b0db-1.jpg",
@@ -939,8 +939,8 @@
       "vod_content": "来源：中央广播电视总台央视网公开免费视频（https://tv.cctv.com/2026/10/28/VIDEnK3PABrohvUnuvtciQ9G261028.shtml）"
     },
     {
-      "vod_id": 100074,
-      "type_id": 8,
+      "vod_id": "100074",
+      "type_id": "8",
       "type_name": "纪录",
       "vod_name": "《遇见最极致的中国 极境之巅》第3集：与访花蝴蝶不同 箭环蝶不去寻觅繁花",
       "vod_pic": "https://p3.img.cctvpic.com/fmspic/2026/10/02/203202f1b4474ee48d3ed6542cc98f5f-1.jpg",
@@ -951,8 +951,8 @@
       "vod_content": "来源：中央广播电视总台央视网公开免费视频（https://tv.cctv.com/2026/10/02/VIDExNSBFl7MzDJIbyPjiRTw261002.shtml）"
     },
     {
-      "vod_id": 100075,
-      "type_id": 8,
+      "vod_id": "100075",
+      "type_id": "8",
       "type_name": "纪录",
       "vod_name": "《遇见最极致的中国 极境之巅》第1集：入秋后 几乎所有的鼠兔 都开启了扩建洞穴的疯狂模式",
       "vod_pic": "https://p4.img.cctvpic.com/fmspic/2026/10/01/5abea77895044f57987040c43b68ae56-1.jpg",
@@ -963,8 +963,8 @@
       "vod_content": "来源：中央广播电视总台央视网公开免费视频（https://tv.cctv.com/2026/10/01/VIDEPV7jH7cUbPDnZ2m3h848261001.shtml）"
     },
     {
-      "vod_id": 100076,
-      "type_id": 8,
+      "vod_id": "100076",
+      "type_id": "8",
       "type_name": "纪录",
       "vod_name": "《超级工程 曙光8000》第1集：超级计算机的研制是大国科技皇冠上耀眼的明珠",
       "vod_pic": "https://p3.img.cctvpic.com/fmspic/2026/09/25/2e483b0f61c449b7bb9d780d63829faf-1.jpg",
@@ -975,8 +975,8 @@
       "vod_content": "来源：中央广播电视总台央视网公开免费视频（https://tv.cctv.com/2026/09/25/VIDEACIbO04UrRDoTJA2TI3K260925.shtml）"
     },
     {
-      "vod_id": 100077,
-      "type_id": 8,
+      "vod_id": "100077",
+      "type_id": "8",
       "type_name": "纪录",
       "vod_name": "《从“齿”健康》第1集：显微镜探秘 牙齿的震撼微观宇宙",
       "vod_pic": "https://p5.img.cctvpic.com/fmspic/2026/09/19/4e72a9ad8024484084a6551bd25787ea-1.jpg",
@@ -987,8 +987,8 @@
       "vod_content": "来源：中央广播电视总台央视网公开免费视频（https://tv.cctv.com/2026/09/19/VIDE0fA61EhmbsPvMvH1jyz3260919.shtml）"
     },
     {
-      "vod_id": 100078,
-      "type_id": 8,
+      "vod_id": "100078",
+      "type_id": "8",
       "type_name": "纪录",
       "vod_name": "《高原之上》第5集：锂被称作新时代的“白色石油”",
       "vod_pic": "https://p3.img.cctvpic.com/fmspic/2026/09/11/35eb59548790431f8acf378c9e02f0ec-1.jpg",
@@ -999,8 +999,8 @@
       "vod_content": "来源：中央广播电视总台央视网公开免费视频（https://tv.cctv.com/2026/09/11/VIDEJzNdKKKmoLZhpeiyiz0U260911.shtml）"
     },
     {
-      "vod_id": 100079,
-      "type_id": 8,
+      "vod_id": "100079",
+      "type_id": "8",
       "type_name": "纪录",
       "vod_name": "《高原之上》第1集：备受青睐的虹鳟鱼像一把钥匙 打开了高原与外界的新通道",
       "vod_pic": "https://p2.img.cctvpic.com/fmspic/2026/09/07/53f085c043b04789ac6d6436c31dc4e1-1.jpg",
@@ -1011,8 +1011,8 @@
       "vod_content": "来源：中央广播电视总台央视网公开免费视频（https://tv.cctv.com/2026/09/07/VIDEuSdDBrXll9PV3exoe8bP260907.shtml）"
     },
     {
-      "vod_id": 100080,
-      "type_id": 8,
+      "vod_id": "100080",
+      "type_id": "8",
       "type_name": "纪录",
       "vod_name": "《门捷列夫很忙 第二季》第3集：人造钻石技术正在突飞猛进",
       "vod_pic": "https://p3.img.cctvpic.com/fmspic/2026/08/29/61102fa4dea647e9be6197720a0f5945-1.jpg",

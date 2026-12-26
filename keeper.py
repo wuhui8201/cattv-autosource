@@ -598,15 +598,15 @@ def build_vod(max_items: int = 180) -> dict:
                 streams.append(res)
     streams.sort(key=lambda x: (x["pubdate"], x["name"]), reverse=True)
     cats = [c for c, _ in VOD_PAGES]
-    class_list = [{"type_id": i + 1, "type_name": c, "type_flag": "cctv"}
+    class_list = [{"type_id": str(i + 1), "type_name": c, "type_flag": "cctv"}
                   for i, c in enumerate(cats)
                   if any(s["category"] == c for s in streams)]
     cat_id = {c["type_name"]: c["type_id"] for c in class_list}
     vods = []
     for i, s in enumerate(streams, 1):
         vods.append({
-            "vod_id": 100000 + i,
-            "type_id": cat_id.get(s["category"], 1),
+            "vod_id": str(100000 + i),
+            "type_id": cat_id.get(s["category"], "1"),
             "type_name": s["category"],
             "vod_name": s["name"],
             "vod_pic": s["pic"],
@@ -823,7 +823,8 @@ def main() -> int:
         "sites": [{
             "key": "cattv_public_vod",
             "name": "CatTV 公开点播",
-            "type": 0,
+            # CatTV/AVBox: 0=XML(ac=videolist, sortXml/xml), 1=JSON(ac=detail, sortJson/json)
+            "type": 1,
             "api": "https://cdn.jsdelivr.net/gh/%s@%s/vod.json" % (
                 cfg["repository"], cfg["branch"]),
             "searchable": 0,
@@ -982,7 +983,7 @@ def write_html(path: str, status: dict, grouped: dict, cfg: dict) -> None:
     <p><b>方式一 · 只看直播（推荐）</b>（配置管理 → 直播 → 添加直播源，名称任意）：<br><code>https://cdn.jsdelivr.net/gh/__REPO__@main/live.json</code><br>
     <span class="meta">备用线路：<code>https://gh-proxy.org/https://raw.githubusercontent.com/__REPO__/main/live.json</code> · M3U：<code>https://cdn.jsdelivr.net/gh/__REPO__@main/CatTV.m3u</code>；此处不要填 CatTV.json，否则频道列表为空</span></p>
     <p><b>方式二 · 点播+直播总配置（推荐完整体验）</b>（配置管理 → 点播 → 添加订阅，并开启「跟随点播源」）：<br><code>https://raw.githubusercontent.com/__REPO__/main/CatTV.json</code><br>
-    <span class="meta">内含「CatTV 公开点播」站点（仅索引央视网公开免费视频直链）：<code>https://cdn.jsdelivr.net/gh/__REPO__@main/vod.json</code></span></p>
+    <span class="meta">内含「CatTV 公开点播」站点（type=1 JSON 接口，仅索引央视网公开免费视频直链）：<code>https://cdn.jsdelivr.net/gh/__REPO__@main/vod.json</code>；若此前导入过旧版配置，请先删除旧订阅再重新添加以刷新缓存。</span></p>
     <p class="meta">直播分类顺序固定为：中央 / 地方 / 港澳台 / 轮播；每个频道内置 1 条优选线路与多条备用线路，播放失败可在「线路」中切换。建议直播超时设为 10~15 秒。</p>
   </div>
   <div class="panel">

@@ -32,9 +32,10 @@ CatTV → **配置管理** 有两个独立入口，**不要填反**（只需添�
 
 进入 **「点播」标签 → 添加点播订阅**，地址填 `https://raw.githubusercontent.com/wuhui8201/cattv-autosource/main/CatTV.json`（国内加速：`https://gh-proxy.org/https://raw.githubusercontent.com/wuhui8201/cattv-autosource/main/CatTV.json`），并打开 **「跟随点播源」**。
 
-- `sites[0]` 指向 `https://cdn.jsdelivr.net/gh/wuhui8201/cattv-autosource@main/vod.json`（MacCMS JSON 格式，含「推荐 / 新闻 / 综合 / 财经 / 文艺 / 体育 / 电影 / 纪录 / 科教 / 戏曲 / 社会与法 / 少儿」等分类，内容为央视网官网公开免费视频，直链均经实测），点播页可直接浏览播放。
+- `sites[0]` 指向 `https://cdn.jsdelivr.net/gh/wuhui8201/cattv-autosource@main/vod.json`，**`type: 1`**（CatTV/AVBox 中 `0` 为 XML 接口 `ac=videolist`，`1` 为 JSON 接口 `ac=detail`；填错会导致点播页空白）。MacCMS JSON 格式，含「推荐 / 新闻 / 综合 / 财经 / 文艺 / 体育 / 电影 / 纪录 / 科教 / 戏曲 / 社会与法」11 个分类，内容为央视网官网公开免费视频，直链均经实测，点播页可直接浏览播放。
 - `lives[0].url` 指向 CDN 上的 `live.json`，配合「跟随点播源」自动加载四类直播分组。
-- 若只想单独添加点播源，也可在点播标签直接填 `vod.json` 地址。
+- **此处必须填 `CatTV.json`（含 `sites` 的总配置）**：`vod.json` 只是站点接口，直接填进点播订阅会因缺少 `sites` 而加载失败。
+- **若此前已导入过旧版配置**：CatTV 会缓存订阅内容，请在「点播」里删除旧订阅后重新添加上述地址，再回到首页刷新，才能加载新的 `type: 1` 配置。
 
 > 其他地址：状态报告 `https://raw.githubusercontent.com/wuhui8201/cattv-autosource/main/status.html`；全量频道明细 `https://raw.githubusercontent.com/wuhui8201/cattv-autosource/main/sources.json`。
 > 注：jsDelivr 对 `CatTV.json` 的缓存可能滞后，总配置以 raw / gh-proxy 为准；`live.json` 走 jsDelivr CDN 不受影响。

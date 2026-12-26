@@ -3,7 +3,7 @@
     {
       "key": "cattv_public_vod",
       "name": "CatTV 公开点播",
-      "type": 0,
+      "type": 1,
       "api": "https://cdn.jsdelivr.net/gh/wuhui8201/cattv-autosource@main/vod.json",
       "searchable": 0,
       "quickSearch": 0,

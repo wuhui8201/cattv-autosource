@@ -28,6 +28,9 @@ def main() -> int:
             elif not (s["api"].endswith("/main/vod.json")
                       or s["api"].endswith("@main/vod.json")) or "/main/main/" in s["api"]:
                 errors.append("CatTV.json sites.api 路径异常: %s" % s["api"])
+            elif int(s["type"]) != 1:
+                # CatTV SortLoader/ListLoader: type 0 -> sortXml/xml (ac=videolist), type 1 -> sortJson/json (ac=detail)
+                errors.append("CatTV.json 点播 sites.type 必须为 1（JSON 型接口），当前为 %s" % s["type"])
     lives = main_cfg.get("lives")
     if not isinstance(lives, list) or not lives:
         errors.append("CatTV.json 缺少 lives 数组")
@@ -83,6 +86,8 @@ def main() -> int:
         vod = json.load(f)
     if not isinstance(vod.get("class"), list) or not vod["class"]:
         errors.append("vod.json 缺少 class 分类数组")
+    elif any(not isinstance(c.get("type_id"), str) for c in vod["class"]):
+        errors.append("vod.json class[].type_id 必须为字符串（AbsSortJson.AbsJsonClass.type_id: String?）")
     vods = vod.get("list")
     if not isinstance(vods, list) or len(vods) < 20:
         errors.append("vod.json 点播条目过少：%d" % (len(vods) if isinstance(vods, list) else 0))
@@ -93,6 +98,9 @@ def main() -> int:
                 break
             if not all(k in v for k in ("vod_id", "type_id", "vod_play_from")):
                 errors.append("点播条目缺少必要字段: %s" % v.get("vod_name"))
+                break
+            if not isinstance(v["vod_id"], str) or not isinstance(v["type_id"], str):
+                errors.append("点播条目 vod_id/type_id 必须为字符串（AbsJson.AbsJsonVod: String?）: %s" % v.get("vod_name"))
                 break
 
     # 5. status.json / sources.json
