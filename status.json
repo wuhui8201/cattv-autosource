@@ -1,36 +1,36 @@
 {
-  "updated": "2026-12-26T14:15:25+08:00",
-  "version": "2026.12.26.1415",
-  "elapsed_sec": 175.5,
-  "total_channels": 190,
+  "updated": "2026-12-28T20:55:32+08:00",
+  "version": "2026.12.28.1255",
+  "elapsed_sec": 146.7,
+  "total_channels": 146,
   "groups": {
-    "中央": 11,
-    "地方": 171,
-    "港澳台": 6,
-    "轮播": 2
+    "中央": 8,
+    "地方": 113,
+    "港澳台": 22,
+    "轮播": 3
   },
-  "candidates": 776,
-  "probed_urls": 1340,
-  "working_urls": 303,
-  "selected_urls": 195,
-  "avg_latency_ms": 6883.2,
-  "median_latency_ms": 7239.6,
-  "p90_latency_ms": 11106.5,
-  "active_upstreams": 9,
-  "vod_items": 151,
+  "candidates": 777,
+  "probed_urls": 1329,
+  "working_urls": 327,
+  "selected_urls": 152,
+  "avg_latency_ms": 6306.9,
+  "median_latency_ms": 7013.1,
+  "p90_latency_ms": 11642.7,
+  "active_upstreams": 11,
+  "vod_items": 138,
   "vod_categories": 12,
   "catalogs": [
     {
       "name": "Collect-IPTV 低延迟优选",
       "url": "https://raw.githubusercontent.com/zilong7728/Collect-IPTV/main/best_sorted.m3u",
       "ok": true,
-      "entries": 538
+      "entries": 532
     },
     {
       "name": "IPTV-CCTV 央视专集",
       "url": "https://huggingface.co/datasets/junwen-yang/iptv-cctv/resolve/main/cctv.m3u",
-      "ok": false,
-      "entries": 0
+      "ok": true,
+      "entries": 53
     },
     {
       "name": "mrx1123 央视多线路(实测重建)",
@@ -53,14 +53,14 @@
     {
       "name": "ssili126/tv 酒店组播转单播",
       "url": "https://raw.githubusercontent.com/ssili126/tv/main/itvlist.txt",
-      "ok": false,
-      "entries": 0
+      "ok": true,
+      "entries": 6
     },
     {
       "name": "iptv-org 中国大陆",
       "url": "https://iptv-org.github.io/iptv/countries/cn.m3u",
       "ok": true,
-      "entries": 158
+      "entries": 159
     },
     {
       "name": "iptv-org 中国香港",
@@ -78,7 +78,7 @@
       "name": "iptv-org 中国台湾",
       "url": "https://iptv-org.github.io/iptv/countries/tw.m3u",
       "ok": true,
-      "entries": 38
+      "entries": 35
     },
     {
       "name": "Guovin/iptv-api 测速结果",
@@ -94,7 +94,7 @@
     ],
     [
       "live.metshop.top",
-      129
+      127
     ],
     [
       "63.141.230.178",
@@ -102,31 +102,31 @@
     ],
     [
       "zby.130519.xyz",
-      41
-    ],
-    [
-      "38.75.136.137",
       36
     ],
     [
-      "php.jdshipin.com",
-      32
+      "38.75.136.137",
+      35
     ],
     [
       "live.264788.xyz",
       30
     ],
     [
-      "2409:8087:8:21::18",
-      21
+      "php.jdshipin.com",
+      29
     ],
     [
-      "120.76.248.139",
-      21
-    ],
-    [
-      "r.jdshipin.com",
+      "l.cztvcloud.com",
       18
+    ],
+    [
+      "107.150.60.122",
+      17
+    ],
+    [
+      "221.7.175.154",
+      16
     ]
   ],
   "changes": []
